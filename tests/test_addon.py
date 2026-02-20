@@ -24,7 +24,7 @@ def listed_items():
         ("action=category&category=saated", "get_category", ("saated",)),
         ("action=section&section=12&sub=false", "get_section", ("12", "false")),
         ("action=listing&category=saated", "get_all_shows", ("saated",)),
-        ("action=search", "do_search", ()),
+        ("action=search", "do_search", (None,)),
     ],
 )
 def test_router_dispatch(paramstring, func, args):
@@ -88,7 +88,7 @@ def test_list_category_builds_menu():
     with mock.patch.object(addon, "Menu", return_value=menu):
         addon.list_category()
     urls = [i[0] for i in listed_items()]
-    assert urls[0].endswith("?action=search")
+    assert urls[0].endswith("?action=search_menu")
     assert urls[1].endswith("?action=category&category=telesaated")
     assert urls[2].endswith("?action=category&category=uudised")
     assert urls[3].endswith("?action=listing&category=telesaated")
