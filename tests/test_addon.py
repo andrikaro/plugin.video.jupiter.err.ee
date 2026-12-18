@@ -8,6 +8,8 @@ import pytest
 import addon
 
 xbmcplugin = sys.modules["xbmcplugin"]
+xbmcgui = sys.modules["xbmcgui"]
+xbmc = sys.modules["xbmc"]
 
 
 def listed_items():
@@ -24,7 +26,8 @@ def listed_items():
         ("action=category&category=saated", "get_category", ("saated",)),
         ("action=section&section=12&sub=false", "get_section", ("12", "false")),
         ("action=listing&category=saated", "get_all_shows", ("saated",)),
-        ("action=search", "do_search", (None,)),
+        ("action=search_menu", "search_menu", ()),
+        ("action=clear_history", "clear_search_history", ()),
     ],
 )
 def test_router_dispatch(paramstring, func, args):
@@ -33,12 +36,95 @@ def test_router_dispatch(paramstring, func, args):
     target.assert_called_once_with(*args)
 
 
+def test_router_search_without_query():
+    with mock.patch.object(addon, "do_search") as do_search:
+        addon.router("action=search")
+    do_search.assert_called_once_with(None)
+
+
+def test_router_search_with_query():
+    with mock.patch.object(addon, "do_search") as do_search:
+        addon.router("action=search&query=kodu")
+    do_search.assert_called_once_with("kodu")
+
+
+def test_router_delete_history():
+    with mock.patch.object(addon, "delete_history_entry") as target:
+        addon.router("action=delete_history&query=kodu")
+    target.assert_called_once_with("kodu")
+
+
 def test_router_unknown_action_raises():
     with pytest.raises(ValueError):
         addon.router("action=bogus")
 
 
-# --- search -------------------------------------------------------------
+@pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
+def test_router_search_query_with_plus_survives():
+    # quote_plus("a+b") == "a%2Bb"; parse_qsl already decodes it.
+    with mock.patch.object(addon, "do_search") as do_search:
+        addon.router("action=search&query=a%2Bb")
+    do_search.assert_called_once_with("a+b")
+
+
+@pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
+def test_router_delete_history_query_with_plus_survives():
+    with mock.patch.object(addon, "delete_history_entry") as target:
+        addon.router("action=delete_history&query=a%2Bb")
+    target.assert_called_once_with("a+b")
+
+
+# --- search menu / history ---------------------------------------------
+
+def test_search_menu_lists_new_search_and_history():
+    history = mock.Mock()
+    history.get_history.return_value = [{"query": "kodu", "timestamp": 1}, {"query": "a b", "timestamp": 0}]
+    with mock.patch.object(addon, "SearchHistory", return_value=history):
+        addon.search_menu()
+    urls = [i[0] for i in listed_items()]
+    assert urls[0].endswith("?action=search")
+    assert urls[1].endswith("?action=search&query=kodu")
+    assert urls[2].endswith("?action=search&query=a+b")
+    assert urls[-1].endswith("?action=clear_history")
+    xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def test_search_menu_without_history_has_no_clear_item():
+    history = mock.Mock()
+    history.get_history.return_value = []
+    with mock.patch.object(addon, "SearchHistory", return_value=history):
+        addon.search_menu()
+    urls = [i[0] for i in listed_items()]
+    assert len(urls) == 1 and urls[0].endswith("?action=search")
+
+
+def test_clear_history_confirmed():
+    xbmcgui.Dialog.return_value.yesno.return_value = True
+    history = mock.Mock()
+    with mock.patch.object(addon, "SearchHistory", return_value=history):
+        addon.clear_search_history()
+    history.clear.assert_called_once()
+    xbmc.executebuiltin.assert_called_with("Container.Refresh")
+
+
+def test_clear_history_declined():
+    xbmcgui.Dialog.return_value.yesno.return_value = False
+    history = mock.Mock()
+    with mock.patch.object(addon, "SearchHistory", return_value=history):
+        addon.clear_search_history()
+    history.clear.assert_not_called()
+    xbmc.executebuiltin.assert_called_with("Container.Refresh")
+
+
+def test_delete_history_entry():
+    history = mock.Mock()
+    with mock.patch.object(addon, "SearchHistory", return_value=history):
+        addon.delete_history_entry("kodu")
+    history.remove_entry.assert_called_once_with("kodu")
+    xbmc.executebuiltin.assert_called_with("Container.Refresh")
+
+
+# --- do_search ----------------------------------------------------------
 
 def fake_search(response=(1, 0), results=None):
     s = mock.Mock()
@@ -48,14 +134,31 @@ def fake_search(response=(1, 0), results=None):
     return s
 
 
-def test_do_search_lists_results():
-    with mock.patch.object(addon, "get_search_string", return_value="kodu"), \
+def test_do_search_records_history_and_lists_results():
+    history = mock.Mock()
+    with mock.patch.object(addon, "SearchHistory", return_value=history), \
             mock.patch.object(addon, "Search", return_value=fake_search()) as Search:
-        addon.do_search()
+        addon.do_search("kodu")
     Search.assert_called_once_with(search_phrase="kodu")
+    history.add_entry.assert_called_once_with("kodu")
     urls = [i[0] for i in listed_items()]
     assert any(u.endswith("?action=section&section=5&sub=false") for u in urls)
     xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def test_do_search_prompts_when_no_query():
+    with mock.patch.object(addon, "get_search_string", return_value="") as prompt, \
+            mock.patch.object(addon, "Search") as Search:
+        addon.do_search()
+    prompt.assert_called_once()
+    Search.assert_not_called()
+
+
+@pytest.mark.xfail(strict=True, reason="cancelled search never ends the directory (to fix)")
+def test_do_search_cancel_ends_directory_unsuccessfully():
+    with mock.patch.object(addon, "get_search_string", return_value=None):
+        addon.do_search()
+    xbmcplugin.endOfDirectory.assert_called_once_with(addon._handle, succeeded=False)
 
 
 @pytest.mark.xfail(strict=True, raises=TypeError, reason="API failure crashes do_search (to fix)")
@@ -63,9 +166,8 @@ def test_do_search_survives_api_failure():
     broken = mock.Mock()
     broken.get_response.return_value = None
     broken.get_results.return_value = None
-    with mock.patch.object(addon, "get_search_string", return_value="kodu"), \
-            mock.patch.object(addon, "Search", return_value=broken):
-        addon.do_search()
+    with mock.patch.object(addon, "SearchHistory"), mock.patch.object(addon, "Search", return_value=broken):
+        addon.do_search("kodu")
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
