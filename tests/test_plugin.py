@@ -180,6 +180,7 @@ def test_list_category_builds_menu():
             "link": "/telesaated",
             "kids_count": 2,
             "kids": [
+                {"name": "Otse", "link": "/telekava", "kids_count": 0},  # replaced by the live list
                 {"name": "Uudised", "link": "/uudised", "kids_count": 0},
                 {"name": "Audio nested", "link": "/audio", "kids_count": 5},  # skipped (>=2 kids)
             ],
@@ -190,10 +191,11 @@ def test_list_category_builds_menu():
         plugin.list_category()
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=search_menu")
-    assert urls[1].endswith("?action=category&category=telesaated")
-    assert urls[2].endswith("?action=category&category=uudised")
-    assert urls[3].endswith("?action=listing&category=telesaated")
-    assert len(urls) == 4
+    assert urls[1].endswith("?action=live")
+    assert urls[2].endswith("?action=category&category=telesaated")
+    assert urls[3].endswith("?action=category&category=uudised")
+    assert urls[4].endswith("?action=listing&category=telesaated")
+    assert len(urls) == 5
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
@@ -517,3 +519,25 @@ def test_colored_wraps_in_the_chosen_colour_or_leaves_text_plain():
     with mock.patch.object(plugin.__settings__, "getSetting", side_effect=lambda key: settings[key]):
         assert plugin.colored("Filmid", "colourCategory") == "[COLOR yellow]Filmid[/COLOR]"
         assert plugin.colored("Hooaeg: 1", "colourSeason") == "Hooaeg: 1"
+
+
+# --- live channels ------------------------------------------------------
+
+def test_live_lists_every_tv_and_radio_channel_with_its_stream():
+    plugin.get_live()
+    entries = listed_items()
+    assert [e[1].label for e in entries] == [
+        "ETV", "ETV2", "ETV+", "Vikerraadio", "Klassikaraadio", "Raadio 2", "Raadio 4", "Raadio Tallinn",
+    ]
+    assert entries[0][0] == "https://live.err.ee/live/etv.m3u8"
+    assert entries[-1][0] == "https://live.err.ee/live/raadiotallinn.m3u8"
+    assert all(e[2] is False for e in entries)  # playable items, not folders
+    assert all(e[1].setProperty.call_args_list[0][0] == ("IsPlayable", "true") for e in entries)
+    assert [e[1].setInfo.call_args[1]["type"] for e in entries] == ["Video"] * 3 + ["Music"] * 5
+    xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def test_live_routes():
+    with mock.patch.object(plugin, "get_live") as get_live:
+        plugin.router("action=live")
+    get_live.assert_called_once_with()

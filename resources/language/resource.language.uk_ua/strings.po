@@ -176,3 +176,7 @@ msgstr "Серія {}"
 msgctxt "#30047"
 msgid "Skin default"
 msgstr "Типовий колір теми"
+
+msgctxt "#30048"
+msgid "Live"
+msgstr "Наживо"

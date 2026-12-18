@@ -175,3 +175,7 @@ msgstr ""
 msgctxt "#30047"
 msgid "Skin default"
 msgstr ""
+
+msgctxt "#30048"
+msgid "Live"
+msgstr ""

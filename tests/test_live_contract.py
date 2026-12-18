@@ -29,3 +29,15 @@ def test_menu_and_category_and_content():
 def test_search():
     totals = Search(search_phrase="kodu").get_response()
     assert totals and totals[0] > 0
+
+
+def test_live_channels_still_match_the_api():
+    from resources.lib.errlib import live
+    from resources.lib.errlib.helpers import get_json
+
+    for channel in live.CHANNELS:
+        url = "https://services.err.ee/api/v2/category/getByUrl?url={}&domain=jupiter.err.ee".format(channel.id)
+        blocks = get_json(url)["data"]["category"]["frontPage"]
+        media = next(b["liveMedia"] for b in blocks if b.get("liveBlock"))
+        assert media["src"].endswith("/live/{}.m3u8".format(channel.id))
+        assert media["config"]["type"] == channel.kind

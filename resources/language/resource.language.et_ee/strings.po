@@ -180,3 +180,7 @@ msgstr "Osa {}"
 msgctxt "#30047"
 msgid "Skin default"
 msgstr "Teema vaikevärv"
+
+msgctxt "#30048"
+msgid "Live"
+msgstr "Otse"

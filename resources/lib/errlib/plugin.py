@@ -14,6 +14,7 @@ import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
 from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
+from resources.lib.errlib.live import CHANNELS, RADIO, stream_url
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
@@ -32,6 +33,9 @@ PROTOCOL = "mpd"
 DRM = "com.widevine.alpha"
 MIME_TYPE = "application/dash+xml"
 is_helper = inputstreamhelper.Helper(PROTOCOL, drm=DRM)
+
+
+LIVE_MENU_LINKS = {"telekava"}  # the website's "Otse" menu entry
 
 
 def build_url(action, **params):
@@ -68,6 +72,10 @@ def list_category():
     item.setArt({"fanart": search_icon, "poster": search_icon, "icon": search_icon})
     items.append((build_url("search_menu"), item, True))
 
+    item = xbmcgui.ListItem(colored(ADDON.getLocalizedString(30048), "colourCategory"))
+    item.setArt({"fanart": FANART, "poster": FANART, "icon": FANART})
+    items.append((build_url("live"), item, True))
+
     for menuitem in Menu().get_menu_items():
         if menuitem["kids_count"] <= 0:
             continue
@@ -81,6 +89,8 @@ def list_category():
             )
         )
         for sub_item in menuitem["kids"]:
+            if sub_item["link"].strip("/") in LIVE_MENU_LINKS:
+                continue  # "Otse" has no shows: it is the live channel list above
             if sub_item["kids_count"] < 2:  # Audio submenu has Järjejutud as kid
                 item = xbmcgui.ListItem(" {}".format(sub_item["name"]))
                 item.setArt({"fanart": FANART})
@@ -97,6 +107,24 @@ def list_category():
             item = xbmcgui.ListItem(" Saated A-Ü")
             item.setArt({"fanart": FANART})
             items.append((build_url("listing", category=show_type), item, True))
+    xbmcplugin.addDirectoryItems(_handle, items)
+    xbmcplugin.endOfDirectory(_handle)
+
+
+def get_live():
+    """All live TV and radio channels, each playing its public HLS stream directly."""
+    items = list()
+    use_isa = __settings__.getSetting("isa") == "true" and inputstreamhelper.Helper("hls").check_inputstream()
+    for channel in CHANNELS:
+        item = xbmcgui.ListItem(channel.name, path=stream_url(channel))
+        set_art(item, channel.image)
+        kind = "Music" if channel.kind == RADIO else "Video"
+        item.setInfo(type=kind, infoLabels={"title": channel.name})
+        item.setProperty("IsPlayable", "true")
+        if use_isa:
+            item.setProperty("inputstream", "inputstream.adaptive")
+            item.setProperty("inputstream.adaptive.manifest_type", "hls")
+        items.append((stream_url(channel), item, False))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -494,6 +522,8 @@ def router(paramstring):
         get_all_shows(params["category"], params.get("letter"))
     elif action == "search":
         do_search(params.get("query") or None)
+    elif action == "live":
+        get_live()
     elif action == "search_menu":
         search_menu()
     elif action == "clear_history":
