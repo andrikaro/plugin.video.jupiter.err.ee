@@ -270,3 +270,31 @@ def test_get_section_unknown_page_type_lists_nothing():
     with mock.patch.object(plugin, "Content", return_value=data):
         plugin.get_section("5", "false")
     xbmcplugin.endOfDirectory.assert_called_once()
+
+
+# --- build_url ----------------------------------------------------------
+
+def test_build_url_puts_action_first_and_sorts_rest():
+    assert plugin.build_url("section", sub="false", section=5).endswith(
+        "?action=section&section=5&sub=false"
+    )
+
+
+def test_build_url_encodes_values():
+    url = plugin.build_url("search", query="a+b&c=d õ")
+    assert url.endswith("?action=search&query=a%2Bb%26c%3Dd+%C3%B5")
+
+
+def test_build_url_roundtrips_through_router():
+    url = plugin.build_url("search", query="a+b&c=d õ 100%")
+    with mock.patch.object(plugin, "do_search") as do_search:
+        plugin.router(url.split("?", 1)[1])
+    do_search.assert_called_once_with("a+b&c=d õ 100%")
+
+
+def test_get_all_shows_tolerates_missing_photos():
+    resp = mock.Mock()
+    resp.json.return_value = {"data": {"items": [{"id": 3, "heading": "C"}]}}
+    with mock.patch.object(plugin.helpers, "download_url", return_value=resp):
+        plugin.get_all_shows("telesaated")
+    assert listed_items()[0][0].endswith("?action=section&section=3&sub=false")
