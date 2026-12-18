@@ -134,3 +134,16 @@ def test_get_history_hides_internal_fields(profile):
     h = SearchHistory()
     h.add_entry("a")
     assert set(h.get_history()[0]) == {"query", "timestamp"}
+
+
+def test_save_leaves_no_temp_file(profile):
+    h = SearchHistory()
+    h.add_entry("a")
+    assert os.listdir(profile) == ["search_history.json"]
+
+
+def test_entry_without_timestamp_is_tolerated(profile):
+    os.makedirs(profile)
+    with open(os.path.join(profile, "search_history.json"), "w") as f:
+        json.dump({"version": 1, "entries": [{"query": "old"}]}, f)
+    assert SearchHistory().get_history() == [{"query": "old", "timestamp": 0}]

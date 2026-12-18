@@ -1,17 +1,40 @@
 # coding: utf-8
 from __future__ import absolute_import, division, print_function, unicode_literals
 
+import io
 import json
 import os
 import time
 
 try:
+    import xbmc
     import xbmcaddon
     import xbmcvfs
 except ImportError:
     # For testing outside Kodi environment
+    xbmc = None
     xbmcvfs = None
     xbmcaddon = None
+
+MAX_ENTRIES = 20
+MAX_QUERY_LENGTH = 500
+
+
+def _replace(src, dst):
+    """Atomically move src over dst (os.replace is Python 3 only)."""
+    if hasattr(os, 'replace'):
+        os.replace(src, dst)
+    else:
+        if os.path.exists(dst):
+            os.remove(dst)  # Python 2 on Windows can't rename over an existing file
+        os.rename(src, dst)
+
+
+def _log(message):
+    if xbmc is not None:
+        xbmc.log("[jupiter.err.ee] " + message, xbmc.LOGWARNING)
+    else:
+        print(message)
 
 
 class SearchHistory:
@@ -34,7 +57,7 @@ class SearchHistory:
         """Load history from JSON file (private method)"""
         try:
             if os.path.exists(self.history_file):
-                with open(self.history_file, 'r', encoding='utf-8') as f:
+                with io.open(self.history_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                     if isinstance(data, dict) and 'entries' in data:
                         self.history = data['entries']
@@ -42,9 +65,9 @@ class SearchHistory:
                         self.history = []
             else:
                 self.history = []
-        except (IOError, OSError, json.JSONDecodeError) as e:
+        except (IOError, OSError, ValueError) as e:  # JSONDecodeError is a ValueError
             # Log error and start with empty history
-            print("Error loading search history: {}".format(str(e)))
+            _log("Error loading search history: {}".format(e))
             self.history = []
             # If file is corrupted, delete it
             if os.path.exists(self.history_file):
@@ -67,11 +90,14 @@ class SearchHistory:
                 'entries': self.history
             }
 
-            with open(self.history_file, 'w', encoding='utf-8') as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
+            # Write to a temp file first so a crash can't leave a truncated history
+            tmp_file = self.history_file + '.tmp'
+            with io.open(tmp_file, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(data, ensure_ascii=False, indent=2))
+            _replace(tmp_file, self.history_file)
         except (IOError, OSError) as e:
             # Log error but don't crash
-            print("Error saving search history: {}".format(str(e)))
+            _log("Error saving search history: {}".format(e))
 
     def get_history(self):
         """
@@ -84,7 +110,7 @@ class SearchHistory:
         # Sort by timestamp descending (most recent first)
         sorted_history = sorted(self.history, key=lambda x: x.get('timestamp', 0), reverse=True)
         # Return only query and timestamp, not query_lower
-        return [{'query': entry['query'], 'timestamp': entry['timestamp']}
+        return [{'query': entry['query'], 'timestamp': entry.get('timestamp', 0)}
                 for entry in sorted_history]
 
     def add_entry(self, query):
@@ -92,7 +118,7 @@ class SearchHistory:
         Add a search query to history
         - Handles duplicates by moving to top
         - Updates timestamp
-        - Enforces 20 entry limit
+        - Enforces MAX_ENTRIES limit
         - Saves to disk
 
         Args:
@@ -105,8 +131,8 @@ class SearchHistory:
         query = query.strip()
 
         # Truncate if too long
-        if len(query) > 500:
-            query = query[:500]
+        if len(query) > MAX_QUERY_LENGTH:
+            query = query[:MAX_QUERY_LENGTH]
 
         query_lower = query.lower()
         current_time = int(time.time())
@@ -130,9 +156,7 @@ class SearchHistory:
         }
         self.history.insert(0, new_entry)
 
-        # Enforce 20 entry limit
-        if len(self.history) > 20:
-            self.history = self.history[:20]
+        self.history = self.history[:MAX_ENTRIES]
 
         self._save_history()
 
@@ -161,4 +185,4 @@ class SearchHistory:
             try:
                 os.remove(self.history_file)
             except (IOError, OSError) as e:
-                print("Error deleting search history file: {}".format(str(e)))
+                _log("Error deleting search history file: {}".format(e))

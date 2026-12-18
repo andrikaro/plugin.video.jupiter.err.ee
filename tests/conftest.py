@@ -16,6 +16,7 @@ def _install_kodi_stubs():
     xbmc = sys.modules["xbmc"]
     xbmc.getInfoLabel.return_value = "20.2 (20.2.0) Git:20231201"
     xbmc.LOGINFO = 1
+    xbmc.LOGWARNING = 2
 
     addon = sys.modules["xbmcaddon"].Addon.return_value
     addon.getLocalizedString.side_effect = lambda string_id: "str%d" % string_id
