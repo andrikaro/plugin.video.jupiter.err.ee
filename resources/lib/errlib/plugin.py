@@ -261,10 +261,14 @@ def get_category(categorykey, block=None):
 
 
 def _season_items(data, season_type):
-    """List entries for a series (seasons, with months or episodes beneath)."""
+    """List entries for a series (seasons, with months or episodes beneath).
+
+    The "Hooaeg" folders only exist to switch between seasons, so a single season gets none.
+    """
     items = list()
-    for season in data.get_season() or []:
-        if data.get_item_id(season) is not None:
+    seasons = data.get_season() or []
+    for season in seasons:
+        if len(seasons) > 1 and data.get_item_id(season) is not None:
             item = xbmcgui.ListItem(
                 colored("Hooaeg: {}".format(data.get_item_id(season)), "colourSeason")
             )
@@ -378,15 +382,43 @@ def _playable_item(data):
     return video, item
 
 
-def get_section(section, sub=""):
+def _sole_episode(items):
+    """Section id if the listing is a single episode/show link, else None.
+
+    Season and month folders (sub=marine) are navigation, not content, so they never count.
+    """
+    if len(items) != 1:
+        return None
+    params = dict(parse_qsl(items[0][0].split("?", 1)[-1]))
+    if params.get("action") == "section" and params.get("sub") == "false":
+        return params["section"]
+    return None
+
+
+def _autoplay(video, item):
+    """Start playback right away and leave the folder the user clicked from on screen."""
+    xbmc.Player().play(video, item)
+    xbmcplugin.endOfDirectory(_handle, succeeded=False)
+
+
+def get_section(section, sub="", _descend=True):
+    """Open a show/series/movie page. A page that holds just one thing to play plays it, instead of
+    making the user enter a folder to click the same single item again."""
     data = Content(section)
     items = list()
 
     content_type = data.get_page_type()
     if content_type == "series" or sub == "marine":
         items = _season_items(data, data.get_seasonlist_type())
+        episode = _sole_episode(items)
+        if episode and _descend:  # one episode in the whole series: go and play it
+            return get_section(episode, "false", _descend=False)
     elif content_type in ("movie", "episode"):
-        items.append(_playable_item(data))
+        video, item = _playable_item(data)
+        if video:
+            return _autoplay(video, item)
+        xbmc.log("No playable stream for content {}".format(section), xbmc.LOGWARNING)
+        return xbmcplugin.endOfDirectory(_handle, succeeded=False)
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 

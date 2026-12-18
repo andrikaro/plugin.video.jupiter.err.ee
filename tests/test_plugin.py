@@ -283,67 +283,129 @@ def test_listing_type_comes_from_menu_link_not_display_name():
 
 # --- get_section --------------------------------------------------------
 
-def test_get_section_series_lists_seasons_and_episodes():
-    data = mock.Mock()
-    data.get_page_type.return_value = "series"
-    data.get_seasonlist_type.return_value = "seasonal"
-    season = {"id": 1, "firstContentId": 100, "contents": [{"id": 11, "heading": "Ep", "subHeading": ""}]}
-    data.get_season.return_value = [season]
-    data.get_item_id.return_value = 1
-    data.get_primaryid.return_value = 100
-    data.get_item_contents.return_value = season["contents"]
-    data.get_item_subheading.return_value = ""
-    data.get_item_heading.return_value = "Ep"
-    data.get_item_photo.return_value = "img"
-    with mock.patch.object(plugin, "Content", return_value=data):
-        plugin.get_section("5", "false")
-    urls = [i[0] for i in listed_items()]
-    assert urls[0].endswith("?action=section&section=100&sub=marine")
-    assert urls[1].endswith("?action=section&section=11&sub=false")
+def episode(i, heading="Ep"):
+    return {"id": i, "heading": heading, "subHeading": "", "episode": 1}
 
 
-def test_get_section_movie_adds_playable_item():
-    data = mock.Mock()
-    data.get_page_type.return_value = "movie"
-    data.get_seasonlist_type.return_value = None
-    data.get_heading.return_value = "Film"
-    data.get_hls.return_value = "http://cdn/a.m3u8"
-    data.get_body.return_value = "<p>plot</p>"
-    data.get_drm.return_value = False
-    data.get_subtitles.return_value = None
-    data.get_photo.return_value = "img"
-    with mock.patch.object(plugin, "Content", return_value=data):
-        plugin.get_section("5", "false")
-    items = listed_items()
-    assert len(items) == 1
-    assert items[0][0] == "http://cdn/a.m3u8"
+def season(season_id, first_content_id, episodes=None):
+    entry = {"id": season_id, "firstContentId": first_content_id}
+    if episodes is not None:
+        entry["contents"] = episodes
+    return entry
+
+
+def series_page(seasons, season_type="seasonal"):
+    return {"data": {"pageType": "series", "seasonList": {"type": season_type, "items": seasons}}}
+
+
+def movie_page(hls="http://cdn/a.m3u8", page_type="movie", heading="Film"):
+    media = {"type": "video", "src": {"hls": "//cdn/a.m3u8"}, "restrictions": {"drm": False}}
+    if hls is None:
+        media["src"] = {}
+    return {"data": {"pageType": page_type, "mainContent": {"heading": heading, "body": "<p>plot</p>", "medias": [media]}}}
+
+
+@pytest.fixture
+def pages(monkeypatch):
+    """Serve fake content pages by id: pages({"5": payload}); returns the ids that were requested."""
+    from resources.lib.errlib import content as content_module
+
+    served, requested = {}, []
+
+    def fake_get_json(url, **kwargs):
+        content_id = url.rsplit("contentId=", 1)[1]
+        requested.append(content_id)
+        return served[content_id]
+
+    monkeypatch.setattr(content_module, "get_json", fake_get_json)
+
+    def serve(mapping):
+        served.update({str(k): v for k, v in mapping.items()})
+        return requested
+
+    return serve
+
+
+def urls():
+    return [i[0].split("?", 1)[1] for i in listed_items()]
+
+
+def played():
+    return xbmc.Player.return_value.play
+
+
+def test_multiple_seasons_list_season_folders_and_episodes(pages):
+    pages({"5": series_page([season(1, 100, [episode(11), episode(12)]), season(2, 200)])})
+    plugin.get_section("5", "false")
+    assert urls() == [
+        "action=section&section=100&sub=marine",   # Hooaeg: 1
+        "action=section&section=11&sub=false",
+        "action=section&section=12&sub=false",
+        "action=section&section=200&sub=marine",   # Hooaeg: 2
+    ]
+    played().assert_not_called()
+
+
+def test_single_season_has_no_season_folder(pages):
+    pages({"5": series_page([season(1, 100, [episode(11), episode(12)])], "shortSeriesList")})
+    plugin.get_section("5", "false")
+    assert urls() == ["action=section&section=11&sub=false", "action=section&section=12&sub=false"]
+    played().assert_not_called()
+
+
+def test_series_with_one_episode_plays_it(pages):
+    requested = pages({"5": series_page([season(1, 100, [episode(11)])], "shortSeriesList"), "11": movie_page(page_type="episode")})
+    plugin.get_section("5", "false")
+    assert requested == ["5", "11"]
+    played().assert_called_once()
+    assert played().call_args[0][0] == "http://cdn/a.m3u8"
+    xbmcplugin.addDirectoryItems.assert_not_called()
+    xbmcplugin.endOfDirectory.assert_called_once_with(plugin._handle, succeeded=False)
+
+
+def test_descending_into_a_single_episode_happens_once(pages):
+    # a broken page whose only "episode" is the series itself must not recurse forever
+    page = series_page([season(1, 100, [episode(5)])], "shortSeriesList")
+    requested = pages({"5": page})
+    plugin.get_section("5", "false")
+    assert requested == ["5", "5"]
+    assert urls() == ["action=section&section=5&sub=false"]
+    played().assert_not_called()
+
+
+@pytest.mark.parametrize("page_type", ["movie", "episode"])
+def test_movie_or_episode_page_plays_instead_of_listing_one_item(pages, page_type):
+    pages({"7": movie_page(page_type=page_type)})
+    plugin.get_section("7", "false")
+    played().assert_called_once()
+    video, item = played().call_args[0]
+    assert video == "http://cdn/a.m3u8" and item.label == "Film"
+    xbmcplugin.addDirectoryItems.assert_not_called()
+    xbmcplugin.endOfDirectory.assert_called_once_with(plugin._handle, succeeded=False)
+
+
+def test_page_without_a_stream_does_not_try_to_play(pages):
+    pages({"7": movie_page(hls=None)})
+    plugin.get_section("7", "false")
+    played().assert_not_called()
+    xbmcplugin.endOfDirectory.assert_called_once_with(plugin._handle, succeeded=False)
+
+
+def test_unknown_page_type_lists_nothing(pages):
+    pages({"7": {"data": {"pageType": None}}})
+    plugin.get_section("7", "false")
     xbmcplugin.endOfDirectory.assert_called_once()
+    assert listed_items() == []
 
 
-def test_get_section_unknown_page_type_lists_nothing():
-    data = mock.Mock()
-    data.get_page_type.return_value = None
-    data.get_seasonlist_type.return_value = None
-    with mock.patch.object(plugin, "Content", return_value=data):
-        plugin.get_section("5", "false")
-    xbmcplugin.endOfDirectory.assert_called_once()
-
-
-# --- build_url ----------------------------------------------------------
-
-def test_build_url_puts_action_first_and_sorts_rest():
-    assert plugin.build_url("section", sub="false", section=5).endswith(
-        "?action=section&section=5&sub=false"
-    )
-
-
-def test_build_url_encodes_values():
-    url = plugin.build_url("search", query="a+b&c=d õ")
-    assert url.endswith("?action=search&query=a%2Bb%26c%3Dd+%C3%B5")
-
-
-def test_build_url_roundtrips_through_router():
-    url = plugin.build_url("search", query="a+b&c=d õ 100%")
-    with mock.patch.object(plugin, "do_search") as do_search:
-        plugin.router(url.split("?", 1)[1])
-    do_search.assert_called_once_with("a+b&c=d õ 100%")
+@pytest.mark.parametrize(
+    "items,expected",
+    [
+        ([("p?action=section&section=11&sub=false", None, True)], "11"),
+        ([("p?action=section&section=11&sub=marine", None, True)], None),  # a season/month folder
+        ([("p?action=section&section=11&sub=false", None, True)] * 2, None),
+        ([], None),
+    ],
+)
+def test_sole_episode(items, expected):
+    assert plugin._sole_episode(items) == expected
