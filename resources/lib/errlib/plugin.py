@@ -14,7 +14,8 @@ import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
 from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
-from resources.lib.errlib.live import CHANNELS, RADIO, stream_url
+from resources.lib.errlib.live import CHANNELS, resolve
+from resources.lib.errlib.log import log
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
@@ -112,21 +113,49 @@ def list_category():
 
 
 def get_live():
-    """All live TV and radio channels, each playing its public HLS stream directly."""
+    """All live TV and radio channels. Clicking one resolves its stream at that moment (play_live)."""
+    log("live: listing {} channels".format(len(CHANNELS)))
     items = list()
-    use_isa = __settings__.getSetting("isa") == "true" and inputstreamhelper.Helper("hls").check_inputstream()
     for channel in CHANNELS:
-        item = xbmcgui.ListItem(channel.name, path=stream_url(channel))
+        item = xbmcgui.ListItem(channel.name)
         set_art(item, channel.image)
-        kind = "Music" if channel.kind == RADIO else "Video"
-        item.setInfo(type=kind, infoLabels={"title": channel.name})
+        item.setInfo(type="Video", infoLabels={"title": channel.name})
         item.setProperty("IsPlayable", "true")
-        if use_isa:
-            item.setProperty("inputstream", "inputstream.adaptive")
-            item.setProperty("inputstream.adaptive.manifest_type", "hls")
-        items.append((stream_url(channel), item, False))
+        items.append((build_url("play_live", channel=channel.id), item, False))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
+
+
+def play_live(channel_id):
+    """Resolve and start one live channel (clear HLS for radio, DASH + Widevine for TV)."""
+    channel = next((c for c in CHANNELS if c.id == channel_id), None)
+    if channel is None:
+        log("live: unknown channel {!r}".format(channel_id))
+        return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
+    stream = resolve(channel)
+    log("live {}: url={} drm={}".format(channel.id, stream.url, stream.drm))
+    item = xbmcgui.ListItem(channel.name, path=stream.url)
+    set_art(item, channel.image)
+    item.setInfo(type="Video", infoLabels={"title": channel.name})
+    item.setContentLookup(False)
+    if stream.drm:
+        helper_ok = is_helper.check_inputstream()
+        log("live {}: widevine inputstream available={}".format(channel.id, helper_ok))
+        if not helper_ok:
+            return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
+        item.setMimeType(MIME_TYPE)
+        item.setProperty("inputstream", is_helper.inputstream_addon)
+        item.setProperty("inputstream.adaptive.manifest_type", PROTOCOL)
+        item.setProperty("inputstream.adaptive.license_type", DRM)
+        item.setProperty(
+            "inputstream.adaptive.license_key",
+            stream.license_server + "|X-AxDRM-Message=" + stream.token + "|R{SSM}|",
+        )
+    else:
+        item.setMimeType("application/vnd.apple.mpegurl")
+        item.setProperty("inputstream", "inputstream.adaptive")
+        item.setProperty("inputstream.adaptive.manifest_type", "hls")
+    xbmcplugin.setResolvedUrl(_handle, True, item)
 
 
 def search_menu():
@@ -509,6 +538,7 @@ def get_all_shows(type, letter=None):
 def router(paramstring):
     # parse_qsl already URL-decodes values, so no further unquoting is needed.
     params = dict(parse_qsl(paramstring))
+    log("route: {}".format(paramstring or "(main menu)"))
     if not params:
         list_category()
         return
@@ -524,6 +554,8 @@ def router(paramstring):
         do_search(params.get("query") or None)
     elif action == "live":
         get_live()
+    elif action == "play_live":
+        play_live(params["channel"])
     elif action == "search_menu":
         search_menu()
     elif action == "clear_history":

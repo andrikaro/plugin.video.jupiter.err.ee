@@ -41,3 +41,11 @@ def test_live_channels_still_match_the_api():
         media = next(b["liveMedia"] for b in blocks if b.get("liveBlock"))
         assert media["src"].endswith("/live/{}.m3u8".format(channel.id))
         assert media["config"]["type"] == channel.kind
+
+
+def test_tv_channels_publish_dash_and_a_widevine_licence():
+    from resources.lib.errlib import live
+
+    for channel in (c for c in live.CHANNELS if c.kind == live.TV):
+        stream = live.resolve(channel)
+        assert stream.drm and stream.url.endswith(".mpd") and stream.license_server and stream.token

@@ -8,6 +8,10 @@ API request per channel; ``tests/test_live_contract.py`` checks it against the r
 
 from collections import namedtuple
 
+from .constants import ERR_API_BASEURL, ERR_API_VERSION
+from .helpers import get_json
+from .log import log
+
 LIVE_URL = "https://live.err.ee/live/{}.m3u8"
 
 Channel = namedtuple("Channel", "id name kind image")
@@ -29,3 +33,36 @@ CHANNELS = [
 
 def stream_url(channel):
     return LIVE_URL.format(channel.id)
+
+
+Stream = namedtuple("Stream", "url drm license_server token")
+
+
+def plain_stream(channel):
+    return Stream(stream_url(channel), False, None, None)
+
+
+def resolve(channel):
+    """How to play a channel right now.
+
+    The plain HLS URL only works for clear streams: the TV segments answer ``403`` with a
+    ``drm: true`` header, so TV is played through the DASH + Widevine details published in the
+    channel's ``liveMedia.config.drm`` (the JWT is a licence token: never cached, never logged).
+    Radio publishes no DRM sources and plays the plain HLS stream.
+    """
+    url = "{}{}/category/getByUrl?url={}&domain=jupiter.err.ee".format(
+        ERR_API_BASEURL, ERR_API_VERSION, channel.id
+    )
+    try:
+        blocks = get_json(url, should_cache=lambda data: False)["data"]["category"]["frontPage"]
+        media = next(block["liveMedia"] for block in blocks if block.get("liveBlock"))
+        drm = media["config"].get("drm") or {}
+    except (RuntimeError, ValueError, KeyError, StopIteration, TypeError) as error:
+        log("live {}: could not read the channel page ({!r}); trying the plain stream".format(channel.id, error))
+        return plain_stream(channel)
+    sources = drm.get("srcs") or {}
+    server = (drm.get("licenseServerUrls") or {}).get("widevine")
+    if sources.get("dash") and drm.get("jwt") and server:
+        return Stream(sources["dash"], True, server, drm["jwt"])
+    log("live {}: no DRM sources published, using the plain stream".format(channel.id))
+    return plain_stream(channel)

@@ -28,7 +28,7 @@ def _install_kodi_stubs():
     sys.modules["xbmcvfs"].translatePath.side_effect = lambda p: p
 
     # NOTE: a stub for ListItem keeps what the addon passes to it for assertions.
-    sys.modules["xbmcgui"].ListItem.side_effect = lambda label="", **kw: mock.MagicMock(label=label)
+    sys.modules["xbmcgui"].ListItem.side_effect = lambda label="", path=None, **kw: mock.MagicMock(label=label, path=path)
 
 
 _install_kodi_stubs()

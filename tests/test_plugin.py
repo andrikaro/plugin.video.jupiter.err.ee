@@ -523,18 +523,105 @@ def test_colored_wraps_in_the_chosen_colour_or_leaves_text_plain():
 
 # --- live channels ------------------------------------------------------
 
-def test_live_lists_every_tv_and_radio_channel_with_its_stream():
+def test_live_lists_every_tv_and_radio_channel():
     plugin.get_live()
     entries = listed_items()
     assert [e[1].label for e in entries] == [
         "ETV", "ETV2", "ETV+", "Vikerraadio", "Klassikaraadio", "Raadio 2", "Raadio 4", "Raadio Tallinn",
     ]
-    assert entries[0][0] == "https://live.err.ee/live/etv.m3u8"
-    assert entries[-1][0] == "https://live.err.ee/live/raadiotallinn.m3u8"
+    assert entries[0][0].endswith("?action=play_live&channel=etv")
+    assert entries[-1][0].endswith("?action=play_live&channel=raadiotallinn")
     assert all(e[2] is False for e in entries)  # playable items, not folders
-    assert all(e[1].setProperty.call_args_list[0][0] == ("IsPlayable", "true") for e in entries)
-    assert [e[1].setInfo.call_args[1]["type"] for e in entries] == ["Video"] * 3 + ["Music"] * 5
+    assert all(("IsPlayable", "true") in [c[0] for c in e[1].setProperty.call_args_list] for e in entries)
     xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def live_page(drm):
+    media = {"src": "//live.err.ee/live/x.m3u8", "config": {"drm": drm}}
+    return {"data": {"category": {"frontPage": [{"liveBlock": False}, {"liveBlock": True, "liveMedia": media}]}}}
+
+
+TV_DRM = {
+    "srcs": {"dash": "https://live.err.ee/etv/etv.isml/manifest.mpd", "hls": "https://live.err.ee/etv/etv.isml/master.m3u8"},
+    "licenseServerUrls": {"widevine": "https://lic.test/AcquireLicense"},
+    "jwt": "SECRET.JWT.TOKEN",
+}
+
+
+def resolved():
+    call = xbmcplugin.setResolvedUrl.call_args[0]
+    return call[1], call[2]
+
+
+def test_tv_channel_plays_dash_with_the_widevine_licence(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    with mock.patch.object(plugin, "is_helper") as helper:
+        helper.check_inputstream.return_value = True
+        helper.inputstream_addon = "inputstream.adaptive"
+        plugin.play_live("etv")
+    ok, item = resolved()
+    assert ok is True
+    assert item.path == "https://live.err.ee/etv/etv.isml/manifest.mpd"
+    props = {c[0][0]: c[0][1] for c in item.setProperty.call_args_list}
+    assert props["inputstream.adaptive.manifest_type"] == "mpd"
+    assert props["inputstream.adaptive.license_key"] == "https://lic.test/AcquireLicense|X-AxDRM-Message=SECRET.JWT.TOKEN|R{SSM}|"
+
+
+def test_the_licence_token_is_never_logged(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    xbmc.log.reset_mock()
+    with mock.patch.object(plugin, "is_helper"):
+        plugin.play_live("etv")
+    assert xbmc.log.called
+    assert not any("SECRET" in str(c) for c in xbmc.log.call_args_list)
+
+
+def test_tv_channel_without_widevine_inputstream_does_not_start(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    with mock.patch.object(plugin, "is_helper") as helper:
+        helper.check_inputstream.return_value = False
+        plugin.play_live("etv")
+    assert resolved()[0] is False
+
+
+def test_radio_channel_plays_the_plain_hls_stream(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page({"srcs": False, "jwt": "x"}))
+    plugin.play_live("vikerraadio")
+    ok, item = resolved()
+    assert ok is True and item.path == "https://live.err.ee/live/vikerraadio.m3u8"
+    props = {c[0][0]: c[0][1] for c in item.setProperty.call_args_list}
+    assert props == {"inputstream": "inputstream.adaptive", "inputstream.adaptive.manifest_type": "hls"}
+
+
+def test_unreadable_channel_page_falls_back_to_the_plain_stream(monkeypatch):
+    from resources.lib.errlib import live
+
+    def broken(url, **kw):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(live, "get_json", broken)
+    plugin.play_live("etv2")
+    ok, item = resolved()
+    assert ok is True and item.path == "https://live.err.ee/live/etv2.m3u8"
+
+
+def test_unknown_live_channel_is_rejected():
+    plugin.play_live("nope")
+    assert resolved()[0] is False
+
+
+def test_play_live_routes():
+    with mock.patch.object(plugin, "play_live") as play_live:
+        plugin.router("action=play_live&channel=etv")
+    play_live.assert_called_once_with("etv")
 
 
 def test_live_routes():
