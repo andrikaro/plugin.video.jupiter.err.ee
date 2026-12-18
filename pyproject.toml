@@ -1,0 +1,25 @@
+[tool.ruff]
+# The addon still runs on Kodi 18 (Python 2.7), so don't modernise syntax: no pyupgrade rules.
+target-version = "py37"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "B",  # bugbear
+    "I",  # import order
+]
+ignore = [
+    "E501",  # long lines: formatting is left to the editor/black
+    "B905",  # zip(strict=...) is Python 3.10+, the addon supports 2.7
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["resources", "addon"]
+known-third-party = ["xbmc", "xbmcaddon", "xbmcgui", "xbmcplugin", "xbmcvfs", "inputstreamhelper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

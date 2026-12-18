@@ -1,14 +1,8 @@
 # coding: utf-8
 from __future__ import unicode_literals
-import json
 
 from . import helpers
-from .constants import (
-    ERR_API_BASEURL,
-    ERR_API_VERSION,
-    EMPTYSTRING,
-    DEFAULT_VERTICAL_PHOTO
-)
+from .constants import DEFAULT_VERTICAL_PHOTO, EMPTYSTRING, ERR_API_BASEURL, ERR_API_VERSION
 
 
 class Category:

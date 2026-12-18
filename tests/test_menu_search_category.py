@@ -4,14 +4,12 @@ from unittest import mock
 
 import pytest
 
-from resources.lib.errlib import category as category_module
 from resources.lib.errlib import helpers
 from resources.lib.errlib import menu as menu_module
 from resources.lib.errlib import search as search_module
 from resources.lib.errlib.category import Category
 from resources.lib.errlib.menu import Menu
 from resources.lib.errlib.search import Search
-
 
 # --- Menu ---------------------------------------------------------------
 

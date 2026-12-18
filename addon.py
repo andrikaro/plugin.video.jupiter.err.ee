@@ -1,8 +1,9 @@
 # coding: utf-8
-from __future__ import (absolute_import, division,
-                        print_function, unicode_literals)
+from __future__ import absolute_import, division, print_function, unicode_literals
+
 import os
 import sys
+
 import inputstreamhelper
 
 try:
@@ -11,21 +12,17 @@ except ImportError:
     from urlparse import parse_qsl
 
 import xbmc
-import xbmcgui
 import xbmcaddon
+import xbmcgui
 import xbmcplugin
 
-from resources.lib.errlib.menu import Menu
 import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
+from resources.lib.errlib.constants import ERR_API_BASEURL, ERR_API_VERSION
 from resources.lib.errlib.content import Content
+from resources.lib.errlib.menu import Menu
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
-
-from resources.lib.errlib.constants import (
-    ERR_API_BASEURL,
-    ERR_API_VERSION
-)
 
 # import web_pdb
 
@@ -82,40 +79,40 @@ def search_menu():
     items = list()
     search_history = SearchHistory()
     history = search_history.get_history()
-    
+
     # Add "New Search" option at the top
     search_icon = os.path.join(ADDON.getAddonInfo('path'), 'resources', 'search.png')
     item = xbmcgui.ListItem(ADDON.getLocalizedString(30019))  # "New Search"
     item.setArt({'fanart': search_icon, 'poster': search_icon, 'icon': search_icon})
     items.append((PATH + '?action=search', item, True))
-    
+
     # Add history entries
     for entry in history:
         query = entry['query']
         item = xbmcgui.ListItem(query)
         item.setArt({'fanart': FANART})
-        
+
         # Add context menu for deleting individual entry
         try:
             from urllib.parse import quote_plus
         except ImportError:
             from urllib import quote_plus
-        
+
         context_menu = [
             (ADDON.getLocalizedString(30015),  # "Delete from history"
              'RunPlugin({0}?action=delete_history&query={1})'.format(PATH, quote_plus(query.encode('utf-8'))))
         ]
         item.addContextMenuItems(context_menu)
-        
+
         items.append((PATH + '?action=search&query={}'.format(quote_plus(query.encode('utf-8'))), item, True))
-    
+
     # Add "Clear History" option at the bottom (only if history exists)
     if history:
         clear_text = ADDON.getLocalizedString(30020) or "Clear History"
         item = xbmcgui.ListItem('[COLOR red]{}[/COLOR]'.format(clear_text))
         item.setArt({'fanart': FANART})
         items.append((PATH + '?action=clear_history', item, True))
-    
+
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -133,15 +130,15 @@ def do_search(query=None):
     # Get query from user input if not provided
     if query is None:
         query = get_search_string()
-    
+
     # If user cancelled the search dialog, return early
     if not query:
         return
-    
+
     # Add query to search history
     search_history = SearchHistory()
     search_history.add_entry(query)
-    
+
     # Execute search with the query
     search = Search(search_phrase=query)
     items = list()
@@ -166,23 +163,23 @@ def do_search(query=None):
 def clear_search_history():
     """Clear all search history with user confirmation"""
     dialog = xbmcgui.Dialog()
-    
+
     # Get localized strings
     title = ADDON.getLocalizedString(30016)  # "Clear Search History"
     message = ADDON.getLocalizedString(30017)  # "Are you sure you want to clear all search history?"
-    
+
     # Show confirmation dialog
     confirmed = dialog.yesno(title, message)
-    
+
     if confirmed:
         # Clear the history
         search_history = SearchHistory()
         search_history.clear()
-        
+
         # Get notification strings
         notif_title = ADDON.getLocalizedString(30016) or "Clear Search History"
         notif_message = ADDON.getLocalizedString(30018) or "Search history cleared"
-        
+
         # Show success notification
         dialog.notification(
             notif_title,
@@ -190,7 +187,7 @@ def clear_search_history():
             xbmcgui.NOTIFICATION_INFO,
             3000
         )
-    
+
     # Refresh the container to update the menu
     xbmc.executebuiltin('Container.Refresh')
 
@@ -199,7 +196,7 @@ def delete_history_entry(query):
     """Delete a specific search history entry"""
     search_history = SearchHistory()
     search_history.remove_entry(query)
-    
+
     # Refresh the container to update the menu
     xbmc.executebuiltin('Container.Refresh')
 
@@ -335,9 +332,9 @@ def get_section(section, sub=''):
         helper = inputstreamhelper.Helper('hls')
         if 'true' in __settings__.getSetting('isa') and helper.check_inputstream():
             if KODI_VERSION_MAJOR >= 19:
-            	item.setProperty('inputstream','inputstream.adaptive')
+                item.setProperty('inputstream','inputstream.adaptive')
             else:
-            	item.setProperty('inputstreamaddon','inputstream.adaptive')
+                item.setProperty('inputstreamaddon','inputstream.adaptive')
             item.setProperty('inputstream.adaptive.manifest_type', 'hls')
             item.setProperty('IsPlayable', 'True')
             item.setProperty('isFolder', 'False')
