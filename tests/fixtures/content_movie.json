@@ -1,0 +1,1090 @@
+{
+ "apiVersion": "2.0",
+ "data": {
+  "category": [
+   {
+    "allowContentPhoto": 1,
+    "analyticsId": "UA-21111330-48",
+    "backgroundPhotoId": null,
+    "color": "#000000",
+    "commenting": 2,
+    "contentVisible": 0,
+    "coverPhotoId": null,
+    "coverPhotoUrl": null,
+    "depth": 2,
+    "disableScanpix": 0,
+    "domain": "jupiter.err.ee",
+    "domainType": "vod",
+    "eMail": "",
+    "fullCoverPhoto": null,
+    "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+    "host": null,
+    "id": 4135,
+    "idec": "000000",
+    "isPodcast": 0,
+    "lang": "1",
+    "lead": "",
+    "lft": 2949,
+    "musicStyle": 1,
+    "name": "Saated",
+    "newsSiteUrl": "",
+    "parentId": 4133,
+    "passive": 0,
+    "photoId": "2350764",
+    "postToSocialmedia": 0,
+    "radiomanId": "",
+    "relativePath": "Jupiter > Video > Saated",
+    "rgt": 3000,
+    "rootCategoryId": 3905,
+    "slogan": null,
+    "springId": null,
+    "type": 1,
+    "typologyPath": "jupiter/video/saated",
+    "url": "v-saated"
+   },
+   {
+    "allowContentPhoto": 1,
+    "analyticsId": "UA-21111330-48",
+    "backgroundPhotoId": null,
+    "color": "#000000",
+    "commenting": 2,
+    "contentVisible": 0,
+    "coverPhotoId": null,
+    "coverPhotoUrl": null,
+    "depth": 3,
+    "disableScanpix": 0,
+    "domain": "jupiter.err.ee",
+    "domainType": "vod",
+    "eMail": "",
+    "fullCoverPhoto": null,
+    "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+    "host": null,
+    "id": 4500,
+    "idec": "000000",
+    "isPodcast": 0,
+    "lang": "1",
+    "lead": "",
+    "lft": 3022,
+    "musicStyle": 1,
+    "name": "Kultuur",
+    "newsSiteUrl": "",
+    "parentId": 4498,
+    "passive": 0,
+    "photoId": "2350764",
+    "postToSocialmedia": 0,
+    "radiomanId": "",
+    "relativePath": "Jupiter > Video > Teemad > Kultuur",
+    "rgt": 3023,
+    "rootCategoryId": 3905,
+    "slogan": null,
+    "springId": null,
+    "type": 1,
+    "typologyPath": "jupiter/video/teemad/kultuur",
+    "url": "kultuur"
+   },
+   {
+    "allowContentPhoto": 1,
+    "analyticsId": "UA-21111330-48",
+    "backgroundPhotoId": null,
+    "color": "#000000",
+    "commenting": 2,
+    "contentVisible": 0,
+    "coverPhotoId": null,
+    "coverPhotoUrl": null,
+    "depth": 3,
+    "disableScanpix": 0,
+    "domain": "jupiter.err.ee",
+    "domainType": "vod",
+    "eMail": "",
+    "fullCoverPhoto": null,
+    "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+    "host": null,
+    "id": 4503,
+    "idec": "000000",
+    "isPodcast": 0,
+    "lang": "1",
+    "lead": "",
+    "lft": 3028,
+    "musicStyle": 1,
+    "name": "Meelelahutus",
+    "newsSiteUrl": "",
+    "parentId": 4498,
+    "passive": 0,
+    "photoId": "2350764",
+    "postToSocialmedia": 0,
+    "radiomanId": "",
+    "relativePath": "Jupiter > Video > Teemad > Meelelahutus",
+    "rgt": 3029,
+    "rootCategoryId": 3905,
+    "slogan": null,
+    "springId": null,
+    "type": 1,
+    "typologyPath": "jupiter/video/teemad/meelelahutus",
+    "url": "meelelahutus"
+   }
+  ],
+  "categoryContents": [],
+  "futureContent": [],
+  "mainContent": {
+   "anotherDomainContent": true,
+   "body": "",
+   "bodyGalleries": [],
+   "bodyMedias": [],
+   "bodyPhotos": [],
+   "bodyTrustedHtmls": [],
+   "canonicalUrl": "https://jupiter.err.ee/1608203800",
+   "clips": [],
+   "color": "#000000",
+   "commenting": 2,
+   "contentOrder": 0,
+   "country": "ETV",
+   "created": 1620332400,
+   "druidStats": {
+    "content": {
+     "contentId": 1608203800,
+     "contentType": "movie",
+     "country": "ETV",
+     "heading": "10 aastat Eesti Laulu",
+     "progId": 10156325747,
+     "rootContentId": 0,
+     "seriesHeading": "",
+     "statsHeading": "10 aastat Eesti Laulu",
+     "year": "2018"
+    },
+    "media": {
+     "mediaFile": "2018-003790-0001_0001_XHD_10-AASTAT-EESTI-LAULU_ERR.mp4",
+     "mediaFolder": "vod",
+     "mediaId": 1270840,
+     "mediaType": "video"
+    },
+    "tx": []
+   },
+   "editor": "",
+   "episode": 0,
+   "fancyUrl": "10-aastat-eesti-laulu",
+   "formatedTimes": {
+    "created": "06.05.2021 23:20",
+    "dayShortName": "K",
+    "programStart": "11.05.2022",
+    "publicStart": "06.05.2021 23:20",
+    "scheduleStart": "11.05.2022 23:25",
+    "shortScheduleStart": "11.05.2022",
+    "updated": "06.05.2021 23:20"
+   },
+   "galleries": [],
+   "heading": "10 aastat Eesti Laulu",
+   "heroImage": [],
+   "horizontalPhotos": [
+    {
+     "created": 1712920744,
+     "format": "jpg",
+     "id": 2350764,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h2d9et1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h1645t11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h97d9t15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h0183t16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h19c3t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hc28at22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h8f3ft24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h8834t26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764he5ddt37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764ha127t44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h5f18t46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h9d20t47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h09c1t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h51b3t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hb7cat52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h6110t6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h1056t60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hecf7t61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hacf4t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hd9ect64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h3a5ft65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h8192t66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h8733t67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h8fd8t68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764he351t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h5738t70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h88f9t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h2c60t72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764h1d74t8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2024/04/12/2350764hfb13t80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/12/2350764h31af.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/12/2350764h31af.jpg",
+     "type": 0,
+     "version": 0
+    }
+   ],
+   "horizontalPoster": [
+    {
+     "created": 1519989087,
+     "format": "jpg",
+     "id": 460933,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd287t1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h8bbet11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h2250t15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h60dft16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9b21t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9ee2t22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h0874t24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb8c6t26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hc4f2t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h671et44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h7366t46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd167t47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h0881t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hf157t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hf6fat52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h5256t6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hc3bct60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h17e3t61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h8693t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h3438t64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb828t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933he1f6t66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h6197t67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb66bt68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hff01t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h979bt70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9d50t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hbd51t72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd72dt8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h2378t80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2018/03/02/460933h99e3.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2018/03/02/460933h99e3.jpg",
+     "type": 2,
+     "version": 0
+    }
+   ],
+   "id": 1608203800,
+   "iframeMediaUrl": "",
+   "lastChangedBy": 15920,
+   "lead": "<p>Ülevaade muusikakonkursi \"Eesti Laul\" värvikast teekonnast kümne aasta jooksul, kus tegijad meenutavad konkursi suurimaid võite ja valusamaid kaotusi; mis on põhjustanud enim skandaale ning miks meile seda konkurssi üldse on vaja.</p>",
+   "makers": [
+    {
+     "name": "Margit Ossipova",
+     "type": "Produtsent",
+     "typeId": 17
+    },
+    {
+     "name": "Anu Välba",
+     "type": "Toimetaja",
+     "typeId": 14
+    },
+    {
+     "name": "Rauno Viltrop",
+     "type": "Režissöör",
+     "typeId": 10
+    }
+   ],
+   "medias": [
+    {
+     "4k": 0,
+     "bodyEn": "",
+     "bodyEt": "Ülevaade muusikakonkursi \"Eesti Laul\" värvikast teekonnast kümne aasta jooksul, kus tegijad meenutavad konkursi suurimaid võite ja valusamaid kaotusi; mis on põhjustanud enim skandaale ning miks meile seda konkurssi üldse on vaja. Toimetaja Anu Välba, režissöör Rauno Viltrop, produtsent Margit Ossipova.",
+     "bodyRu": "",
+     "cacheIndex": 0,
+     "catchupDays": 98318,
+     "embedDisabled": 0,
+     "fhd": 1,
+     "file": "2018-003790-0001_0001_XHD_10-AASTAT-EESTI-LAULU_ERR.mp4",
+     "filename": "2018-003790-0001_0001_XHD_10-AASTAT-EESTI-LAULU_ERR.mp4",
+     "folder": "vod",
+     "hd": 1,
+     "headingEn": "",
+     "headingEt": "10 aastat Eesti Laulu",
+     "headingRu": "",
+     "id": 1270840,
+     "isPg": false,
+     "jwt": null,
+     "ld": 0,
+     "licenseServerUrl": {
+      "fairPlay": "https://drm-fairplay-licensing.axprod.net/AcquireLicense",
+      "playReady": "https://drm-playready-licensing.axprod.net/AcquireLicense",
+      "widevine": "https://drm-widevine-licensing.axprod.net/AcquireLicense"
+     },
+     "mediaHash": null,
+     "mediaId": 1270840,
+     "mediaInfo": {
+      "aspectRatio": "16:9",
+      "duration": "2600"
+     },
+     "mediaRadiomanId": 0,
+     "ord": 0,
+     "periods": [
+      {
+       "publicEnd": 10261424818,
+       "publicStart": 1621248418,
+       "vodReqId": 10493976567
+      },
+      {
+       "publicEnd": 10292220554,
+       "publicStart": 1652303354,
+       "vodReqId": 10656761244
+      }
+     ],
+     "photoId": 0,
+     "photos": [],
+     "podcastUrl": "",
+     "publicEnd": 0,
+     "restrictions": {
+      "drm": false,
+      "geoBlock": false
+     },
+     "sd": 1,
+     "skd": "",
+     "src": {
+      "dash": "//vod.err.ee/dash/vod/1270840/2/v/manifest.mpd",
+      "dashNew": "//vod.err.ee/dash/vod/1270840/2/v/manifest.mpd",
+      "dashNoSub": "//vod.err.ee/dash/vod/1270840/2/v/nosub/manifest.mpd",
+      "file": "//vod.err.ee/file/vod/1270840.mp4",
+      "hls": "//vod.err.ee/hls/vod/1270840/2/v/master.m3u8",
+      "hls2": "//vod.err.ee/hls/vod/1270840/2/v/master.m3u8",
+      "hlsNew": "//vod.err.ee/hls/vod/1270840/2/v/master.m3u8",
+      "hlsNoSub": "//vod.err.ee/hls/vod/1270840/2/v/nosub/master.m3u8",
+      "id": 1270840,
+      "ratio": "16:9"
+     },
+     "subtitles": [
+      {
+       "exported": 1,
+       "filename": "198231_VA.vtt",
+       "id": 0,
+       "name": "eesti",
+       "src": "https://services.err.ee/subtitles/file/198231/198231_VA.vtt",
+       "srclang": "VA",
+       "subId": 198231,
+       "version": 1
+      }
+     ],
+     "type": "video",
+     "version": 1,
+     "versionId": 10157615274
+    }
+   ],
+   "originalTitle": "",
+   "parentContentId": 0,
+   "parentContentPath": "[]",
+   "photos": [
+    {
+     "created": 1519989087,
+     "format": "jpg",
+     "id": 460933,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd287t1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h8bbet11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h2250t15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h60dft16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9b21t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9ee2t22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h0874t24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb8c6t26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hc4f2t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h671et44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h7366t46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd167t47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h0881t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hf157t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hf6fat52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h5256t6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hc3bct60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h17e3t61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h8693t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h3438t64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb828t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933he1f6t66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h6197t67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hb66bt68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hff01t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h979bt70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h9d50t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hbd51t72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933hd72dt8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2018/03/02/460933h2378t80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2018/03/02/460933h99e3.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2018/03/02/460933h99e3.jpg",
+     "type": 2,
+     "version": 0
+    }
+   ],
+   "polls": [],
+   "primaryCategoryId": 4135,
+   "progId": 10156325747,
+   "publicStart": 1620332400,
+   "radiomanId": 0,
+   "relatedRadiomanIds": [],
+   "rootCategoryId": 3905,
+   "rootContentId": 0,
+   "scheduleStart": 1652300700,
+   "season": 0,
+   "seriesType": 0,
+   "squarePhotos": [],
+   "statsHeading": "10 aastat Eesti Laulu",
+   "statsSeriesTitle": "",
+   "subHeading": "",
+   "txReqId": 1,
+   "type": "movie",
+   "updated": 1620332400,
+   "url": "https://jupiter.err.ee/1608203800/10-aastat-eesti-laulu",
+   "verticalPhotos": [
+    {
+     "created": 1652277602,
+     "format": "jpg",
+     "id": 1468900,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h2acdt1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h175ct11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hbfeat15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h0b96t16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hb6aet2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hd5a9t22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h793et24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h8d0dt26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900he286t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hc9c3t44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h680et46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h4bcbt47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h7933t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h7272t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hc162t52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h42c7t6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900he904t60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h2a71t61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h68c9t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hef5at64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h5a03t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h098bt66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h8722t67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hd0ddt68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h6029t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hcdbbt70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900hb1c9t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h1ac9t72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h252ft8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2022/05/11/1468900h0c0at80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2022/05/11/1468900h3a37.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2022/05/11/1468900h3a37.jpg",
+     "type": 1,
+     "version": 0
+    }
+   ],
+   "vodSiteContent": "video",
+   "vodSiteDomain": "jupiter.err.ee",
+   "vodSiteUrl": "https://jupiter.err.ee/1608203800/10-aastat-eesti-laulu",
+   "year": "2018"
+  },
+  "nextContent": [],
+  "pageType": "movie",
+  "seasonList": []
+ }
+}

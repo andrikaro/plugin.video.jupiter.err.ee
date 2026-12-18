@@ -1,0 +1,498 @@
+{
+ "apiVersion": "2.0",
+ "data": {
+  "category": {
+   "frontPage": [
+    {
+     "data": [
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610214683",
+       "fancyUrl": "viimane-sild",
+       "hasActiveMedia": true,
+       "heading": "Viimane sild",
+       "id": 1610214683,
+       "parentContentPath": "[]",
+       "primaryCategoryId": 3199,
+       "rootCategoryId": 3905,
+       "rootContentId": 0,
+       "scheduleStart": 1797537900,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "movie",
+       "verticalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "Viimane sild",
+         "captionRu": "",
+         "created": 1797197230,
+         "format": "jpg",
+         "id": 3917500,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917500h1b0dt17.jpg",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917500hdaa2t2.jpg",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917500ha54dt34.jpg",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917500h5524t60.jpg",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917500h9885t80.jpg",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/13/3917500h462c.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/13/3917500h462c.jpg",
+         "type": 1,
+         "version": 0
+        }
+       ]
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610214662",
+       "fancyUrl": "erso-helisev-sajand",
+       "hasActiveMedia": true,
+       "heading": "ERSO helisev sajand",
+       "id": 1610214662,
+       "parentContentPath": "[]",
+       "primaryCategoryId": 3199,
+       "rootCategoryId": 3905,
+       "rootContentId": 0,
+       "scheduleStart": 1798918800,
+       "squarePhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "Priit Mürk/ERR",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "ERSO helisev sajand",
+         "captionRu": "",
+         "created": 1797499708,
+         "format": "jpg",
+         "id": 3924172,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924172h9572t17.jpg",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924172h1db7t2.jpg",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924172h3c5ft34.jpg",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924172ha8d9t60.jpg",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924172h2e20t80.jpg",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/17/3924172h6096.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/17/3924172h6096.jpg",
+         "type": 4,
+         "version": 0
+        }
+       ],
+       "subHeading": "",
+       "type": "movie",
+       "verticalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "ERSO helisev sajand",
+         "captionRu": "",
+         "created": 1797196584,
+         "format": "jpg",
+         "id": 3917497,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917497h3402t17.jpg",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917497ha66et2.jpg",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917497h3ed9t34.jpg",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917497hb0det60.jpg",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/13/3917497ha44ct80.jpg",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/13/3917497h6de8.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/13/3917497h6de8.jpg",
+         "type": 1,
+         "version": 0
+        }
+       ]
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610211265",
+       "fancyUrl": "eesti-laulu-garderoobis",
+       "hasActiveMedia": true,
+       "heading": "Eesti Laulu garderoobis",
+       "id": 1610211265,
+       "parentContentPath": "[]",
+       "primaryCategoryId": 4135,
+       "rootCategoryId": 3905,
+       "rootContentId": 0,
+       "scheduleStart": 0,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "series",
+       "verticalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "pressimaterjal",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "Eesti Laulu garderoobis",
+         "captionRu": "",
+         "created": 1796044571,
+         "format": "jpg",
+         "id": 3902329,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/11/30/3902329h5d49t17.jpg",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/11/30/3902329hcda1t2.jpg",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/11/30/3902329h4570t34.jpg",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/11/30/3902329h7321t60.jpg",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/11/30/3902329h7595t80.jpg",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/11/30/3902329hbffe.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/11/30/3902329hbffe.jpg",
+         "type": 1,
+         "version": 0
+        }
+       ]
+      }
+     ],
+     "header": "Uued saated",
+     "headerUrl": "",
+     "highTimeline": true,
+     "liveBlock": false,
+     "manual": {
+      "banner": false,
+      "highTimeline": true
+     }
+    },
+    {
+     "data": [],
+     "header": "Jätka",
+     "headerUrl": "",
+     "highTimeline": false,
+     "liveBlock": false,
+     "manual": {
+      "banner": false,
+      "highTimeline": false,
+      "userBasedTimeline": true,
+      "userBasedTimelineLimit": 21,
+      "userBasedTimelineSource": "history"
+     },
+     "userBasedTimeline": true
+    },
+    {
+     "data": [
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610228290",
+       "fancyUrl": "ponev-poliitaasta",
+       "hasActiveMedia": true,
+       "heading": "Põnev poliitaasta",
+       "id": 1610228290,
+       "parentContentPath": "[1038472,1610208128]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "ERR",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "Erik Moora ja Tõnis Leht",
+         "captionRu": "",
+         "created": 1797543546,
+         "format": "png",
+         "id": 3924874,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924874h3d4et17.png",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924874h0f2dt2.png",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924874h2480t34.png",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924874h4443t60.png",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/17/3924874h44c3t80.png",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/17/3924874h0f40.png",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/17/3924874h0f40.png",
+         "type": 2,
+         "version": 0
+        }
+       ],
+       "primaryCategoryId": 4135,
+       "rootCategoryId": 3905,
+       "rootContentId": 1038472,
+       "scheduleStart": 0,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "clip",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610228293",
+       "fancyUrl": "parimad-puhadefilmid",
+       "hasActiveMedia": true,
+       "heading": "Parimad pühadefilmid",
+       "id": 1610228293,
+       "parentContentPath": "[1038472,1610208128]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "ERR",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "Lauri Kaare ja Kristjan Gold",
+         "captionRu": "",
+         "created": 1797546712,
+         "format": "png",
+         "id": 3924895,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/18/3924895h1e05t17.png",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/18/3924895h1b6et2.png",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/18/3924895h432ct34.png",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/18/3924895hb887t60.png",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/18/3924895h44fat80.png",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/18/3924895he23b.png",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/18/3924895he23b.png",
+         "type": 2,
+         "version": 0
+        }
+       ],
+       "primaryCategoryId": 4135,
+       "rootCategoryId": 3905,
+       "rootContentId": 1038472,
+       "scheduleStart": 0,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "clip",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1610226610",
+       "fancyUrl": "saatejuhid-joulude-ajal-tool",
+       "hasActiveMedia": true,
+       "heading": "Saatejuhid jõulude ajal tööl",
+       "id": 1610226610,
+       "parentContentPath": "[1038472,1610208125]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "\"Ringvaade\"",
+         "captionRu": "",
+         "created": 1797452979,
+         "format": "png",
+         "id": 3922909,
+         "ord": 0,
+         "photoTypes": {
+          "17": {
+           "h": 338,
+           "type": 17,
+           "url": "https://s.err.ee/photo/crop/2026/12/16/3922909h9bebt17.png",
+           "w": 600
+          },
+          "2": {
+           "h": 1080,
+           "type": 2,
+           "url": "https://s.err.ee/photo/crop/2026/12/16/3922909h7832t2.png",
+           "w": 1920
+          },
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2026/12/16/3922909h4d47t34.png",
+           "w": 324
+          },
+          "60": {
+           "h": 270,
+           "type": 60,
+           "url": "https://s.err.ee/photo/crop/2026/12/16/3922909h8509t60.png",
+           "w": 180
+          },
+          "80": {
+           "h": 600,
+           "type": 80,
+           "url": "https://s.err.ee/photo/crop/2026/12/16/3922909h6990t80.png",
+           "w": 400
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2026/12/16/3922909hbc9c.png",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2026/12/16/3922909hbc9c.png",
+         "type": 2,
+         "version": 0
+        }
+       ],
+       "primaryCategoryId": 4135,
+       "rootCategoryId": 3905,
+       "rootContentId": 1038472,
+       "scheduleStart": 0,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "clip",
+       "verticalPhotos": []
+      }
+     ],
+     "header": "Ringvaade",
+     "headerUrl": "/1038472",
+     "highTimeline": false,
+     "liveBlock": false,
+     "manual": {
+      "banner": false,
+      "highTimeline": false
+     }
+    }
+   ],
+   "id": 4135,
+   "name": "Saated"
+  }
+ }
+}

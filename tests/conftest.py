@@ -1,5 +1,8 @@
 # coding: utf-8
 """Test setup: stub out the Kodi Python modules so the addon imports outside Kodi."""
+import io
+import json
+import os
 import sys
 from unittest import mock
 
@@ -52,3 +55,40 @@ def fake_response():
         return resp
 
     return make
+
+
+FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
+
+
+def load_fixture(name):
+    with io.open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+@pytest.fixture
+def api(monkeypatch):
+    """Serve recorded API responses at the HTTP layer.
+
+    Usage: ``api({"getMenuById": "menu.json"})`` - a URL containing the key gets that fixture.
+    Anything unmatched fails the test, so unexpected requests can't slip through.
+    Returns the list of requested URLs.
+    """
+    from resources.lib.errlib import helpers
+
+    requested = []
+
+    def install(routes):
+        def fake_get(url, **kwargs):
+            requested.append(url)
+            for needle, name in routes.items():
+                if needle in url:
+                    resp = mock.Mock(status_code=200)
+                    resp.json.return_value = load_fixture(name)
+                    resp.headers = {}
+                    return resp
+            raise AssertionError("unexpected request: " + url)
+
+        monkeypatch.setattr(helpers._session, "get", fake_get)
+        return requested
+
+    return install

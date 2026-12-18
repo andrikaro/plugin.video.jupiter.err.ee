@@ -1,0 +1,3333 @@
+{
+ "apiVersion": "2.0",
+ "data": {
+  "category": [
+   {
+    "allowContentPhoto": 1,
+    "analyticsId": "UA-21111330-48",
+    "backgroundPhotoId": null,
+    "color": "#000000",
+    "commenting": 2,
+    "contentVisible": 0,
+    "coverPhotoId": null,
+    "coverPhotoUrl": null,
+    "depth": 3,
+    "disableScanpix": 0,
+    "domain": "jupiter.err.ee",
+    "domainType": "vod",
+    "eMail": "",
+    "fullCoverPhoto": null,
+    "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+    "host": null,
+    "id": 4423,
+    "idec": "000000",
+    "isPodcast": 0,
+    "lang": "1",
+    "lead": "",
+    "lft": 3004,
+    "musicStyle": 1,
+    "name": "Komöödia",
+    "newsSiteUrl": "",
+    "parentId": 4136,
+    "passive": 0,
+    "photoId": "2350764",
+    "postToSocialmedia": 0,
+    "radiomanId": "",
+    "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+    "rgt": 3005,
+    "rootCategoryId": 3905,
+    "slogan": null,
+    "springId": null,
+    "type": 1,
+    "typologyPath": "jupiter/video/sarjad/komoodia",
+    "url": "sarjad-komoodia"
+   }
+  ],
+  "categoryContents": [],
+  "futureContent": [],
+  "mainContent": {
+   "anotherDomainContent": true,
+   "body": "",
+   "bodyGalleries": [],
+   "bodyMedias": [],
+   "bodyPhotos": [],
+   "bodyTrustedHtmls": [],
+   "canonicalUrl": "https://jupiter.err.ee/1609290686",
+   "clips": [],
+   "color": "#000000",
+   "commenting": 2,
+   "contentOrder": 0,
+   "country": "Ukraina",
+   "created": 1711105800,
+   "druidStats": {
+    "content": {
+     "contentId": 1609290686,
+     "contentType": "episode",
+     "country": "Ukraina",
+     "heading": "100 000 minutit ninapidi koos",
+     "progId": 10945355690,
+     "rootContentId": 1609290683,
+     "seriesHeading": "100 000 minutit ninapidi koos",
+     "statsHeading": "100 000 minutit ninapidi koos H1 O1",
+     "year": "2020"
+    },
+    "media": {
+     "mediaFile": "2023-028516-0001_0001_XHD_100-TYSJACH-MINUT-VMESTE_ERR.mp4",
+     "mediaFolder": "gb",
+     "mediaId": 2105346,
+     "mediaType": "video"
+    },
+    "tx": []
+   },
+   "editor": "",
+   "episode": 1,
+   "fancyUrl": "100-000-minutit-ninapidi-koos",
+   "formatedTimes": {
+    "created": "22.03.2024 13:10",
+    "dayShortName": "E",
+    "programStart": "14.07.2025",
+    "publicStart": "22.03.2024 13:10",
+    "scheduleStart": "14.07.2025 16:50",
+    "shortScheduleStart": "14.07.2025",
+    "updated": "28.03.2024 14:40"
+   },
+   "galleries": [],
+   "heading": "100 000 minutit ninapidi koos",
+   "heroImage": [],
+   "horizontalPhotos": [
+    {
+     "created": 1712578614,
+     "format": "jpg",
+     "id": 2343837,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h244ft1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h372et11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h4b13t15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8439t16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h9ee0t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7386t22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h0edct24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h0a6ft26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd6d6t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h6a78t44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hda05t46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8f45t47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h86a6t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7672t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h913ft52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h345at6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7d7bt60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h314ct61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hbc30t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h1c41t64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837ha182t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h6a4ct66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hae2bt67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h731ct68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8be8t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h4f35t70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837habb7t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd3ddt72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd41et8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837ha1e0t80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343837hfa1a.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343837hfa1a.jpg",
+     "type": 0,
+     "version": 1
+    }
+   ],
+   "horizontalPoster": [],
+   "id": 1609290686,
+   "iframeMediaUrl": "",
+   "lastChangedBy": 76492,
+   "lead": "<p>Komöödia abielupaarist, kes on sunnitud veetma 69 päeva kahekesi kodus karantiinis. Ruslan on edukas lennukipiloot, Daša enesekindel fitnessitreener. Kas nad suudavad eneseisolatsiooni katsumustele edukalt vastu panna ja paarina püsima jääda?</p>",
+   "makers": [],
+   "medias": [
+    {
+     "4k": 0,
+     "bodyEn": null,
+     "bodyEt": "Komöödia abielupaarist, kes on sunnitud veetma 69 päeva kahekesi kodus karantiinis. Ruslan on edukas lennukipiloot, Daša enesekindel fitnessitreener. Kas nad suudavad eneseisolatsiooni katsumustele edukalt vastu panna ja paarina püsima jääda?",
+     "bodyRu": "История о супругах, которые оказываются на 69 дней запертыми на карантине в собственном доме. Он – успешный пилот, она – уверенная в себе фитнес-тренер. Смогут ли эти два лидера пройти все испытания самоизоляцией?",
+     "cacheIndex": 0,
+     "catchupDays": 103,
+     "embedDisabled": 1,
+     "fhd": 1,
+     "file": "2023-028516-0001_0001_XHD_100-TYSJACH-MINUT-VMESTE_ERR.mp4",
+     "filename": "2023-028516-0001_0001_XHD_100-TYSJACH-MINUT-VMESTE_ERR_2.mp4",
+     "folder": "gb",
+     "hd": 1,
+     "headingEn": "",
+     "headingEt": "100 000 minutit ninapidi koos*",
+     "headingRu": "100 тысяч минут вместе*",
+     "id": 2105346,
+     "isPg": false,
+     "jwt": "",
+     "ld": 0,
+     "licenseServerUrl": {
+      "fairPlay": "https://drm-fairplay-licensing.axprod.net/AcquireLicense",
+      "playReady": "https://drm-playready-licensing.axprod.net/AcquireLicense",
+      "widevine": "https://drm-widevine-licensing.axprod.net/AcquireLicense"
+     },
+     "mediaHash": "6920bdaddb64e890cc0de6c82f722516",
+     "mediaId": "6920bdaddb64e890cc0de6c82f722516",
+     "mediaInfo": {
+      "aspectRatio": "16:9",
+      "duration": "1403"
+     },
+     "mediaRadiomanId": 0,
+     "ord": 0,
+     "periods": [
+      {
+       "publicEnd": 1714923213,
+       "publicStart": 1712331213,
+       "vodReqId": 10981661328
+      },
+      {
+       "publicEnd": 1714923213,
+       "publicStart": 1712331213,
+       "vodReqId": 10981218100
+      },
+      {
+       "publicEnd": 1806440400,
+       "publicStart": 1712523600,
+       "vodReqId": 10984444181
+      },
+      {
+       "publicEnd": 1806440400,
+       "publicStart": 1712523600,
+       "vodReqId": 10984443036
+      },
+      {
+       "publicEnd": 1755094404,
+       "publicStart": 1752502404,
+       "vodReqId": 11205528972
+      },
+      {
+       "publicEnd": 1755094439,
+       "publicStart": 1752502439,
+       "vodReqId": 11207251756
+      },
+      {
+       "publicEnd": 1781710414,
+       "publicStart": 1779118414,
+       "vodReqId": 11353809873
+      }
+     ],
+     "photoId": 0,
+     "photos": [],
+     "podcastUrl": "",
+     "publicEnd": 0,
+     "restrictions": {
+      "drm": false,
+      "geoBlock": true
+     },
+     "sd": 1,
+     "skd": "",
+     "src": {
+      "dash": "//vod.err.ee/dash/gb/6920bdaddb64e890cc0de6c82f722516/3/v/manifest.mpd",
+      "dashNew": "//vod.err.ee/dash/gb/6920bdaddb64e890cc0de6c82f722516/3/v/manifest.mpd",
+      "dashNoSub": "//vod.err.ee/dash/gb/6920bdaddb64e890cc0de6c82f722516/3/v/nosub/manifest.mpd",
+      "file": "//vod.err.ee/file/gb/6920bdaddb64e890cc0de6c82f722516.mp4",
+      "hls": "//vod.err.ee/hls/gb/6920bdaddb64e890cc0de6c82f722516/3/v/master.m3u8",
+      "hls2": "//vod.err.ee/hls/gb/6920bdaddb64e890cc0de6c82f722516/3/v/master.m3u8",
+      "hlsNew": "//vod.err.ee/hls/gb/6920bdaddb64e890cc0de6c82f722516/3/v/master.m3u8",
+      "hlsNoSub": "//vod.err.ee/hls/gb/6920bdaddb64e890cc0de6c82f722516/3/v/nosub/master.m3u8",
+      "id": 2105346,
+      "ratio": "16:9"
+     },
+     "subtitles": [
+      {
+       "exported": 1,
+       "filename": "230925_ET.vtt",
+       "id": 0,
+       "name": "eesti",
+       "src": "https://services.err.ee/subtitles/file/230925/230925_ET.vtt",
+       "srclang": "ET",
+       "subId": 230925,
+       "version": 1
+      }
+     ],
+     "type": "video",
+     "version": 2,
+     "versionId": 10947164854
+    }
+   ],
+   "originalTitle": "100 000 minut vmeste",
+   "parentContent": [
+    {
+     "heroImage": [],
+     "horizontalPhotos": [
+      {
+       "id": 2336496,
+       "ord": 0,
+       "type": 0
+      }
+     ],
+     "horizontalPoster": [
+      {
+       "id": 2336496,
+       "ord": 0,
+       "type": 2
+      }
+     ],
+     "id": 1609290683,
+     "photos": [
+      {
+       "id": 2336496,
+       "ord": 0,
+       "type": 2
+      }
+     ],
+     "squarePhotos": [],
+     "type": "series",
+     "verticalPhotos": [
+      {
+       "id": 2339220,
+       "ord": 0,
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "parentContentId": 1609290683,
+   "parentContentPath": "[1609290683]",
+   "photos": [
+    {
+     "created": 1712578614,
+     "format": "jpg",
+     "id": 2343837,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h244ft1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h372et11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h4b13t15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8439t16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h9ee0t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7386t22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h0edct24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h0a6ft26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd6d6t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h6a78t44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hda05t46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8f45t47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h86a6t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7672t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h913ft52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h345at6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h7d7bt60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h314ct61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hbc30t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h1c41t64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837ha182t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h6a4ct66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hae2bt67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h731ct68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h8be8t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837h4f35t70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837habb7t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd3ddt72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd41et8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343837ha1e0t80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343837hfa1a.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343837hfa1a.jpg",
+     "type": 0,
+     "version": 1
+    }
+   ],
+   "polls": [],
+   "primaryCategoryId": 4423,
+   "progId": 10945355690,
+   "publicStart": 1711105800,
+   "radiomanId": 0,
+   "relatedRadiomanIds": [],
+   "rootCategoryId": 3905,
+   "rootContent": {
+    "allowContentPhoto": 0,
+    "autoPlay": 0,
+    "body": "",
+    "categoryCommenting": 0,
+    "color": "#000000",
+    "commenting": 2,
+    "contentOrder": 2,
+    "contentVisible": 1,
+    "eMail": "",
+    "heading": "100 000 minutit ninapidi koos",
+    "heroImage": [],
+    "hideEpisodeNumber": 0,
+    "horizontalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "pressimaterjal",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "100 000 minutit ninapidi koos",
+      "captionRu": "",
+      "created": 1712126098,
+      "format": "jpg",
+      "id": 2336496,
+      "ord": 0,
+      "photoTypes": {
+       "1": {
+        "h": 80,
+        "type": 1,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496ha0aat1.jpg",
+        "w": 120
+       },
+       "11": {
+        "h": 60,
+        "type": 11,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc44ct11.jpg",
+        "w": 96
+       },
+       "15": {
+        "h": 0,
+        "type": 15,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h54act15.jpg",
+        "w": 800
+       },
+       "16": {
+        "h": 0,
+        "type": 16,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd34t16.jpg",
+        "w": 1000
+       },
+       "2": {
+        "h": 1080,
+        "type": 2,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h9b1dt2.jpg",
+        "w": 1920
+       },
+       "22": {
+        "h": 195,
+        "type": 22,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6a6et22.jpg",
+        "w": 312
+       },
+       "24": {
+        "h": 0,
+        "type": 24,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hd05ft24.jpg",
+        "w": 672
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hec33t26.jpg",
+        "w": 400
+       },
+       "37": {
+        "h": 0,
+        "type": 37,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6d54t37.jpg",
+        "w": 1440
+       },
+       "44": {
+        "h": 200,
+        "type": 44,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hde2bt44.jpg",
+        "w": 200
+       },
+       "46": {
+        "h": 1920,
+        "type": 46,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6097t46.jpg",
+        "w": 1920
+       },
+       "47": {
+        "h": 1440,
+        "type": 47,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb8bt47.jpg",
+        "w": 1920
+       },
+       "48": {
+        "h": 810,
+        "type": 48,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h8cb5t48.jpg",
+        "w": 1440
+       },
+       "49": {
+        "h": 80,
+        "type": 49,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc683t49.jpg",
+        "w": 0
+       },
+       "52": {
+        "h": 16,
+        "type": 52,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf4b6t52.jpg",
+        "w": 32
+       },
+       "6": {
+        "h": 500,
+        "type": 6,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h1d82t6.jpg",
+        "w": 800
+       },
+       "60": {
+        "h": 270,
+        "type": 60,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h529ft60.jpg",
+        "w": 180
+       },
+       "61": {
+        "h": 432,
+        "type": 61,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496he9ect61.jpg",
+        "w": 768
+       },
+       "62": {
+        "h": 1030,
+        "type": 62,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2804t62.jpg",
+        "w": 1648
+       },
+       "64": {
+        "h": 515,
+        "type": 64,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hcec5t64.jpg",
+        "w": 824
+       },
+       "65": {
+        "h": 370,
+        "type": 65,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf9ddt65.jpg",
+        "w": 592
+       },
+       "66": {
+        "h": 185,
+        "type": 66,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc86bt66.jpg",
+        "w": 296
+       },
+       "67": {
+        "h": 168,
+        "type": 67,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hb0f7t67.jpg",
+        "w": 168
+       },
+       "68": {
+        "h": 84,
+        "type": 68,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h279ft68.jpg",
+        "w": 84
+       },
+       "69": {
+        "h": 980,
+        "type": 69,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd05t69.jpg",
+        "w": 1568
+       },
+       "70": {
+        "h": 490,
+        "type": 70,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hbc72t70.jpg",
+        "w": 784
+       },
+       "71": {
+        "h": 1270,
+        "type": 71,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb31t71.jpg",
+        "w": 2032
+       },
+       "72": {
+        "h": 635,
+        "type": 72,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h5ba3t72.jpg",
+        "w": 1016
+       },
+       "8": {
+        "h": 250,
+        "type": 8,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf05ft8.jpg",
+        "w": 400
+       },
+       "80": {
+        "h": 600,
+        "type": 80,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2e02t80.jpg",
+        "w": 400
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/03/2336496h1885.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/03/2336496h1885.jpg",
+      "type": 0,
+      "version": 2
+     }
+    ],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "pressimaterjal",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "100 000 minutit ninapidi koos",
+      "captionRu": "",
+      "created": 1712126098,
+      "format": "jpg",
+      "id": 2336496,
+      "ord": 0,
+      "photoTypes": {
+       "1": {
+        "h": 80,
+        "type": 1,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496ha0aat1.jpg",
+        "w": 120
+       },
+       "11": {
+        "h": 60,
+        "type": 11,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc44ct11.jpg",
+        "w": 96
+       },
+       "15": {
+        "h": 0,
+        "type": 15,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h54act15.jpg",
+        "w": 800
+       },
+       "16": {
+        "h": 0,
+        "type": 16,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd34t16.jpg",
+        "w": 1000
+       },
+       "2": {
+        "h": 1080,
+        "type": 2,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h9b1dt2.jpg",
+        "w": 1920
+       },
+       "22": {
+        "h": 195,
+        "type": 22,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6a6et22.jpg",
+        "w": 312
+       },
+       "24": {
+        "h": 0,
+        "type": 24,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hd05ft24.jpg",
+        "w": 672
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hec33t26.jpg",
+        "w": 400
+       },
+       "37": {
+        "h": 0,
+        "type": 37,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6d54t37.jpg",
+        "w": 1440
+       },
+       "44": {
+        "h": 200,
+        "type": 44,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hde2bt44.jpg",
+        "w": 200
+       },
+       "46": {
+        "h": 1920,
+        "type": 46,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6097t46.jpg",
+        "w": 1920
+       },
+       "47": {
+        "h": 1440,
+        "type": 47,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb8bt47.jpg",
+        "w": 1920
+       },
+       "48": {
+        "h": 810,
+        "type": 48,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h8cb5t48.jpg",
+        "w": 1440
+       },
+       "49": {
+        "h": 80,
+        "type": 49,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc683t49.jpg",
+        "w": 0
+       },
+       "52": {
+        "h": 16,
+        "type": 52,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf4b6t52.jpg",
+        "w": 32
+       },
+       "6": {
+        "h": 500,
+        "type": 6,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h1d82t6.jpg",
+        "w": 800
+       },
+       "60": {
+        "h": 270,
+        "type": 60,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h529ft60.jpg",
+        "w": 180
+       },
+       "61": {
+        "h": 432,
+        "type": 61,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496he9ect61.jpg",
+        "w": 768
+       },
+       "62": {
+        "h": 1030,
+        "type": 62,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2804t62.jpg",
+        "w": 1648
+       },
+       "64": {
+        "h": 515,
+        "type": 64,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hcec5t64.jpg",
+        "w": 824
+       },
+       "65": {
+        "h": 370,
+        "type": 65,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf9ddt65.jpg",
+        "w": 592
+       },
+       "66": {
+        "h": 185,
+        "type": 66,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc86bt66.jpg",
+        "w": 296
+       },
+       "67": {
+        "h": 168,
+        "type": 67,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hb0f7t67.jpg",
+        "w": 168
+       },
+       "68": {
+        "h": 84,
+        "type": 68,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h279ft68.jpg",
+        "w": 84
+       },
+       "69": {
+        "h": 980,
+        "type": 69,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd05t69.jpg",
+        "w": 1568
+       },
+       "70": {
+        "h": 490,
+        "type": 70,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hbc72t70.jpg",
+        "w": 784
+       },
+       "71": {
+        "h": 1270,
+        "type": 71,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb31t71.jpg",
+        "w": 2032
+       },
+       "72": {
+        "h": 635,
+        "type": 72,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h5ba3t72.jpg",
+        "w": 1016
+       },
+       "8": {
+        "h": 250,
+        "type": 8,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf05ft8.jpg",
+        "w": 400
+       },
+       "80": {
+        "h": 600,
+        "type": 80,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2e02t80.jpg",
+        "w": 400
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/03/2336496h1885.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/03/2336496h1885.jpg",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "host": "",
+    "id": 1609290683,
+    "lead": "",
+    "newsSiteUrl": "",
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "pressimaterjal",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "100 000 minutit ninapidi koos",
+      "captionRu": "",
+      "created": 1712126098,
+      "format": "jpg",
+      "id": 2336496,
+      "ord": 0,
+      "photoTypes": {
+       "1": {
+        "h": 80,
+        "type": 1,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496ha0aat1.jpg",
+        "w": 120
+       },
+       "11": {
+        "h": 60,
+        "type": 11,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc44ct11.jpg",
+        "w": 96
+       },
+       "15": {
+        "h": 0,
+        "type": 15,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h54act15.jpg",
+        "w": 800
+       },
+       "16": {
+        "h": 0,
+        "type": 16,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd34t16.jpg",
+        "w": 1000
+       },
+       "2": {
+        "h": 1080,
+        "type": 2,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h9b1dt2.jpg",
+        "w": 1920
+       },
+       "22": {
+        "h": 195,
+        "type": 22,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6a6et22.jpg",
+        "w": 312
+       },
+       "24": {
+        "h": 0,
+        "type": 24,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hd05ft24.jpg",
+        "w": 672
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hec33t26.jpg",
+        "w": 400
+       },
+       "37": {
+        "h": 0,
+        "type": 37,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6d54t37.jpg",
+        "w": 1440
+       },
+       "44": {
+        "h": 200,
+        "type": 44,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hde2bt44.jpg",
+        "w": 200
+       },
+       "46": {
+        "h": 1920,
+        "type": 46,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h6097t46.jpg",
+        "w": 1920
+       },
+       "47": {
+        "h": 1440,
+        "type": 47,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb8bt47.jpg",
+        "w": 1920
+       },
+       "48": {
+        "h": 810,
+        "type": 48,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h8cb5t48.jpg",
+        "w": 1440
+       },
+       "49": {
+        "h": 80,
+        "type": 49,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc683t49.jpg",
+        "w": 0
+       },
+       "52": {
+        "h": 16,
+        "type": 52,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf4b6t52.jpg",
+        "w": 32
+       },
+       "6": {
+        "h": 500,
+        "type": 6,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h1d82t6.jpg",
+        "w": 800
+       },
+       "60": {
+        "h": 270,
+        "type": 60,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h529ft60.jpg",
+        "w": 180
+       },
+       "61": {
+        "h": 432,
+        "type": 61,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496he9ect61.jpg",
+        "w": 768
+       },
+       "62": {
+        "h": 1030,
+        "type": 62,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2804t62.jpg",
+        "w": 1648
+       },
+       "64": {
+        "h": 515,
+        "type": 64,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hcec5t64.jpg",
+        "w": 824
+       },
+       "65": {
+        "h": 370,
+        "type": 65,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf9ddt65.jpg",
+        "w": 592
+       },
+       "66": {
+        "h": 185,
+        "type": 66,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hc86bt66.jpg",
+        "w": 296
+       },
+       "67": {
+        "h": 168,
+        "type": 67,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hb0f7t67.jpg",
+        "w": 168
+       },
+       "68": {
+        "h": 84,
+        "type": 68,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h279ft68.jpg",
+        "w": 84
+       },
+       "69": {
+        "h": 980,
+        "type": 69,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hdd05t69.jpg",
+        "w": 1568
+       },
+       "70": {
+        "h": 490,
+        "type": 70,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hbc72t70.jpg",
+        "w": 784
+       },
+       "71": {
+        "h": 1270,
+        "type": 71,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496heb31t71.jpg",
+        "w": 2032
+       },
+       "72": {
+        "h": 635,
+        "type": 72,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h5ba3t72.jpg",
+        "w": 1016
+       },
+       "8": {
+        "h": 250,
+        "type": 8,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496hf05ft8.jpg",
+        "w": 400
+       },
+       "80": {
+        "h": 600,
+        "type": 80,
+        "url": "https://s.err.ee/photo/crop/2024/04/03/2336496h2e02t80.jpg",
+        "w": 400
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/03/2336496h1885.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/03/2336496h1885.jpg",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "playlistStyle": 0,
+    "primaryCategoryId": 4423,
+    "relatedRadiomanIds": [],
+    "seriesType": 5,
+    "squarePhotos": [],
+    "type": "series",
+    "url": "100-000-minutit-ninapidi-koos",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "100 000 minutit ninapidi koos",
+      "captionRu": "",
+      "created": 1712256820,
+      "format": "jpg",
+      "id": 2339220,
+      "ord": 0,
+      "photoTypes": {
+       "1": {
+        "h": 80,
+        "type": 1,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220he0a6t1.jpg",
+        "w": 120
+       },
+       "11": {
+        "h": 60,
+        "type": 11,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220haa2ft11.jpg",
+        "w": 96
+       },
+       "15": {
+        "h": 0,
+        "type": 15,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h77bet15.jpg",
+        "w": 800
+       },
+       "16": {
+        "h": 0,
+        "type": 16,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h402et16.jpg",
+        "w": 1000
+       },
+       "2": {
+        "h": 1080,
+        "type": 2,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h3a08t2.jpg",
+        "w": 1920
+       },
+       "22": {
+        "h": 195,
+        "type": 22,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hc6act22.jpg",
+        "w": 312
+       },
+       "24": {
+        "h": 0,
+        "type": 24,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1491t24.jpg",
+        "w": 672
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1554t26.jpg",
+        "w": 400
+       },
+       "37": {
+        "h": 0,
+        "type": 37,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h7461t37.jpg",
+        "w": 1440
+       },
+       "44": {
+        "h": 200,
+        "type": 44,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h9863t44.jpg",
+        "w": 200
+       },
+       "46": {
+        "h": 1920,
+        "type": 46,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1f4dt46.jpg",
+        "w": 1920
+       },
+       "47": {
+        "h": 1440,
+        "type": 47,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h62cct47.jpg",
+        "w": 1920
+       },
+       "48": {
+        "h": 810,
+        "type": 48,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hc614t48.jpg",
+        "w": 1440
+       },
+       "49": {
+        "h": 80,
+        "type": 49,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h23c0t49.jpg",
+        "w": 0
+       },
+       "52": {
+        "h": 16,
+        "type": 52,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h6b83t52.jpg",
+        "w": 32
+       },
+       "6": {
+        "h": 500,
+        "type": 6,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hfe29t6.jpg",
+        "w": 800
+       },
+       "60": {
+        "h": 270,
+        "type": 60,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h129ft60.jpg",
+        "w": 180
+       },
+       "61": {
+        "h": 432,
+        "type": 61,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h96c2t61.jpg",
+        "w": 768
+       },
+       "62": {
+        "h": 1030,
+        "type": 62,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h6b68t62.jpg",
+        "w": 1648
+       },
+       "64": {
+        "h": 515,
+        "type": 64,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hcde0t64.jpg",
+        "w": 824
+       },
+       "65": {
+        "h": 370,
+        "type": 65,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1bb7t65.jpg",
+        "w": 592
+       },
+       "66": {
+        "h": 185,
+        "type": 66,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h0e9bt66.jpg",
+        "w": 296
+       },
+       "67": {
+        "h": 168,
+        "type": 67,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h49d7t67.jpg",
+        "w": 168
+       },
+       "68": {
+        "h": 84,
+        "type": 68,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hd587t68.jpg",
+        "w": 84
+       },
+       "69": {
+        "h": 980,
+        "type": 69,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hf5d1t69.jpg",
+        "w": 1568
+       },
+       "70": {
+        "h": 490,
+        "type": 70,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h65d1t70.jpg",
+        "w": 784
+       },
+       "71": {
+        "h": 1270,
+        "type": 71,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hb255t71.jpg",
+        "w": 2032
+       },
+       "72": {
+        "h": 635,
+        "type": 72,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hb04ft72.jpg",
+        "w": 1016
+       },
+       "8": {
+        "h": 250,
+        "type": 8,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h3b58t8.jpg",
+        "w": 400
+       },
+       "80": {
+        "h": 600,
+        "type": 80,
+        "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h22bdt80.jpg",
+        "w": 400
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/04/2339220hb6e0.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/04/2339220hb6e0.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ],
+    "visibilityStart": 0,
+    "visibleEpisodeDays": 0
+   },
+   "rootContentId": 1609290683,
+   "scheduleStart": 1752501000,
+   "season": 1,
+   "seriesType": 0,
+   "squarePhotos": [],
+   "statsHeading": "100 000 minutit ninapidi koos H1 O1",
+   "statsSeriesTitle": "100 000 minutit ninapidi koos",
+   "subHeading": "",
+   "txReqId": 1,
+   "type": "episode",
+   "updated": 1711629600,
+   "url": "https://jupiter.err.ee/1609290686/100-000-minutit-ninapidi-koos",
+   "verticalPhotos": [
+    {
+     "created": 1712256820,
+     "format": "jpg",
+     "id": 2339220,
+     "ord": 0,
+     "photoTypes": {
+      "1": {
+       "h": 80,
+       "type": 1,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220he0a6t1.jpg",
+       "w": 120
+      },
+      "11": {
+       "h": 60,
+       "type": 11,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220haa2ft11.jpg",
+       "w": 96
+      },
+      "15": {
+       "h": 0,
+       "type": 15,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h77bet15.jpg",
+       "w": 800
+      },
+      "16": {
+       "h": 0,
+       "type": 16,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h402et16.jpg",
+       "w": 1000
+      },
+      "2": {
+       "h": 1080,
+       "type": 2,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h3a08t2.jpg",
+       "w": 1920
+      },
+      "22": {
+       "h": 195,
+       "type": 22,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hc6act22.jpg",
+       "w": 312
+      },
+      "24": {
+       "h": 0,
+       "type": 24,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1491t24.jpg",
+       "w": 672
+      },
+      "26": {
+       "h": 225,
+       "type": 26,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1554t26.jpg",
+       "w": 400
+      },
+      "37": {
+       "h": 0,
+       "type": 37,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h7461t37.jpg",
+       "w": 1440
+      },
+      "44": {
+       "h": 200,
+       "type": 44,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h9863t44.jpg",
+       "w": 200
+      },
+      "46": {
+       "h": 1920,
+       "type": 46,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1f4dt46.jpg",
+       "w": 1920
+      },
+      "47": {
+       "h": 1440,
+       "type": 47,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h62cct47.jpg",
+       "w": 1920
+      },
+      "48": {
+       "h": 810,
+       "type": 48,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hc614t48.jpg",
+       "w": 1440
+      },
+      "49": {
+       "h": 80,
+       "type": 49,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h23c0t49.jpg",
+       "w": 0
+      },
+      "52": {
+       "h": 16,
+       "type": 52,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h6b83t52.jpg",
+       "w": 32
+      },
+      "6": {
+       "h": 500,
+       "type": 6,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hfe29t6.jpg",
+       "w": 800
+      },
+      "60": {
+       "h": 270,
+       "type": 60,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h129ft60.jpg",
+       "w": 180
+      },
+      "61": {
+       "h": 432,
+       "type": 61,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h96c2t61.jpg",
+       "w": 768
+      },
+      "62": {
+       "h": 1030,
+       "type": 62,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h6b68t62.jpg",
+       "w": 1648
+      },
+      "64": {
+       "h": 515,
+       "type": 64,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hcde0t64.jpg",
+       "w": 824
+      },
+      "65": {
+       "h": 370,
+       "type": 65,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h1bb7t65.jpg",
+       "w": 592
+      },
+      "66": {
+       "h": 185,
+       "type": 66,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h0e9bt66.jpg",
+       "w": 296
+      },
+      "67": {
+       "h": 168,
+       "type": 67,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h49d7t67.jpg",
+       "w": 168
+      },
+      "68": {
+       "h": 84,
+       "type": 68,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hd587t68.jpg",
+       "w": 84
+      },
+      "69": {
+       "h": 980,
+       "type": 69,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hf5d1t69.jpg",
+       "w": 1568
+      },
+      "70": {
+       "h": 490,
+       "type": 70,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h65d1t70.jpg",
+       "w": 784
+      },
+      "71": {
+       "h": 1270,
+       "type": 71,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hb255t71.jpg",
+       "w": 2032
+      },
+      "72": {
+       "h": 635,
+       "type": 72,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220hb04ft72.jpg",
+       "w": 1016
+      },
+      "8": {
+       "h": 250,
+       "type": 8,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h3b58t8.jpg",
+       "w": 400
+      },
+      "80": {
+       "h": 600,
+       "type": 80,
+       "url": "https://s.err.ee/photo/crop/2024/04/04/2339220h22bdt80.jpg",
+       "w": 400
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/04/2339220hb6e0.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/04/2339220hb6e0.jpg",
+     "type": 1,
+     "version": 0
+    }
+   ],
+   "vodSiteContent": "video",
+   "vodSiteDomain": "jupiter.err.ee",
+   "vodSiteUrl": "https://jupiter.err.ee/1609290686/100-000-minutit-ninapidi-koos",
+   "year": "2020"
+  },
+  "nextContent": {
+   "anotherDomainContent": true,
+   "canonicalUrl": "https://jupiter.err.ee/1609296947",
+   "episode": 2,
+   "fancyUrl": "100-000-minutit-ninapidi-koos",
+   "heading": "100 000 minutit ninapidi koos",
+   "heroImage": [],
+   "horizontalPhotos": [
+    {
+     "authorEn": "",
+     "authorEt": "kuvatõmmis",
+     "authorRu": "",
+     "captionEn": "",
+     "captionEt": "100 000 minutit ninapidi koos ep2",
+     "captionRu": "100 тысяч минут вместе",
+     "created": 1712578630,
+     "format": "jpg",
+     "id": 2343843,
+     "ord": 0,
+     "photoTypes": {
+      "34": {
+       "h": 182,
+       "type": 34,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343843hf50at34.jpg",
+       "w": 324
+      },
+      "50": {
+       "h": 75,
+       "type": 50,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343843h3081t50.jpg",
+       "w": 120
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343843h953a.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343843h953a.jpg",
+     "type": 0,
+     "version": 1
+    }
+   ],
+   "horizontalPoster": [],
+   "id": 1609296947,
+   "photos": [
+    {
+     "authorEn": "",
+     "authorEt": "kuvatõmmis",
+     "authorRu": "",
+     "captionEn": "",
+     "captionEt": "100 000 minutit ninapidi koos ep2",
+     "captionRu": "100 тысяч минут вместе",
+     "created": 1712578630,
+     "format": "jpg",
+     "id": 2343843,
+     "ord": 0,
+     "photoTypes": {
+      "34": {
+       "h": 182,
+       "type": 34,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343843hf50at34.jpg",
+       "w": 324
+      },
+      "50": {
+       "h": 75,
+       "type": 50,
+       "url": "https://s.err.ee/photo/crop/2024/04/08/2343843h3081t50.jpg",
+       "w": 120
+      }
+     },
+     "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343843h953a.jpg",
+     "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343843h953a.jpg",
+     "type": 0,
+     "version": 1
+    }
+   ],
+   "primaryCategory": {
+    "allowContentPhoto": 1,
+    "analyticsId": "UA-21111330-48",
+    "backgroundPhotoId": null,
+    "color": "#000000",
+    "commenting": 2,
+    "contentVisible": 0,
+    "coverPhotoId": null,
+    "coverPhotoUrl": null,
+    "depth": 3,
+    "disableScanpix": 0,
+    "domain": "jupiter.err.ee",
+    "domainType": "vod",
+    "eMail": "",
+    "fullCoverPhoto": null,
+    "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+    "host": null,
+    "id": 4423,
+    "idec": "000000",
+    "isPodcast": 0,
+    "lang": "1",
+    "lead": "",
+    "lft": 3004,
+    "musicStyle": 1,
+    "name": "Komöödia",
+    "newsSiteUrl": "",
+    "parentId": 4136,
+    "passive": 0,
+    "photoId": "2350764",
+    "postToSocialmedia": 0,
+    "radiomanId": "",
+    "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+    "rgt": 3005,
+    "rootCategoryId": 3905,
+    "slogan": null,
+    "springId": null,
+    "type": 1,
+    "url": "sarjad-komoodia"
+   },
+   "primaryCategoryId": 4423,
+   "rootCategoryId": 3905,
+   "scheduleStart": 1752502500,
+   "season": 1,
+   "squarePhotos": [],
+   "subHeading": "",
+   "url": "https://jupiter.err.ee/1609296947/100-000-minutit-ninapidi-koos",
+   "verticalPhotos": []
+  },
+  "pageType": "series",
+  "seasonList": {
+   "contentOrder": "asc",
+   "items": [
+    {
+     "active": true,
+     "contents": [
+      {
+       "active": true,
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609290686",
+       "catchupDays": 103,
+       "episode": 1,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep1",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578614,
+         "format": "jpg",
+         "id": 2343837,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hc9f4t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd0b7t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343837hfa1a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343837hfa1a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609290686,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep1",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578614,
+         "format": "jpg",
+         "id": 2343837,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hc9f4t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343837hd0b7t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343837hfa1a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343837hfa1a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711105800,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752501000,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711629600,
+       "url": "https://jupiter.err.ee/1609290686/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296947",
+       "catchupDays": 103,
+       "episode": 2,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep2",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578630,
+         "format": "jpg",
+         "id": 2343843,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343843hf50at34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343843h3081t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343843h953a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343843h953a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296947,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep2",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578630,
+         "format": "jpg",
+         "id": 2343843,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343843hf50at34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343843h3081t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343843h953a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343843h953a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711629600,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752502500,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711629600,
+       "url": "https://jupiter.err.ee/1609296947/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296950",
+       "catchupDays": 103,
+       "episode": 3,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep3",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1711467396,
+         "format": "png",
+         "id": 2325399,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/03/26/2325399h189ft34.png",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/03/26/2325399he13at50.png",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/03/26/2325399h9e8e.png",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/03/26/2325399h9e8e.png",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296950,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep3",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1711467396,
+         "format": "png",
+         "id": 2325399,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/03/26/2325399h189ft34.png",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/03/26/2325399he13at50.png",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/03/26/2325399h9e8e.png",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/03/26/2325399h9e8e.png",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711629600,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752587400,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1712045400,
+       "url": "https://jupiter.err.ee/1609296950/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296953",
+       "catchupDays": 103,
+       "episode": 4,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep4",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578641,
+         "format": "jpg",
+         "id": 2343846,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343846h9ccft34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343846h9f5dt50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343846h8642.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343846h8642.jpg",
+         "type": 0,
+         "version": 2
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296953,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep4",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578641,
+         "format": "jpg",
+         "id": 2343846,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343846h9ccft34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343846h9f5dt50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343846h8642.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343846h8642.jpg",
+         "type": 0,
+         "version": 2
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711629600,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752588600,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1712045400,
+       "url": "https://jupiter.err.ee/1609296953/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296956",
+       "catchupDays": 103,
+       "episode": 5,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep5",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578650,
+         "format": "jpg",
+         "id": 2343852,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343852hc878t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343852h78f8t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343852ha4a6.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343852ha4a6.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296956,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep5",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578650,
+         "format": "jpg",
+         "id": 2343852,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343852hc878t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343852h78f8t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343852ha4a6.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343852ha4a6.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711629600,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752673800,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1712045400,
+       "url": "https://jupiter.err.ee/1609296956/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296959",
+       "catchupDays": 103,
+       "episode": 6,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep6",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578660,
+         "format": "jpg",
+         "id": 2343855,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343855haf79t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343855h035ct50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343855h6737.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343855h6737.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296959,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep6",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578660,
+         "format": "jpg",
+         "id": 2343855,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343855haf79t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343855h035ct50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343855h6737.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343855h6737.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711629600,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752675000,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1712045400,
+       "url": "https://jupiter.err.ee/1609296959/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296968",
+       "catchupDays": 103,
+       "episode": 7,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep7",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578668,
+         "format": "jpg",
+         "id": 2343858,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343858hd8ebt34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343858h2df9t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343858h153a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343858h153a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296968,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep7",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578668,
+         "format": "jpg",
+         "id": 2343858,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343858hd8ebt34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343858h2df9t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343858h153a.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343858h153a.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752760200,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711630200,
+       "url": "https://jupiter.err.ee/1609296968/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296974",
+       "catchupDays": 103,
+       "episode": 8,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep8",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578677,
+         "format": "jpg",
+         "id": 2343861,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343861h6174t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343861h4b1et50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343861h2756.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343861h2756.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296974,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep8",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578677,
+         "format": "jpg",
+         "id": 2343861,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343861h6174t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343861h4b1et50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343861h2756.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343861h2756.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752761700,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711630200,
+       "url": "https://jupiter.err.ee/1609296974/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296980",
+       "catchupDays": 103,
+       "episode": 9,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep9",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578688,
+         "format": "jpg",
+         "id": 2343864,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343864h1603t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343864h1e47t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343864had85.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343864had85.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296980,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep9",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578688,
+         "format": "jpg",
+         "id": 2343864,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343864h1603t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343864h1e47t50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343864had85.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343864had85.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752846600,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711630200,
+       "url": "https://jupiter.err.ee/1609296980/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296986",
+       "catchupDays": 103,
+       "episode": 10,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep10",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578698,
+         "format": "jpg",
+         "id": 2343867,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343867hbf17t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343867h292bt50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343867hcfec.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343867hcfec.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296986,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep10",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578698,
+         "format": "jpg",
+         "id": 2343867,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343867hbf17t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343867h292bt50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343867hcfec.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343867hcfec.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1752848100,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711630200,
+       "url": "https://jupiter.err.ee/1609296986/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296992",
+       "catchupDays": 103,
+       "episode": 11,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep11",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578709,
+         "format": "jpg",
+         "id": 2343870,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343870h50act34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343870h4dcct50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343870ha769.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343870ha769.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296992,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep11",
+         "captionRu": "100 тысяч минут вместе",
+         "created": 1712578709,
+         "format": "jpg",
+         "id": 2343870,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343870h50act34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/08/2343870h4dcct50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/08/2343870ha769.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/08/2343870ha769.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1753105800,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1711630200,
+       "url": "https://jupiter.err.ee/1609296992/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      },
+      {
+       "anotherDomainContent": true,
+       "canonicalUrl": "https://jupiter.err.ee/1609296998",
+       "catchupDays": 103,
+       "episode": 12,
+       "fancyUrl": "100-000-minutit-ninapidi-koos",
+       "heading": "100 000 minutit ninapidi koos",
+       "heroImage": [],
+       "horizontalPhotos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep12",
+         "captionRu": "",
+         "created": 1713788300,
+         "format": "jpg",
+         "id": 2366265,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/22/2366265hd420t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/22/2366265h225at50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/22/2366265h3fa0.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/22/2366265h3fa0.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "horizontalPoster": [],
+       "id": 1609296998,
+       "parentContentPath": "[1609290683]",
+       "photos": [
+        {
+         "authorEn": "",
+         "authorEt": "kuvatõmmis",
+         "authorRu": "",
+         "captionEn": "",
+         "captionEt": "100 000 minutit ninapidi koos ep12",
+         "captionRu": "",
+         "created": 1713788300,
+         "format": "jpg",
+         "id": 2366265,
+         "ord": 0,
+         "photoTypes": {
+          "34": {
+           "h": 182,
+           "type": 34,
+           "url": "https://s.err.ee/photo/crop/2024/04/22/2366265hd420t34.jpg",
+           "w": 324
+          },
+          "50": {
+           "h": 75,
+           "type": 50,
+           "url": "https://s.err.ee/photo/crop/2024/04/22/2366265h225at50.jpg",
+           "w": 120
+          }
+         },
+         "photoUrlBase": "https://s.err.ee/photo/crop/2024/04/22/2366265h3fa0.jpg",
+         "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/04/22/2366265h3fa0.jpg",
+         "type": 0,
+         "version": 1
+        }
+       ],
+       "primaryCategory": {
+        "allowContentPhoto": 1,
+        "analyticsId": "UA-21111330-48",
+        "backgroundPhotoId": null,
+        "color": "#000000",
+        "commenting": 2,
+        "contentVisible": 0,
+        "coverPhotoId": null,
+        "coverPhotoUrl": null,
+        "depth": 3,
+        "disableScanpix": 0,
+        "domain": "jupiter.err.ee",
+        "domainType": "vod",
+        "eMail": "",
+        "fullCoverPhoto": null,
+        "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+        "host": null,
+        "id": 4423,
+        "idec": "000000",
+        "isPodcast": 0,
+        "lang": "1",
+        "lead": "",
+        "lft": 3004,
+        "musicStyle": 1,
+        "name": "Komöödia",
+        "newsSiteUrl": "",
+        "parentId": 4136,
+        "passive": 0,
+        "photoId": "2350764",
+        "postToSocialmedia": 0,
+        "radiomanId": "",
+        "relativePath": "Jupiter > Video > Sarjad > Komöödia",
+        "rgt": 3005,
+        "rootCategoryId": 3905,
+        "slogan": null,
+        "springId": null,
+        "type": 1,
+        "url": "sarjad-komoodia"
+       },
+       "primaryCategoryId": 4423,
+       "publicStart": 1711630200,
+       "rootCategoryId": 3905,
+       "scheduleStart": 1753107000,
+       "season": 1,
+       "squarePhotos": [],
+       "subHeading": "",
+       "type": "episode",
+       "updated": 1713787200,
+       "url": "https://jupiter.err.ee/1609296998/100-000-minutit-ninapidi-koos",
+       "verticalPhotos": []
+      }
+     ],
+     "firstContentId": 1609290686
+    }
+   ],
+   "type": "shortSeriesList"
+  }
+ }
+}
