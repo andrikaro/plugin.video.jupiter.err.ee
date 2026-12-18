@@ -16,7 +16,7 @@ from resources.lib.errlib.search import Search
 
 def test_menu_url_and_items(fake_response):
     payload = {"data": {"items": [{"name": "Telesaated"}]}}
-    with mock.patch.object(menu_module, "download_url", return_value=fake_response(payload)) as dl:
+    with mock.patch.object(menu_module, "get_json", return_value=payload) as dl:
         menu = Menu()
     assert dl.call_args[0][0] == "https://services.err.ee/api/v2/menu/getMenuById?menuId=555"
     assert menu.get_menu_items() == [{"name": "Telesaated"}]
@@ -31,7 +31,7 @@ SEARCH_PAYLOAD = {
 
 
 def make_search(fake_response, phrase="kodu", payload=SEARCH_PAYLOAD):
-    with mock.patch.object(search_module, "download_url", return_value=fake_response(payload)) as dl:
+    with mock.patch.object(search_module, "get_json", return_value=payload) as dl:
         s = Search(search_phrase=phrase)
     return s, dl
 
@@ -101,7 +101,7 @@ CATEGORY_PAYLOAD = {
 
 @pytest.fixture
 def category(fake_response):
-    with mock.patch.object(helpers, "download_url", return_value=fake_response(CATEGORY_PAYLOAD)) as dl:
+    with mock.patch.object(helpers, "get_json", return_value=CATEGORY_PAYLOAD) as dl:
         cat = Category("saated")
     cat._dl = dl
     return cat
@@ -114,7 +114,7 @@ def test_category_url(category):
 
 
 def test_category_telekava_maps_to_etv(fake_response):
-    with mock.patch.object(helpers, "download_url", return_value=fake_response(CATEGORY_PAYLOAD)) as dl:
+    with mock.patch.object(helpers, "get_json", return_value=CATEGORY_PAYLOAD) as dl:
         Category("telekava")
     assert "getByUrl?url=etv&domain=" in dl.call_args[0][0]
 
@@ -134,3 +134,12 @@ def test_category_items_photo_fallbacks_and_lead(category):
 
 def test_category_items_unknown_category_is_empty(category):
     assert category.get_gategory_items("nope") == []
+
+
+def test_session_block_hidden_by_key_even_if_header_is_renamed(fake_response):
+    payload = {"data": {"category": {"frontPage": [
+        {"header": "Continue (renamed)", "userBasedTimeline": True, "data": []},
+        {"header": "Uued saated", "data": []},
+    ]}}}
+    with mock.patch.object(helpers, "get_json", return_value=payload):
+        assert Category("x").get_categories() == ["Uued saated"]

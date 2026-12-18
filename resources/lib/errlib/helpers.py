@@ -5,7 +5,9 @@ from datetime import datetime
 
 import requests
 
+from . import cache
 from .constants import USER_AGENT
+from .log import log
 
 _session = requests.Session()
 
@@ -25,6 +27,41 @@ def download_url(url, header=None, retries=3, timeout=10):
             if attempt < retries - 1:
                 time.sleep(0.5 * (attempt + 1))
     raise RuntimeError("Could not open URL: {}".format(url), last_error)
+
+
+DEFAULT_TTL = 60  # seconds, when the server gives no Cache-Control max-age
+
+
+def _max_age(response):
+    header = getattr(response, "headers", {}).get("Cache-Control")
+    match = re.search(r"max-age=(\d+)", header) if isinstance(header, str) else None
+    return int(match.group(1)) if match else DEFAULT_TTL
+
+
+def get_json(url, ttl=None, timeout=10, should_cache=None):
+    """Fetch JSON, using the local cache.
+
+    ttl: seconds to keep the result; default is the server's Cache-Control max-age.
+    should_cache: optional predicate on the parsed data; return False to skip storing.
+    If the request fails and an expired copy exists, that copy is returned instead.
+    """
+    cached = cache.get(url)
+    if cached is not None:
+        return cached
+    try:
+        response = download_url(url, timeout=timeout)
+        data = response.json()
+    except (RuntimeError, ValueError):
+        stale = cache.get(url, allow_stale=True)
+        if stale is None:
+            raise
+        log("Using stale cache for {}".format(url))
+        return stale
+    if should_cache is None or should_cache(data):
+        seconds = _max_age(response) if ttl is None else ttl
+        if seconds > 0:
+            cache.set(url, data, seconds)
+    return data
 
 
 def strip_tags(string):

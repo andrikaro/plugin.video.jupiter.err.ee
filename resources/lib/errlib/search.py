@@ -7,7 +7,7 @@ except ImportError:
     from urllib import quote
 
 from .constants import ERR_API_BASEURL
-from .helpers import download_url
+from .helpers import get_json
 
 
 class Search:
@@ -20,7 +20,7 @@ class Search:
         }, separators=(",", ":"))
         self.url = '%ssearch/getVodContents/?type=%s&options=%s' % (
             ERR_API_BASEURL, search_type, quote(options, safe=''))
-        self.content = download_url(self.url).json()
+        self.content = get_json(self.url)
 
     def get_response(self):
         try:

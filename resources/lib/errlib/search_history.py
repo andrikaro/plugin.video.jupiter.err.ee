@@ -6,35 +6,11 @@ import json
 import os
 import time
 
-try:
-    import xbmc
-    import xbmcaddon
-    import xbmcvfs
-except ImportError:
-    # For testing outside Kodi environment
-    xbmc = None
-    xbmcvfs = None
-    xbmcaddon = None
+from . import storage
+from .log import log
 
 MAX_ENTRIES = 20
 MAX_QUERY_LENGTH = 500
-
-
-def _replace(src, dst):
-    """Atomically move src over dst (os.replace is Python 3 only)."""
-    if hasattr(os, 'replace'):
-        os.replace(src, dst)
-    else:
-        if os.path.exists(dst):
-            os.remove(dst)  # Python 2 on Windows can't rename over an existing file
-        os.rename(src, dst)
-
-
-def _log(message):
-    if xbmc is not None:
-        xbmc.log("[jupiter.err.ee] " + message, xbmc.LOGWARNING)
-    else:
-        print(message)
 
 
 class SearchHistory:
@@ -42,12 +18,7 @@ class SearchHistory:
 
     def __init__(self):
         """Initialize with path to Kodi addon data directory"""
-        if xbmcaddon is not None:
-            addon = xbmcaddon.Addon()
-            data_path = xbmcvfs.translatePath(addon.getAddonInfo('profile'))
-        else:
-            # Fallback for testing
-            data_path = os.path.expanduser('~/.kodi/userdata/addon_data/plugin.video.jupiter.err.ee/')
+        data_path = storage.profile_dir()
 
         self.history_file = os.path.join(data_path, 'search_history.json')
         self.history = []
@@ -67,7 +38,7 @@ class SearchHistory:
                 self.history = []
         except (IOError, OSError, ValueError) as e:  # JSONDecodeError is a ValueError
             # Log error and start with empty history
-            _log("Error loading search history: {}".format(e))
+            log("Error loading search history: {}".format(e))
             self.history = []
             # If file is corrupted, delete it
             if os.path.exists(self.history_file):
@@ -79,25 +50,14 @@ class SearchHistory:
     def _save_history(self):
         """Save history to JSON file (private method)"""
         try:
-            # Ensure directory exists
-            directory = os.path.dirname(self.history_file)
-            if not os.path.exists(directory):
-                os.makedirs(directory)
-
             # Save with version for future compatibility
-            data = {
-                'version': 1,
-                'entries': self.history
-            }
-
-            # Write to a temp file first so a crash can't leave a truncated history
-            tmp_file = self.history_file + '.tmp'
-            with io.open(tmp_file, 'w', encoding='utf-8') as f:
-                f.write(json.dumps(data, ensure_ascii=False, indent=2))
-            _replace(tmp_file, self.history_file)
+            storage.write_json(
+                self.history_file,
+                {'version': 1, 'entries': self.history},
+                ensure_ascii=False, indent=2)
         except (IOError, OSError) as e:
             # Log error but don't crash
-            _log("Error saving search history: {}".format(e))
+            log("Error saving search history: {}".format(e))
 
     def get_history(self):
         """
@@ -185,4 +145,4 @@ class SearchHistory:
             try:
                 os.remove(self.history_file)
             except (IOError, OSError) as e:
-                _log("Error deleting search history file: {}".format(e))
+                log("Error deleting search history file: {}".format(e))

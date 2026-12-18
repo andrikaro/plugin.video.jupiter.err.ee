@@ -1,6 +1,6 @@
 # coding: utf-8
 from .constants import ERR_API_BASEURL, ERR_API_VERSION
-from .helpers import download_url
+from .helpers import get_json
 
 
 def _dig(obj, *path, **kwargs):
@@ -19,7 +19,11 @@ class Content:
         self.url = "{}{}/vodContent/getContentPageData?contentId={}".format(
             ERR_API_BASEURL, ERR_API_VERSION, contentid
         )
-        self.content = download_url(self.url).json()
+        # Pages carrying a DRM/JWT token are short-lived: never cache those.
+        self.content = get_json(
+            self.url,
+            should_cache=lambda data: not _dig(data, "data", "mainContent", "medias", 0, "jwt"),
+        )
 
     def _data(self, *path, **kwargs):
         return _dig(self.content, "data", *path, **kwargs)
