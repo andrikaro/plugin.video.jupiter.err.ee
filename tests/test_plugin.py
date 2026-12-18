@@ -59,7 +59,6 @@ def test_router_unknown_action_raises():
         plugin.router("action=bogus")
 
 
-@pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
 def test_router_search_query_with_plus_survives():
     # quote_plus("a+b") == "a%2Bb"; parse_qsl already decodes it.
     with mock.patch.object(plugin, "do_search") as do_search:
@@ -67,7 +66,6 @@ def test_router_search_query_with_plus_survives():
     do_search.assert_called_once_with("a+b")
 
 
-@pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
 def test_router_delete_history_query_with_plus_survives():
     with mock.patch.object(plugin, "delete_history_entry") as target:
         plugin.router("action=delete_history&query=a%2Bb")
@@ -154,14 +152,12 @@ def test_do_search_prompts_when_no_query():
     Search.assert_not_called()
 
 
-@pytest.mark.xfail(strict=True, reason="cancelled search never ends the directory (to fix)")
 def test_do_search_cancel_ends_directory_unsuccessfully():
     with mock.patch.object(plugin, "get_search_string", return_value=None):
         plugin.do_search()
     xbmcplugin.endOfDirectory.assert_called_once_with(plugin._handle, succeeded=False)
 
 
-@pytest.mark.xfail(strict=True, raises=TypeError, reason="API failure crashes do_search (to fix)")
 def test_do_search_survives_api_failure():
     broken = mock.Mock()
     broken.get_response.return_value = None
@@ -267,7 +263,6 @@ def test_get_section_movie_adds_playable_item():
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
-@pytest.mark.xfail(strict=True, raises=TypeError, reason="`None in 'series'` raises (to fix)")
 def test_get_section_unknown_page_type_lists_nothing():
     data = mock.Mock()
     data.get_page_type.return_value = None
@@ -275,3 +270,31 @@ def test_get_section_unknown_page_type_lists_nothing():
     with mock.patch.object(plugin, "Content", return_value=data):
         plugin.get_section("5", "false")
     xbmcplugin.endOfDirectory.assert_called_once()
+
+
+# --- build_url ----------------------------------------------------------
+
+def test_build_url_puts_action_first_and_sorts_rest():
+    assert plugin.build_url("section", sub="false", section=5).endswith(
+        "?action=section&section=5&sub=false"
+    )
+
+
+def test_build_url_encodes_values():
+    url = plugin.build_url("search", query="a+b&c=d õ")
+    assert url.endswith("?action=search&query=a%2Bb%26c%3Dd+%C3%B5")
+
+
+def test_build_url_roundtrips_through_router():
+    url = plugin.build_url("search", query="a+b&c=d õ 100%")
+    with mock.patch.object(plugin, "do_search") as do_search:
+        plugin.router(url.split("?", 1)[1])
+    do_search.assert_called_once_with("a+b&c=d õ 100%")
+
+
+def test_get_all_shows_tolerates_missing_photos():
+    resp = mock.Mock()
+    resp.json.return_value = {"data": {"items": [{"id": 3, "heading": "C"}]}}
+    with mock.patch.object(plugin.helpers, "download_url", return_value=resp):
+        plugin.get_all_shows("telesaated")
+    assert listed_items()[0][0].endswith("?action=section&section=3&sub=false")

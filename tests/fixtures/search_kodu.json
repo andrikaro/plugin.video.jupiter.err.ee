@@ -1,0 +1,1113 @@
+{
+ "audio": {
+  "contents": [],
+  "totalFound": 49,
+  "type": "Audio"
+ },
+ "video": {
+  "contents": [
+   {
+    "anotherDomainContent": true,
+    "canonicalUrl": "https://jupiter.err.ee/1609556552",
+    "fancyUrl": "kultuuri-kodu",
+    "heading": "Kultuuri kodu",
+    "heroImage": [],
+    "horizontalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "kuvatõmmis",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Kultuuri kodu",
+      "captionRu": "",
+      "created": 1735933617,
+      "format": "jpg",
+      "id": 2679541,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h98e9t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h390bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541hdc06t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2025/01/03/2679541hf7c1.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2025/01/03/2679541hf7c1.jpg",
+      "type": 0,
+      "version": 1
+     }
+    ],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "kuvatõmmis",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Kultuuri kodu",
+      "captionRu": "",
+      "created": 1735933617,
+      "format": "jpg",
+      "id": 2679541,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h98e9t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h390bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541hdc06t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2025/01/03/2679541hf7c1.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2025/01/03/2679541hf7c1.jpg",
+      "type": 2,
+      "version": 1
+     }
+    ],
+    "id": 1609556552,
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "kuvatõmmis",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Kultuuri kodu",
+      "captionRu": "",
+      "created": 1735933617,
+      "format": "jpg",
+      "id": 2679541,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h98e9t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541h390bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2025/01/03/2679541hdc06t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2025/01/03/2679541hf7c1.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2025/01/03/2679541hf7c1.jpg",
+      "type": 2,
+      "version": 1
+     }
+    ],
+    "primaryCategory": {
+     "allowContentPhoto": 1,
+     "analyticsId": "UA-21111330-48",
+     "backgroundPhotoId": null,
+     "color": "#000000",
+     "commenting": 2,
+     "contentVisible": 0,
+     "coverPhotoId": null,
+     "coverPhotoUrl": null,
+     "depth": 1,
+     "disableScanpix": 0,
+     "domain": "jupiter.err.ee",
+     "domainType": "vod",
+     "eMail": "",
+     "fullCoverPhoto": null,
+     "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+     "host": null,
+     "id": 3199,
+     "idec": "000000",
+     "isPodcast": 0,
+     "lang": "1",
+     "lead": "",
+     "lft": 2730,
+     "musicStyle": 1,
+     "name": "ETV saated",
+     "newsSiteUrl": "",
+     "parentId": 3905,
+     "passive": 0,
+     "photoId": "2350764",
+     "postToSocialmedia": 0,
+     "radiomanId": "",
+     "relativePath": "Jupiter > ETV saated",
+     "rgt": 2731,
+     "rootCategoryId": 3199,
+     "slogan": null,
+     "springId": null,
+     "type": 1,
+     "url": "etv-kategooriata-saated"
+    },
+    "primaryCategoryId": 3199,
+    "rootCategoryId": 3905,
+    "scheduleStart": 0,
+    "squarePhotos": [],
+    "type": "series",
+    "updated": 1734621600,
+    "url": "https://jupiter.err.ee/1609556552/kultuuri-kodu",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Kultuuri kodu",
+      "captionRu": "",
+      "created": 1736167057,
+      "format": "jpg",
+      "id": 2680666,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2025/01/06/2680666h287ct17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2025/01/06/2680666hfbcbt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2025/01/06/2680666h371et34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2025/01/06/2680666h8e0a.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2025/01/06/2680666h8e0a.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ]
+   },
+   {
+    "anotherDomainContent": true,
+    "canonicalUrl": "https://jupiter.err.ee/1608195952",
+    "fancyUrl": "osoon-virumaa-veed-puhtaks",
+    "heading": "Osoon: Virumaa veed puhtaks",
+    "heroImage": [],
+    "horizontalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Osoon. Virumaa veed puhtaks",
+      "captionRu": "",
+      "created": 1604660827,
+      "format": "png",
+      "id": 838543,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hbdd1t17.png",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hcf00t26.png",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543he955t34.png",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2020/11/06/838543h3513.png",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2020/11/06/838543h3513.png",
+      "type": 0,
+      "version": 2
+     }
+    ],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Osoon. Virumaa veed puhtaks",
+      "captionRu": "",
+      "created": 1604660827,
+      "format": "png",
+      "id": 838543,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hbdd1t17.png",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hcf00t26.png",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543he955t34.png",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2020/11/06/838543h3513.png",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2020/11/06/838543h3513.png",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "id": 1608195952,
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Osoon. Virumaa veed puhtaks",
+      "captionRu": "",
+      "created": 1604660827,
+      "format": "png",
+      "id": 838543,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hbdd1t17.png",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543hcf00t26.png",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2020/11/06/838543he955t34.png",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2020/11/06/838543h3513.png",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2020/11/06/838543h3513.png",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "primaryCategory": {
+     "allowContentPhoto": 1,
+     "analyticsId": "UA-21111330-48",
+     "backgroundPhotoId": null,
+     "color": "#000000",
+     "commenting": 2,
+     "contentVisible": 0,
+     "coverPhotoId": null,
+     "coverPhotoUrl": null,
+     "depth": 2,
+     "disableScanpix": 0,
+     "domain": "jupiter.err.ee",
+     "domainType": "vod",
+     "eMail": "",
+     "fullCoverPhoto": null,
+     "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+     "host": null,
+     "id": 4135,
+     "idec": "000000",
+     "isPodcast": 0,
+     "lang": "1",
+     "lead": "",
+     "lft": 2949,
+     "musicStyle": 1,
+     "name": "Saated",
+     "newsSiteUrl": "",
+     "parentId": 4133,
+     "passive": 0,
+     "photoId": "2350764",
+     "postToSocialmedia": 0,
+     "radiomanId": "",
+     "relativePath": "Jupiter > Video > Saated",
+     "rgt": 3000,
+     "rootCategoryId": 3905,
+     "slogan": null,
+     "springId": null,
+     "type": 1,
+     "url": "v-saated"
+    },
+    "primaryCategoryId": 4135,
+    "rootCategoryId": 3905,
+    "scheduleStart": 0,
+    "squarePhotos": [],
+    "type": "series",
+    "updated": 1619727600,
+    "url": "https://jupiter.err.ee/1608195952/osoon-virumaa-veed-puhtaks",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Osoon: Virumaa veed puhtaks",
+      "captionRu": "",
+      "created": 1727690891,
+      "format": "jpg",
+      "id": 2563129,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2024/09/30/2563129hb812t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/09/30/2563129hda07t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2024/09/30/2563129hc4cct34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/09/30/2563129h3a35.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/09/30/2563129h3a35.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ]
+   },
+   {
+    "anotherDomainContent": true,
+    "canonicalUrl": "https://jupiter.err.ee/1038548",
+    "fancyUrl": "onne-13",
+    "heading": "Õnne 13",
+    "heroImage": [],
+    "horizontalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "Kairit Leibold / ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Õnne 13\" uus hooaeg",
+      "captionRu": "",
+      "created": 1692866096,
+      "format": "jpg",
+      "id": 2047706,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047706hab28t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047706hbb77t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047706h06f5t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/08/24/2047706h5e14.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/08/24/2047706h5e14.jpg",
+      "type": 0,
+      "version": 0
+     },
+     {
+      "authorEn": "",
+      "authorEt": "Kairit Leibold / ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Õnne 13\" uus hooaeg",
+      "captionRu": "",
+      "created": 1692866095,
+      "format": "jpg",
+      "id": 2047658,
+      "ord": 1,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047658hb8eat17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047658hfa89t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047658h98f3t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/08/24/2047658ha67f.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/08/24/2047658ha67f.jpg",
+      "type": 0,
+      "version": 0
+     },
+     {
+      "authorEn": "",
+      "authorEt": "Kairit Leibold / ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Õnne 13\" uus hooaeg",
+      "captionRu": "",
+      "created": 1692866094,
+      "format": "jpg",
+      "id": 2047643,
+      "ord": 2,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047643hf0eat17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047643h344bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047643h8aaft34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/08/24/2047643h9de6.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/08/24/2047643h9de6.jpg",
+      "type": 0,
+      "version": 0
+     },
+     {
+      "authorEn": "",
+      "authorEt": "Della Reikop / ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Õnne 13\" uus hooaeg",
+      "captionRu": "",
+      "created": 1692865574,
+      "format": "jpg",
+      "id": 2047565,
+      "ord": 3,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047565hb3c8t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047565h0f32t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047565h051bt34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/08/24/2047565h77ef.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/08/24/2047565h77ef.jpg",
+      "type": 0,
+      "version": 0
+     },
+     {
+      "authorEn": "",
+      "authorEt": "Della Reikop / ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Õnne 13\" uus hooaeg",
+      "captionRu": "",
+      "created": 1692865574,
+      "format": "jpg",
+      "id": 2047607,
+      "ord": 4,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047607h52c3t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047607h02cat26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/08/24/2047607h0021t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/08/24/2047607h903d.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/08/24/2047607h903d.jpg",
+      "type": 0,
+      "version": 1
+     }
+    ],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Õnne 13",
+      "captionRu": "",
+      "created": 1600241717,
+      "format": "jpg",
+      "id": 818584,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584haa4et17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584hac3dt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584h1525t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2020/09/16/818584h374f.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2020/09/16/818584h374f.jpg",
+      "type": 2,
+      "version": 0
+     }
+    ],
+    "id": 1038548,
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Õnne 13",
+      "captionRu": "",
+      "created": 1600241717,
+      "format": "jpg",
+      "id": 818584,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584haa4et17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584hac3dt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2020/09/16/818584h1525t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2020/09/16/818584h374f.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2020/09/16/818584h374f.jpg",
+      "type": 2,
+      "version": 0
+     }
+    ],
+    "primaryCategory": {
+     "allowContentPhoto": 1,
+     "analyticsId": "UA-21111330-48",
+     "backgroundPhotoId": null,
+     "color": "#000000",
+     "commenting": 2,
+     "contentVisible": 0,
+     "coverPhotoId": null,
+     "coverPhotoUrl": null,
+     "depth": 3,
+     "disableScanpix": 0,
+     "domain": "jupiter.err.ee",
+     "domainType": "vod",
+     "eMail": "",
+     "fullCoverPhoto": null,
+     "gemiusId": ".A5Kf7vXj9LhxLlNQG7yzLdMj1M8wwOK7WetMxuDSTH.y7",
+     "host": null,
+     "id": 4417,
+     "idec": "000000",
+     "isPodcast": 0,
+     "lang": "1",
+     "lead": "",
+     "lft": 3002,
+     "musicStyle": 1,
+     "name": "Draama",
+     "newsSiteUrl": "",
+     "parentId": 4136,
+     "passive": 0,
+     "photoId": "2350764",
+     "postToSocialmedia": 0,
+     "radiomanId": "",
+     "relativePath": "Jupiter > Video > Sarjad > Draama",
+     "rgt": 3003,
+     "rootCategoryId": 3905,
+     "slogan": null,
+     "springId": null,
+     "type": 1,
+     "url": "sarjad-draama"
+    },
+    "primaryCategoryId": 4417,
+    "rootCategoryId": 3905,
+    "scheduleStart": 0,
+    "squarePhotos": [],
+    "type": "series",
+    "updated": 1582149120,
+    "url": "https://jupiter.err.ee/1038548/onne-13",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Õnne 13",
+      "captionRu": "",
+      "created": 1725360854,
+      "format": "jpg",
+      "id": 2533481,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2024/09/03/2533481h57b0t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/09/03/2533481h0f4bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2024/09/03/2533481h02cct34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/09/03/2533481h4220.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/09/03/2533481h4220.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ]
+   },
+   {
+    "anotherDomainContent": true,
+    "canonicalUrl": "https://etv.err.ee/1210915",
+    "fancyUrl": "elusade",
+    "heading": "Elusäde",
+    "heroImage": [],
+    "horizontalPhotos": [],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "Kaidor Kahar",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Elusäde",
+      "captionRu": "",
+      "created": 1513680931,
+      "format": "jpg",
+      "id": 583166,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166h35f0t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166hb066t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166hf4a5t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2017/12/19/583166hede9.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2017/12/19/583166hede9.jpg",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "id": 1210915,
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "Kaidor Kahar",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Elusäde",
+      "captionRu": "",
+      "created": 1513680931,
+      "format": "jpg",
+      "id": 583166,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166h35f0t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166hb066t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2017/12/19/583166hf4a5t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2017/12/19/583166hede9.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2017/12/19/583166hede9.jpg",
+      "type": 2,
+      "version": 2
+     }
+    ],
+    "primaryCategory": {
+     "allowContentPhoto": 1,
+     "analyticsId": "UA-21111330-11",
+     "backgroundPhotoId": null,
+     "color": "#000000",
+     "commenting": 2,
+     "contentVisible": 0,
+     "coverPhotoId": null,
+     "coverPhotoUrl": null,
+     "depth": 1,
+     "disableScanpix": 0,
+     "domain": "etv.err.ee",
+     "domainType": "tv",
+     "eMail": "",
+     "fullCoverPhoto": null,
+     "gemiusId": "B8BAVKess0GoBoHkrJtO1rQG3wf_cyNklaLkyYbj.Vz.e7",
+     "host": null,
+     "id": 4552,
+     "idec": "000000",
+     "isPodcast": 0,
+     "lang": "1",
+     "lead": "",
+     "lft": 260,
+     "musicStyle": 1,
+     "name": "Portreesaated",
+     "newsSiteUrl": "",
+     "parentId": 401,
+     "passive": 1,
+     "photoId": null,
+     "postToSocialmedia": 0,
+     "radiomanId": "",
+     "relativePath": "ETV > Portreesaated",
+     "rgt": 261,
+     "rootCategoryId": 401,
+     "slogan": null,
+     "springId": "etv",
+     "type": 1,
+     "url": "portreesaated"
+    },
+    "primaryCategoryId": 4552,
+    "rootCategoryId": 401,
+    "scheduleStart": 1798957800,
+    "squarePhotos": [],
+    "type": "movie",
+    "updated": 1608210000,
+    "url": "https://etv.err.ee/1210915/elusade",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Elusäde",
+      "captionRu": "",
+      "created": 1734938637,
+      "format": "jpg",
+      "id": 2667934,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2024/12/23/2667934h9a21t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2024/12/23/2667934hc180t26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2024/12/23/2667934h9e98t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2024/12/23/2667934hde88.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2024/12/23/2667934hde88.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ]
+   },
+   {
+    "anotherDomainContent": true,
+    "canonicalUrl": "https://etv.err.ee/1609188311",
+    "fancyUrl": "piiritult-maitsvad-puhad",
+    "heading": "Piiritult maitsvad pühad",
+    "heroImage": [],
+    "horizontalPhotos": [],
+    "horizontalPoster": [
+     {
+      "authorEn": "",
+      "authorEt": "Kairit Leibold/ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Piiritult maitsvad pühad\"",
+      "captionRu": "",
+      "created": 1703066381,
+      "format": "jpg",
+      "id": 2190298,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h7a8bt17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h312bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h9d4dt34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/12/20/2190298hd359.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/12/20/2190298hd359.jpg",
+      "type": 2,
+      "version": 0
+     }
+    ],
+    "id": 1609188311,
+    "photos": [
+     {
+      "authorEn": "",
+      "authorEt": "Kairit Leibold/ERR",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "\"Piiritult maitsvad pühad\"",
+      "captionRu": "",
+      "created": 1703066381,
+      "format": "jpg",
+      "id": 2190298,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h7a8bt17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h312bt26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/12/20/2190298h9d4dt34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/12/20/2190298hd359.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/12/20/2190298hd359.jpg",
+      "type": 2,
+      "version": 0
+     }
+    ],
+    "primaryCategory": {
+     "allowContentPhoto": 1,
+     "analyticsId": "UA-21111330-11",
+     "backgroundPhotoId": null,
+     "color": "#000000",
+     "commenting": 2,
+     "contentVisible": 0,
+     "coverPhotoId": null,
+     "coverPhotoUrl": null,
+     "depth": 1,
+     "disableScanpix": 0,
+     "domain": "etv.err.ee",
+     "domainType": "tv",
+     "eMail": "",
+     "fullCoverPhoto": null,
+     "gemiusId": "B8BAVKess0GoBoHkrJtO1rQG3wf_cyNklaLkyYbj.Vz.e7",
+     "host": null,
+     "id": 4339,
+     "idec": "000000",
+     "isPodcast": 0,
+     "lang": "1",
+     "lead": "",
+     "lft": 248,
+     "musicStyle": 1,
+     "name": "Elusaated",
+     "newsSiteUrl": "",
+     "parentId": 401,
+     "passive": 1,
+     "photoId": null,
+     "postToSocialmedia": 0,
+     "radiomanId": "",
+     "relativePath": "ETV > Elusaated",
+     "rgt": 249,
+     "rootCategoryId": 401,
+     "slogan": null,
+     "springId": "etv",
+     "type": 1,
+     "url": "elusaated"
+    },
+    "primaryCategoryId": 4339,
+    "rootCategoryId": 401,
+    "scheduleStart": 1798021200,
+    "squarePhotos": [],
+    "type": "movie",
+    "updated": 1703010000,
+    "url": "https://etv.err.ee/1609188311/piiritult-maitsvad-puhad",
+    "verticalPhotos": [
+     {
+      "authorEn": "",
+      "authorEt": "",
+      "authorRu": "",
+      "captionEn": "",
+      "captionEt": "Piiritult maitsvad pühad",
+      "captionRu": "",
+      "created": 1703186832,
+      "format": "jpg",
+      "id": 2192707,
+      "ord": 0,
+      "photoTypes": {
+       "17": {
+        "h": 338,
+        "type": 17,
+        "url": "https://s.err.ee/photo/crop/2023/12/21/2192707had00t17.jpg",
+        "w": 600
+       },
+       "26": {
+        "h": 225,
+        "type": 26,
+        "url": "https://s.err.ee/photo/crop/2023/12/21/2192707h995ct26.jpg",
+        "w": 400
+       },
+       "34": {
+        "h": 182,
+        "type": 34,
+        "url": "https://s.err.ee/photo/crop/2023/12/21/2192707h41c7t34.jpg",
+        "w": 324
+       }
+      },
+      "photoUrlBase": "https://s.err.ee/photo/crop/2023/12/21/2192707h3b56.jpg",
+      "photoUrlOriginal": "https://s.err.ee/photo/orig/2023/12/21/2192707h3b56.jpg",
+      "type": 1,
+      "version": 0
+     }
+    ]
+   }
+  ],
+  "totalFound": 157,
+  "type": "Video"
+ }
+}
