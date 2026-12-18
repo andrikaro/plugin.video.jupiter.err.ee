@@ -1,6 +1,7 @@
 # coding: utf-8
 import json
 from unittest import mock
+from urllib.parse import unquote
 
 import pytest
 
@@ -46,7 +47,13 @@ def test_search_url_contains_phrase(fake_response):
     _, dl = make_search(fake_response, "kodu")
     url = dl.call_args[0][0]
     assert url.startswith("https://services.err.ee/api/search/getVodContents/?type=&options=")
-    assert '"phrase":"kodu"' in url
+    assert '"phrase":"kodu"' in unquote(url)
+
+
+def test_search_phrase_with_special_chars_is_url_encoded(fake_response):
+    _, dl = make_search(fake_response, "a&b=c#d")
+    url = dl.call_args[0][0]
+    assert "&b=c" not in url and "#" not in url
 
 
 def test_search_bad_payload_returns_none(fake_response):
@@ -55,11 +62,10 @@ def test_search_bad_payload_returns_none(fake_response):
     assert s.get_results("video") is None
 
 
-@pytest.mark.xfail(strict=True, reason="phrase is interpolated into JSON unescaped (to fix)")
 def test_search_phrase_with_quote_keeps_options_valid_json(fake_response):
     _, dl = make_search(fake_response, 'say "hi"')
     url = dl.call_args[0][0]
-    options = url.split("options=", 1)[1]
+    options = unquote(url.split("options=", 1)[1])
     assert json.loads(options)["phrase"] == 'say "hi"'
 
 

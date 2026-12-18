@@ -1,31 +1,42 @@
 # coding: utf-8
 import re
+import time
 from datetime import datetime
 
 import requests
 
 from .constants import USER_AGENT
 
+_session = requests.Session()
 
-def download_url(url, header=None):
-    for retries in range(0, 5):  # noqa: B007 - known: the loop never retries; fixed in a follow-up
+
+def download_url(url, header=None, retries=3, timeout=10):
+    """GET a URL, retrying transient network errors with a short backoff."""
+    headers = dict(header) if header else {}
+    headers["User-Agent"] = USER_AGENT
+    last_error = None
+    for attempt in range(retries):
         try:
-            headers = {}
-            if header:
-                headers = {k: v for k, v in header}
-            headers['User-Agent'] = USER_AGENT
-            contents = requests.get(url, headers=headers)
-            return contents
-        except:  # noqa: E722 - known: replaced by specific handling in a follow-up
-            raise RuntimeError('Could not open URL: {}'.format(url))  # noqa: B904 - raise-from is Python 3 only
+            response = _session.get(url, headers=headers, timeout=timeout)
+            response.raise_for_status()
+            return response
+        except requests.RequestException as error:
+            last_error = error
+            if attempt < retries - 1:
+                time.sleep(0.5 * (attempt + 1))
+    raise RuntimeError("Could not open URL: {}".format(url), last_error)
 
 
 def strip_tags(string):
     # simple, unsafe stripper
+    if not string:
+        return ""
     return re.sub('<[^<]+?>', '', string)
 
 
 def convert_timestamp(input):
+    if input is None:
+        return ""
     return datetime.fromtimestamp(int(input)).strftime('%Y-%m-%d %H:%M:%S')
 
 
