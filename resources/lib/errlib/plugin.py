@@ -15,7 +15,7 @@ from resources.lib.errlib.category import Category
 from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
 from resources.lib.errlib.live import CHANNELS, resolve
-from resources.lib.errlib.log import log
+from resources.lib.errlib.log import debug, log
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
@@ -148,7 +148,7 @@ def list_category():
 
 def get_live():
     """All live TV and radio channels. Clicking one resolves its stream at that moment (play_live)."""
-    log("live: listing {} channels".format(len(CHANNELS)))
+    debug("live: listing {} channels".format(len(CHANNELS)))
     items = list()
     for channel in CHANNELS:
         item = xbmcgui.ListItem(channel.name)
@@ -167,15 +167,16 @@ def play_live(channel_id):
         log("live: unknown channel {!r}".format(channel_id))
         return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
     stream = resolve(channel)
-    log("live {}: url={} drm={}".format(channel.id, stream.url, stream.drm))
+    debug("live {}: url={} drm={}".format(channel.id, stream.url, stream.drm))
     item = xbmcgui.ListItem(channel.name, path=stream.url)
     set_art(item, channel.image)
     set_info(item, title=channel.name)
     item.setContentLookup(False)
     if stream.drm:
         helper_ok = is_helper.check_inputstream()
-        log("live {}: widevine inputstream available={}".format(channel.id, helper_ok))
+        debug("live {}: widevine inputstream available={}".format(channel.id, helper_ok))
         if not helper_ok:
+            log("live {}: Widevine is not available, cannot play the encrypted stream".format(channel.id))
             return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
         item.setMimeType(MIME_TYPE)
         item.setProperty("inputstream", is_helper.inputstream_addon)
@@ -543,7 +544,7 @@ def get_section(section, sub="", _descend=True):
         video, item = _playable_item(data)
         if video:
             return _autoplay(video, item)
-        xbmc.log("No playable stream for content {}".format(section), xbmc.LOGWARNING)
+        log("No playable stream for content {}".format(section))
         return xbmcplugin.endOfDirectory(_handle, succeeded=False)
     if any(entry[0].endswith("sub=false") for entry in items):
         xbmcplugin.setContent(_handle, "episodes")  # lets skins lay the list out as episodes
@@ -572,7 +573,7 @@ def get_all_shows(type, letter=None):
 def router(paramstring):
     # parse_qsl already URL-decodes values, so no further unquoting is needed.
     params = dict(parse_qsl(paramstring))
-    log("route: {}".format(paramstring or "(main menu)"))
+    debug("route: {}".format(paramstring or "(main menu)"))
     if not params:
         list_category()
         return
