@@ -14,6 +14,8 @@ import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
 from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
+from resources.lib.errlib.live import CHANNELS, resolve
+from resources.lib.errlib.log import log
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
@@ -34,10 +36,47 @@ MIME_TYPE = "application/dash+xml"
 is_helper = inputstreamhelper.Helper(PROTOCOL, drm=DRM)
 
 
+LIVE_MENU_LINKS = {"telekava"}  # the website's "Otse" menu entry
+
+
 def build_url(action, **params):
     """Build a plugin:// URL; values are URL-encoded, action always comes first."""
     pairs = [("action", action)] + sorted(params.items())
     return PATH + "?" + urlencode(pairs)
+
+
+def _kodi_major():
+    try:
+        return int(xbmc.getInfoLabel("System.BuildVersion").split(".")[0])
+    except ValueError:
+        return 19
+
+
+KODI_MAJOR = _kodi_major()
+_INFO_SETTERS = {
+    "title": "setTitle",
+    "plot": "setPlot",
+    "mediatype": "setMediaType",
+    "tvshowtitle": "setTvShowTitle",
+    "episode": "setEpisode",
+    "season": "setSeason",
+}
+
+
+def set_info(item, **labels):
+    """Set video info on a ListItem. Kodi 20+ deprecates ListItem.setInfo() in favour of the info tag."""
+    if KODI_MAJOR >= 20:
+        tag = item.getVideoInfoTag()
+        for key, value in labels.items():
+            getattr(tag, _INFO_SETTERS[key])(value)
+    else:
+        item.setInfo(type="Video", infoLabels=labels)
+
+
+def set_manifest_type(item, manifest_type):
+    """inputstream.adaptive 21+ detects the manifest type itself and warns about this property."""
+    if KODI_MAJOR < 21:
+        item.setProperty("inputstream.adaptive.manifest_type", manifest_type)
 
 
 def images_enabled():
@@ -68,6 +107,10 @@ def list_category():
     item.setArt({"fanart": search_icon, "poster": search_icon, "icon": search_icon})
     items.append((build_url("search_menu"), item, True))
 
+    item = xbmcgui.ListItem(colored(ADDON.getLocalizedString(30048), "colourCategory"))
+    item.setArt({"fanart": FANART, "poster": FANART, "icon": FANART})
+    items.append((build_url("live"), item, True))
+
     for menuitem in Menu().get_menu_items():
         if menuitem["kids_count"] <= 0:
             continue
@@ -81,6 +124,8 @@ def list_category():
             )
         )
         for sub_item in menuitem["kids"]:
+            if sub_item["link"].strip("/") in LIVE_MENU_LINKS:
+                continue  # "Otse" has no shows: it is the live channel list above
             if sub_item["kids_count"] < 2:  # Audio submenu has Järjejutud as kid
                 item = xbmcgui.ListItem(" {}".format(sub_item["name"]))
                 item.setArt({"fanart": FANART})
@@ -99,6 +144,52 @@ def list_category():
             items.append((build_url("listing", category=show_type), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
+
+
+def get_live():
+    """All live TV and radio channels. Clicking one resolves its stream at that moment (play_live)."""
+    log("live: listing {} channels".format(len(CHANNELS)))
+    items = list()
+    for channel in CHANNELS:
+        item = xbmcgui.ListItem(channel.name)
+        set_art(item, channel.image)
+        set_info(item, title=channel.name)
+        item.setProperty("IsPlayable", "true")
+        items.append((build_url("play_live", channel=channel.id), item, False))
+    xbmcplugin.addDirectoryItems(_handle, items)
+    xbmcplugin.endOfDirectory(_handle)
+
+
+def play_live(channel_id):
+    """Resolve and start one live channel (clear HLS for radio, DASH + Widevine for TV)."""
+    channel = next((c for c in CHANNELS if c.id == channel_id), None)
+    if channel is None:
+        log("live: unknown channel {!r}".format(channel_id))
+        return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
+    stream = resolve(channel)
+    log("live {}: url={} drm={}".format(channel.id, stream.url, stream.drm))
+    item = xbmcgui.ListItem(channel.name, path=stream.url)
+    set_art(item, channel.image)
+    set_info(item, title=channel.name)
+    item.setContentLookup(False)
+    if stream.drm:
+        helper_ok = is_helper.check_inputstream()
+        log("live {}: widevine inputstream available={}".format(channel.id, helper_ok))
+        if not helper_ok:
+            return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
+        item.setMimeType(MIME_TYPE)
+        item.setProperty("inputstream", is_helper.inputstream_addon)
+        set_manifest_type(item, PROTOCOL)
+        item.setProperty("inputstream.adaptive.license_type", DRM)
+        item.setProperty(
+            "inputstream.adaptive.license_key",
+            stream.license_server + "|X-AxDRM-Message=" + stream.token + "|R{SSM}|",
+        )
+    else:
+        item.setMimeType("application/vnd.apple.mpegurl")
+        item.setProperty("inputstream", "inputstream.adaptive")
+        set_manifest_type(item, "hls")
+    xbmcplugin.setResolvedUrl(_handle, True, item)
 
 
 def search_menu():
@@ -256,7 +347,7 @@ def get_category(categorykey, block=None):
             for item_id, heading, image_url, plot in shows:
                 item = xbmcgui.ListItem(heading)
                 set_art(item, image_url)
-                item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
+                set_info(item, title=heading, plot=plot)
                 items.append((build_url("section", section=item_id, sub="false"), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
@@ -314,7 +405,7 @@ def _month_items(data, season):
 
             item = xbmcgui.ListItem("  {}".format(title))
             set_art(item, data.get_item_photo(day))
-            item.setInfo(type="Video", infoLabels={"title": title, "plot": plot})
+            set_info(item, title=title, plot=plot)
             items.append(
                 (build_url("section", section=data.get_item_id(day), sub="false"), item, True)
             )
@@ -352,7 +443,7 @@ def _episode_items(data, season):
         season_number = _as_int(data.get_item_season(episode))
         if season_number is not None:
             info["season"] = season_number
-        item.setInfo(type="Video", infoLabels=info)
+        set_info(item, **info)
         set_art(item, data.get_item_photo(episode))
         items.append(
             (build_url("section", section=episode["id"], sub="false"), item, True)
@@ -393,19 +484,19 @@ def _playable_item(data):
 
     item = xbmcgui.ListItem(title, path=video)
     set_art(item, data.get_photo())
-    item.setInfo(type="Video", infoLabels={"title": title, "plot": plot})
+    set_info(item, title=title, plot=plot)
 
     helper = inputstreamhelper.Helper("hls")
     if __settings__.getSetting("isa") == "true" and helper.check_inputstream():
         item.setProperty("inputstream", "inputstream.adaptive")
-        item.setProperty("inputstream.adaptive.manifest_type", "hls")
+        set_manifest_type(item, "hls")
         item.setProperty("IsPlayable", "True")
         item.setProperty("isFolder", "False")
     if drm and is_helper.check_inputstream():
         item.setContentLookup(False)
         item.setMimeType(MIME_TYPE)
         item.setProperty("inputstream", is_helper.inputstream_addon)
-        item.setProperty("inputstream.adaptive.manifest_type", PROTOCOL)
+        set_manifest_type(item, PROTOCOL)
         item.setProperty("inputstream.adaptive.license_type", DRM)
         item.setProperty(
             "inputstream.adaptive.license_key",
@@ -481,6 +572,7 @@ def get_all_shows(type, letter=None):
 def router(paramstring):
     # parse_qsl already URL-decodes values, so no further unquoting is needed.
     params = dict(parse_qsl(paramstring))
+    log("route: {}".format(paramstring or "(main menu)"))
     if not params:
         list_category()
         return
@@ -494,6 +586,10 @@ def router(paramstring):
         get_all_shows(params["category"], params.get("letter"))
     elif action == "search":
         do_search(params.get("query") or None)
+    elif action == "live":
+        get_live()
+    elif action == "play_live":
+        play_live(params["channel"])
     elif action == "search_menu":
         search_menu()
     elif action == "clear_history":

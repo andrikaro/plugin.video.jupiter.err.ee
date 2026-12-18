@@ -29,3 +29,32 @@ def test_menu_and_category_and_content():
 def test_search():
     totals = Search(search_phrase="kodu").get_response()
     assert totals and totals[0] > 0
+
+
+def test_live_channels_still_match_the_api():
+    from resources.lib.errlib import live
+    from resources.lib.errlib.helpers import get_json
+
+    for channel in live.CHANNELS:
+        url = "https://services.err.ee/api/v2/category/getByUrl?url={}&domain=jupiter.err.ee".format(channel.id)
+        blocks = get_json(url)["data"]["category"]["frontPage"]
+        media = next(b["liveMedia"] for b in blocks if b.get("liveBlock"))
+        assert media["src"].endswith("/live/{}.m3u8".format(channel.id))
+        assert media["config"]["type"] == channel.kind
+
+
+def test_tv_channels_publish_dash_and_a_widevine_licence():
+    from resources.lib.errlib import live
+
+    for channel in (c for c in live.CHANNELS if c.kind == live.TV):
+        stream = live.resolve(channel)
+        assert stream.drm and stream.url.endswith(".mpd") and stream.license_server and stream.token
+
+
+def test_tv_manifests_are_reachable():
+    from resources.lib.errlib import live
+    from resources.lib.errlib.helpers import download_url
+
+    for channel in (c for c in live.CHANNELS if c.kind == live.TV):
+        manifest = download_url(live.resolve(channel).url).text
+        assert "<MPD" in manifest

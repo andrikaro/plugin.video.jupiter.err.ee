@@ -175,3 +175,7 @@ msgstr "Episode {}"
 msgctxt "#30047"
 msgid "Skin default"
 msgstr "Skin default"
+
+msgctxt "#30048"
+msgid "Live"
+msgstr "Live"

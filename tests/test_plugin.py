@@ -1,4 +1,5 @@
 """Tests for the plugin entry point (routing and the listing functions)."""
+import re
 import sys
 from unittest import mock
 from urllib.parse import parse_qsl
@@ -180,6 +181,7 @@ def test_list_category_builds_menu():
             "link": "/telesaated",
             "kids_count": 2,
             "kids": [
+                {"name": "Otse", "link": "/telekava", "kids_count": 0},  # replaced by the live list
                 {"name": "Uudised", "link": "/uudised", "kids_count": 0},
                 {"name": "Audio nested", "link": "/audio", "kids_count": 5},  # skipped (>=2 kids)
             ],
@@ -190,10 +192,11 @@ def test_list_category_builds_menu():
         plugin.list_category()
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=search_menu")
-    assert urls[1].endswith("?action=category&category=telesaated")
-    assert urls[2].endswith("?action=category&category=uudised")
-    assert urls[3].endswith("?action=listing&category=telesaated")
-    assert len(urls) == 4
+    assert urls[1].endswith("?action=live")
+    assert urls[2].endswith("?action=category&category=telesaated")
+    assert urls[3].endswith("?action=category&category=uudised")
+    assert urls[4].endswith("?action=listing&category=telesaated")
+    assert len(urls) == 5
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
@@ -468,8 +471,13 @@ def test_episode_without_subtitle_is_labelled_by_number_and_carries_episode_info
     plugin.get_section("5", "false")
     labels = [i[1].label for i in listed_items()]
     assert labels == ["Osa 3", "Britid tulevad"]
-    info = listed_items()[0][1].setInfo.call_args[1]["infoLabels"]
-    assert info == {"title": "Osa 3", "mediatype": "episode", "tvshowtitle": "Allo Allo!", "episode": 3, "season": 2}
+    tag = listed_items()[0][1].getVideoInfoTag.return_value
+    tag.setTitle.assert_called_once_with("Osa 3")
+    tag.setMediaType.assert_called_once_with("episode")
+    tag.setTvShowTitle.assert_called_once_with("Allo Allo!")
+    tag.setEpisode.assert_called_once_with(3)
+    tag.setSeason.assert_called_once_with(2)
+    listed_items()[0][1].setInfo.assert_not_called()  # deprecated since Kodi 20
     xbmcplugin.setContent.assert_called_with(plugin._handle, "episodes")
 
 
@@ -517,3 +525,137 @@ def test_colored_wraps_in_the_chosen_colour_or_leaves_text_plain():
     with mock.patch.object(plugin.__settings__, "getSetting", side_effect=lambda key: settings[key]):
         assert plugin.colored("Filmid", "colourCategory") == "[COLOR yellow]Filmid[/COLOR]"
         assert plugin.colored("Hooaeg: 1", "colourSeason") == "Hooaeg: 1"
+
+
+# --- live channels ------------------------------------------------------
+
+def test_live_lists_every_tv_and_radio_channel():
+    plugin.get_live()
+    entries = listed_items()
+    assert [e[1].label for e in entries] == [
+        "ETV", "ETV2", "ETV+", "Vikerraadio", "Klassikaraadio", "Raadio 2", "Raadio 4", "Raadio Tallinn",
+    ]
+    assert entries[0][0].endswith("?action=play_live&channel=etv")
+    assert entries[-1][0].endswith("?action=play_live&channel=raadiotallinn")
+    assert all(e[2] is False for e in entries)  # playable items, not folders
+    assert all(("IsPlayable", "true") in [c[0] for c in e[1].setProperty.call_args_list] for e in entries)
+    xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def live_page(drm):
+    media = {"src": "//live.err.ee/live/x.m3u8", "config": {"drm": drm}}
+    return {"data": {"category": {"frontPage": [{"liveBlock": False}, {"liveBlock": True, "liveMedia": media}]}}}
+
+
+TV_DRM = {
+    "srcs": {"dash": "https://live.err.ee/etv/etv.isml/manifest.mpd", "hls": "https://live.err.ee/etv/etv.isml/master.m3u8"},
+    "licenseServerUrls": {"widevine": "https://lic.test/AcquireLicense"},
+    "jwt": "SECRET.JWT.TOKEN",
+}
+
+
+def resolved():
+    call = xbmcplugin.setResolvedUrl.call_args[0]
+    return call[1], call[2]
+
+
+def test_tv_channel_plays_dash_with_the_widevine_licence(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    with mock.patch.object(plugin, "is_helper") as helper:
+        helper.check_inputstream.return_value = True
+        helper.inputstream_addon = "inputstream.adaptive"
+        plugin.play_live("etv")
+    ok, item = resolved()
+    assert ok is True
+    assert re.fullmatch(r"https://live\.err\.ee/\d{14}/etv/etv\.isml/manifest\.mpd", item.path), item.path
+    props = {c[0][0]: c[0][1] for c in item.setProperty.call_args_list}
+    assert props["inputstream.adaptive.manifest_type"] == "mpd"
+    assert props["inputstream.adaptive.license_key"] == "https://lic.test/AcquireLicense|X-AxDRM-Message=SECRET.JWT.TOKEN|R{SSM}|"
+
+
+def test_the_licence_token_is_never_logged(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    xbmc.log.reset_mock()
+    with mock.patch.object(plugin, "is_helper"):
+        plugin.play_live("etv")
+    assert xbmc.log.called
+    assert not any("SECRET" in str(c) for c in xbmc.log.call_args_list)
+
+
+def test_tv_channel_without_widevine_inputstream_does_not_start(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    with mock.patch.object(plugin, "is_helper") as helper:
+        helper.check_inputstream.return_value = False
+        plugin.play_live("etv")
+    assert resolved()[0] is False
+
+
+def test_radio_channel_plays_the_plain_hls_stream(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page({"srcs": False, "jwt": "x"}))
+    plugin.play_live("vikerraadio")
+    ok, item = resolved()
+    assert ok is True and item.path == "https://live.err.ee/live/vikerraadio.m3u8"
+    props = {c[0][0]: c[0][1] for c in item.setProperty.call_args_list}
+    assert props == {"inputstream": "inputstream.adaptive", "inputstream.adaptive.manifest_type": "hls"}
+
+
+def test_unreadable_channel_page_falls_back_to_the_plain_stream(monkeypatch):
+    from resources.lib.errlib import live
+
+    def broken(url, **kw):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(live, "get_json", broken)
+    plugin.play_live("etv2")
+    ok, item = resolved()
+    assert ok is True and item.path == "https://live.err.ee/live/etv2.m3u8"
+
+
+def test_unknown_live_channel_is_rejected():
+    plugin.play_live("nope")
+    assert resolved()[0] is False
+
+
+def test_play_live_routes():
+    with mock.patch.object(plugin, "play_live") as play_live:
+        plugin.router("action=play_live&channel=etv")
+    play_live.assert_called_once_with("etv")
+
+
+def test_live_routes():
+    with mock.patch.object(plugin, "get_live") as get_live:
+        plugin.router("action=live")
+    get_live.assert_called_once_with()
+
+
+def test_session_id_is_inserted_before_the_path_and_varies():
+    from resources.lib.errlib.live import with_session_id
+
+    urls = {with_session_id("https://live.err.ee/etv2/etv2.isml/manifest.mpd?x=1") for _ in range(5)}
+    assert len(urls) > 1
+    assert all(re.fullmatch(r"https://live\.err\.ee/\d{14}/etv2/etv2\.isml/manifest\.mpd\?x=1", u) for u in urls)
+
+
+def test_set_info_and_manifest_type_follow_the_kodi_version(monkeypatch):
+    item = mock.MagicMock()
+    monkeypatch.setattr(plugin, "KODI_MAJOR", 19)
+    plugin.set_info(item, title="T", plot="P")
+    item.setInfo.assert_called_once_with(type="Video", infoLabels={"title": "T", "plot": "P"})
+    plugin.set_manifest_type(item, "hls")
+    item.setProperty.assert_called_once_with("inputstream.adaptive.manifest_type", "hls")
+
+    item = mock.MagicMock()
+    monkeypatch.setattr(plugin, "KODI_MAJOR", 21)
+    plugin.set_info(item, title="T")
+    item.getVideoInfoTag.return_value.setTitle.assert_called_once_with("T")
+    item.setInfo.assert_not_called()
+    plugin.set_manifest_type(item, "hls")  # deprecated (auto-detected) from Kodi 21
+    item.setProperty.assert_not_called()
