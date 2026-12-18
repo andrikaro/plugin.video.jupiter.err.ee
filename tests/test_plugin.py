@@ -1,4 +1,5 @@
 """Tests for the plugin entry point (routing and the listing functions)."""
+import re
 import sys
 from unittest import mock
 from urllib.parse import parse_qsl
@@ -563,7 +564,7 @@ def test_tv_channel_plays_dash_with_the_widevine_licence(monkeypatch):
         plugin.play_live("etv")
     ok, item = resolved()
     assert ok is True
-    assert item.path == "https://live.err.ee/etv/etv.isml/manifest.mpd"
+    assert re.fullmatch(r"https://live\.err\.ee/\d{14}/etv/etv\.isml/manifest\.mpd", item.path), item.path
     props = {c[0][0]: c[0][1] for c in item.setProperty.call_args_list}
     assert props["inputstream.adaptive.manifest_type"] == "mpd"
     assert props["inputstream.adaptive.license_key"] == "https://lic.test/AcquireLicense|X-AxDRM-Message=SECRET.JWT.TOKEN|R{SSM}|"
@@ -628,3 +629,11 @@ def test_live_routes():
     with mock.patch.object(plugin, "get_live") as get_live:
         plugin.router("action=live")
     get_live.assert_called_once_with()
+
+
+def test_session_id_is_inserted_before_the_path_and_varies():
+    from resources.lib.errlib.live import with_session_id
+
+    urls = {with_session_id("https://live.err.ee/etv2/etv2.isml/manifest.mpd?x=1") for _ in range(5)}
+    assert len(urls) > 1
+    assert all(re.fullmatch(r"https://live\.err\.ee/\d{14}/etv2/etv2\.isml/manifest\.mpd\?x=1", u) for u in urls)

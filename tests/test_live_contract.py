@@ -49,3 +49,12 @@ def test_tv_channels_publish_dash_and_a_widevine_licence():
     for channel in (c for c in live.CHANNELS if c.kind == live.TV):
         stream = live.resolve(channel)
         assert stream.drm and stream.url.endswith(".mpd") and stream.license_server and stream.token
+
+
+def test_tv_manifests_are_reachable():
+    from resources.lib.errlib import live
+    from resources.lib.errlib.helpers import download_url
+
+    for channel in (c for c in live.CHANNELS if c.kind == live.TV):
+        manifest = download_url(live.resolve(channel).url).text
+        assert "<MPD" in manifest

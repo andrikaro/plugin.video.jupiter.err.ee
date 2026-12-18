@@ -6,7 +6,9 @@ The set of channels hardly ever changes, so it is listed here instead of being d
 API request per channel; ``tests/test_live_contract.py`` checks it against the real API.
 """
 
+import random
 from collections import namedtuple
+from urllib.parse import urlsplit, urlunsplit
 
 from .constants import ERR_API_BASEURL, ERR_API_VERSION
 from .helpers import get_json
@@ -33,6 +35,17 @@ CHANNELS = [
 
 def stream_url(channel):
     return LIVE_URL.format(channel.id)
+
+
+def with_session_id(url):
+    """Insert the random session number ERR's own player puts in front of the path.
+
+    ``https://live.err.ee/etv/etv.isml/manifest.mpd`` answers ``400 Bad Request``; the same URL as
+    ``https://live.err.ee/<14 random digits>/etv/etv.isml/manifest.mpd`` works (any number does).
+    """
+    parts = urlsplit(url)
+    path = "/{}{}".format(random.randrange(10**13, 10**14), parts.path)
+    return urlunsplit(parts._replace(path=path))
 
 
 Stream = namedtuple("Stream", "url drm license_server token")
@@ -63,6 +76,6 @@ def resolve(channel):
     sources = drm.get("srcs") or {}
     server = (drm.get("licenseServerUrls") or {}).get("widevine")
     if sources.get("dash") and drm.get("jwt") and server:
-        return Stream(sources["dash"], True, server, drm["jwt"])
+        return Stream(with_session_id(sources["dash"]), True, server, drm["jwt"])
     log("live {}: no DRM sources published, using the plain stream".format(channel.id))
     return plain_stream(channel)
