@@ -167,3 +167,7 @@ msgstr "[COLOR red]Red[/COLOR]"
 msgctxt "#30045"
 msgid "Enable inputstream.adaptive on DRM free content"
 msgstr "Enable inputstream.adaptive on DRM free content"
+
+msgctxt "#30046"
+msgid "Episode {}"
+msgstr "Episode {}"

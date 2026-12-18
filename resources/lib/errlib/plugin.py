@@ -322,20 +322,38 @@ def _month_items(data, season):
     return items
 
 
+def _as_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _episode_items(data, season):
+    """Episode entries. The label is the episode's own title, or "Osa N" when it has none (the API's
+    heading is just the series name, identical for every episode); the skin gets the season and
+    episode numbers and the show title as proper episode info, so it can show them as it sees fit."""
     items = list()
     for episode in data.get_item_contents(season):
         subheading = data.get_item_subheading(episode)
-        heading = data.get_item_heading(episode)
-
-        if subheading is not None and len(subheading) > 2:
-            title = subheading
-        elif heading is not None:
-            title = heading
+        number = _as_int(data.get_item_episode(episode))
+        if subheading is not None and len(subheading.strip()) > 2:
+            title = subheading.strip()
+        elif number is not None:
+            title = ADDON.getLocalizedString(30046).format(number)
         else:
-            title = str(data.get_item_episode(episode))
+            title = data.get_item_heading(episode) or ""
 
         item = xbmcgui.ListItem(title)
+        info = {"title": title, "mediatype": "episode"}
+        if data.get_item_heading(episode):
+            info["tvshowtitle"] = data.get_item_heading(episode)
+        if number is not None:
+            info["episode"] = number
+        season_number = _as_int(data.get_item_season(episode))
+        if season_number is not None:
+            info["season"] = season_number
+        item.setInfo(type="Video", infoLabels=info)
         set_art(item, data.get_item_photo(episode))
         items.append(
             (build_url("section", section=episode["id"], sub="false"), item, True)
@@ -422,6 +440,8 @@ def get_section(section, sub="", _descend=True):
             return _autoplay(video, item)
         xbmc.log("No playable stream for content {}".format(section), xbmc.LOGWARNING)
         return xbmcplugin.endOfDirectory(_handle, succeeded=False)
+    if any(entry[0].endswith("sub=false") for entry in items):
+        xbmcplugin.setContent(_handle, "episodes")  # lets skins lay the list out as episodes
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 

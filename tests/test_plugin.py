@@ -10,6 +10,7 @@ from resources.lib.errlib import plugin
 xbmcplugin = sys.modules["xbmcplugin"]
 xbmcgui = sys.modules["xbmcgui"]
 xbmc = sys.modules["xbmc"]
+xbmcaddon = sys.modules["xbmcaddon"]
 
 
 def listed_items():
@@ -438,14 +439,15 @@ def test_block_folders_keep_the_editorial_order():
 
 
 def test_episodes_keep_api_order_not_alphabetical(pages):
-    pages({"5": series_page([season(1, 100, [episode(11, "Zeta"), episode(12, "Alfa"), episode(13, "Mu")])], "shortSeriesList")})
+    eps = [dict(episode(i), subHeading=name, episode=n) for n, (i, name) in enumerate([(11, "Zeta"), (12, "Alfa"), (13, "Muna")], 1)]
+    pages({"5": series_page([season(1, 100, eps)], "shortSeriesList")})
     plugin.get_section("5", "false")
     assert urls() == [
         "action=section&section=11&sub=false",
         "action=section&section=12&sub=false",
         "action=section&section=13&sub=false",
     ]
-    assert [i[1].label for i in listed_items()] == ["Zeta", "Alfa", "Mu"]
+    assert [i[1].label for i in listed_items()] == ["Zeta", "Alfa", "Muna"]
 
 
 def test_search_results_keep_relevance_order():
@@ -455,3 +457,23 @@ def test_search_results_keep_relevance_order():
         plugin.do_search("kodu")
     labels = [i[1].label for i in listed_items()]
     assert labels.index("Zebra") < labels.index("Aed")
+
+
+# --- episode labels -----------------------------------------------------
+
+def test_episode_without_subtitle_is_labelled_by_number_and_carries_episode_info(pages):
+    xbmcaddon.Addon.return_value.getLocalizedString.side_effect = lambda i: "Osa {}" if i == 30046 else "str%d" % i
+    ep = {"id": 11, "heading": "Allo Allo!", "subHeading": "", "season": "2", "episode": "3"}
+    pages({"5": series_page([season(1, 100, [ep, dict(ep, id=12, subHeading="Britid tulevad", episode="4")])], "shortSeriesList")})
+    plugin.get_section("5", "false")
+    labels = [i[1].label for i in listed_items()]
+    assert labels == ["Osa 3", "Britid tulevad"]
+    info = listed_items()[0][1].setInfo.call_args[1]["infoLabels"]
+    assert info == {"title": "Osa 3", "mediatype": "episode", "tvshowtitle": "Allo Allo!", "episode": 3, "season": 2}
+    xbmcplugin.setContent.assert_called_with(plugin._handle, "episodes")
+
+
+def test_season_folder_listing_is_not_marked_as_episodes(pages):
+    pages({"5": series_page([season(1, 100), season(2, 200)])})
+    plugin.get_section("5", "false")
+    xbmcplugin.setContent.assert_not_called()

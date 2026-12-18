@@ -144,6 +144,9 @@ class Content:
     def get_item_episode(self, item):
         return _dig(item, "episode")
 
+    def get_item_season(self, item):
+        return _dig(item, "season")
+
     def get_item_public_start(self, item):
         return _dig(item, "publicStart")
 

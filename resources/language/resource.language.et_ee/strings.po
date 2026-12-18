@@ -172,3 +172,7 @@ msgstr "[COLOR red]Punane[/COLOR]"
 msgctxt "#30045"
 msgid "Enable inputstream.adaptive on DRM free content"
 msgstr "Luba inputstream.adaptive DRM vabal sisul"
+
+msgctxt "#30046"
+msgid "Episode {}"
+msgstr "Osa {}"
