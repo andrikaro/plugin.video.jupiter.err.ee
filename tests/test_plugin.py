@@ -471,8 +471,13 @@ def test_episode_without_subtitle_is_labelled_by_number_and_carries_episode_info
     plugin.get_section("5", "false")
     labels = [i[1].label for i in listed_items()]
     assert labels == ["Osa 3", "Britid tulevad"]
-    info = listed_items()[0][1].setInfo.call_args[1]["infoLabels"]
-    assert info == {"title": "Osa 3", "mediatype": "episode", "tvshowtitle": "Allo Allo!", "episode": 3, "season": 2}
+    tag = listed_items()[0][1].getVideoInfoTag.return_value
+    tag.setTitle.assert_called_once_with("Osa 3")
+    tag.setMediaType.assert_called_once_with("episode")
+    tag.setTvShowTitle.assert_called_once_with("Allo Allo!")
+    tag.setEpisode.assert_called_once_with(3)
+    tag.setSeason.assert_called_once_with(2)
+    listed_items()[0][1].setInfo.assert_not_called()  # deprecated since Kodi 20
     xbmcplugin.setContent.assert_called_with(plugin._handle, "episodes")
 
 
@@ -637,3 +642,20 @@ def test_session_id_is_inserted_before_the_path_and_varies():
     urls = {with_session_id("https://live.err.ee/etv2/etv2.isml/manifest.mpd?x=1") for _ in range(5)}
     assert len(urls) > 1
     assert all(re.fullmatch(r"https://live\.err\.ee/\d{14}/etv2/etv2\.isml/manifest\.mpd\?x=1", u) for u in urls)
+
+
+def test_set_info_and_manifest_type_follow_the_kodi_version(monkeypatch):
+    item = mock.MagicMock()
+    monkeypatch.setattr(plugin, "KODI_MAJOR", 19)
+    plugin.set_info(item, title="T", plot="P")
+    item.setInfo.assert_called_once_with(type="Video", infoLabels={"title": "T", "plot": "P"})
+    plugin.set_manifest_type(item, "hls")
+    item.setProperty.assert_called_once_with("inputstream.adaptive.manifest_type", "hls")
+
+    item = mock.MagicMock()
+    monkeypatch.setattr(plugin, "KODI_MAJOR", 21)
+    plugin.set_info(item, title="T")
+    item.getVideoInfoTag.return_value.setTitle.assert_called_once_with("T")
+    item.setInfo.assert_not_called()
+    plugin.set_manifest_type(item, "hls")  # deprecated (auto-detected) from Kodi 21
+    item.setProperty.assert_not_called()

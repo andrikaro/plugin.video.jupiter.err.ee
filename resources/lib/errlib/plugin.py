@@ -45,6 +45,40 @@ def build_url(action, **params):
     return PATH + "?" + urlencode(pairs)
 
 
+def _kodi_major():
+    try:
+        return int(xbmc.getInfoLabel("System.BuildVersion").split(".")[0])
+    except ValueError:
+        return 19
+
+
+KODI_MAJOR = _kodi_major()
+_INFO_SETTERS = {
+    "title": "setTitle",
+    "plot": "setPlot",
+    "mediatype": "setMediaType",
+    "tvshowtitle": "setTvShowTitle",
+    "episode": "setEpisode",
+    "season": "setSeason",
+}
+
+
+def set_info(item, **labels):
+    """Set video info on a ListItem. Kodi 20+ deprecates ListItem.setInfo() in favour of the info tag."""
+    if KODI_MAJOR >= 20:
+        tag = item.getVideoInfoTag()
+        for key, value in labels.items():
+            getattr(tag, _INFO_SETTERS[key])(value)
+    else:
+        item.setInfo(type="Video", infoLabels=labels)
+
+
+def set_manifest_type(item, manifest_type):
+    """inputstream.adaptive 21+ detects the manifest type itself and warns about this property."""
+    if KODI_MAJOR < 21:
+        item.setProperty("inputstream.adaptive.manifest_type", manifest_type)
+
+
 def images_enabled():
     return __settings__.getSetting("enableImages") == "true"
 
@@ -119,7 +153,7 @@ def get_live():
     for channel in CHANNELS:
         item = xbmcgui.ListItem(channel.name)
         set_art(item, channel.image)
-        item.setInfo(type="Video", infoLabels={"title": channel.name})
+        set_info(item, title=channel.name)
         item.setProperty("IsPlayable", "true")
         items.append((build_url("play_live", channel=channel.id), item, False))
     xbmcplugin.addDirectoryItems(_handle, items)
@@ -136,7 +170,7 @@ def play_live(channel_id):
     log("live {}: url={} drm={}".format(channel.id, stream.url, stream.drm))
     item = xbmcgui.ListItem(channel.name, path=stream.url)
     set_art(item, channel.image)
-    item.setInfo(type="Video", infoLabels={"title": channel.name})
+    set_info(item, title=channel.name)
     item.setContentLookup(False)
     if stream.drm:
         helper_ok = is_helper.check_inputstream()
@@ -145,7 +179,7 @@ def play_live(channel_id):
             return xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
         item.setMimeType(MIME_TYPE)
         item.setProperty("inputstream", is_helper.inputstream_addon)
-        item.setProperty("inputstream.adaptive.manifest_type", PROTOCOL)
+        set_manifest_type(item, PROTOCOL)
         item.setProperty("inputstream.adaptive.license_type", DRM)
         item.setProperty(
             "inputstream.adaptive.license_key",
@@ -154,7 +188,7 @@ def play_live(channel_id):
     else:
         item.setMimeType("application/vnd.apple.mpegurl")
         item.setProperty("inputstream", "inputstream.adaptive")
-        item.setProperty("inputstream.adaptive.manifest_type", "hls")
+        set_manifest_type(item, "hls")
     xbmcplugin.setResolvedUrl(_handle, True, item)
 
 
@@ -313,7 +347,7 @@ def get_category(categorykey, block=None):
             for item_id, heading, image_url, plot in shows:
                 item = xbmcgui.ListItem(heading)
                 set_art(item, image_url)
-                item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
+                set_info(item, title=heading, plot=plot)
                 items.append((build_url("section", section=item_id, sub="false"), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
@@ -371,7 +405,7 @@ def _month_items(data, season):
 
             item = xbmcgui.ListItem("  {}".format(title))
             set_art(item, data.get_item_photo(day))
-            item.setInfo(type="Video", infoLabels={"title": title, "plot": plot})
+            set_info(item, title=title, plot=plot)
             items.append(
                 (build_url("section", section=data.get_item_id(day), sub="false"), item, True)
             )
@@ -409,7 +443,7 @@ def _episode_items(data, season):
         season_number = _as_int(data.get_item_season(episode))
         if season_number is not None:
             info["season"] = season_number
-        item.setInfo(type="Video", infoLabels=info)
+        set_info(item, **info)
         set_art(item, data.get_item_photo(episode))
         items.append(
             (build_url("section", section=episode["id"], sub="false"), item, True)
@@ -450,19 +484,19 @@ def _playable_item(data):
 
     item = xbmcgui.ListItem(title, path=video)
     set_art(item, data.get_photo())
-    item.setInfo(type="Video", infoLabels={"title": title, "plot": plot})
+    set_info(item, title=title, plot=plot)
 
     helper = inputstreamhelper.Helper("hls")
     if __settings__.getSetting("isa") == "true" and helper.check_inputstream():
         item.setProperty("inputstream", "inputstream.adaptive")
-        item.setProperty("inputstream.adaptive.manifest_type", "hls")
+        set_manifest_type(item, "hls")
         item.setProperty("IsPlayable", "True")
         item.setProperty("isFolder", "False")
     if drm and is_helper.check_inputstream():
         item.setContentLookup(False)
         item.setMimeType(MIME_TYPE)
         item.setProperty("inputstream", is_helper.inputstream_addon)
-        item.setProperty("inputstream.adaptive.manifest_type", PROTOCOL)
+        set_manifest_type(item, PROTOCOL)
         item.setProperty("inputstream.adaptive.license_type", DRM)
         item.setProperty(
             "inputstream.adaptive.license_key",
