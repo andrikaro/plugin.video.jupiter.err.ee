@@ -28,10 +28,10 @@ def raw(i, heading, photo=True):
     return {"id": i, "heading": heading, "photos": [{"photoUrlOriginal": "img%d" % i}] if photo else []}
 
 
-def test_reduce_sorts_dedups_and_slims():
+def test_reduce_dedups_and_slims():
     out = shows._reduce([raw(2, "banaan"), raw(1, "Apelsin"), raw(2, "banaan"), raw(3, "", True), raw(4, "Cola", False)])
-    assert [s["heading"] for s in out] == ["Apelsin", "banaan", "Cola"]
-    assert out[0] == {"id": 1, "heading": "Apelsin", "image": "img1"}
+    assert [s["heading"] for s in out] == ["banaan", "Apelsin", "Cola"]  # API order kept, sorted on display
+    assert out[1] == {"id": 1, "heading": "Apelsin", "image": "img1"}
     assert out[2]["image"] is None
 
 
@@ -43,8 +43,8 @@ def test_letters_follow_estonian_alphabet_and_count():
     assert order.index("Z") < order.index("T") < order.index("Õ") < order.index("Ä") < order.index("Ü")
 
 
-def test_shows_for_bucket():
-    items = shows._reduce([raw(1, "Aed"), raw(2, "Aken"), raw(3, "Buss")])
+def test_shows_for_bucket_is_sorted():
+    items = shows._reduce([raw(2, "Aken"), raw(1, "Aed"), raw(3, "Buss")])
     assert [s["heading"] for s in shows_for(items, "A")] == ["Aed", "Aken"]
     assert shows_for(items, "Q") == []
 

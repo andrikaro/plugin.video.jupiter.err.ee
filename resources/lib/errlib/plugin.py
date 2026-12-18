@@ -12,6 +12,7 @@ import xbmcplugin
 
 import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
+from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
@@ -251,7 +252,9 @@ def get_category(categorykey, block=None):
     else:
         items = list()
         for header in [block] if block is not None else headers:
-            for item_id, heading, image_url, plot in categories.get_gategory_items(header):
+            # Shows are listed alphabetically (Estonian order); episode lists elsewhere keep API order.
+            shows = sorted(categories.get_gategory_items(header), key=lambda show: sort_key(show[1]))
+            for item_id, heading, image_url, plot in shows:
                 item = xbmcgui.ListItem(heading)
                 set_art(item, image_url)
                 item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})

@@ -1,6 +1,7 @@
 """Tests for the plugin entry point (routing and the listing functions)."""
 import sys
 from unittest import mock
+from urllib.parse import parse_qsl
 
 import pytest
 
@@ -409,3 +410,48 @@ def test_unknown_page_type_lists_nothing(pages):
 )
 def test_sole_episode(items, expected):
     assert plugin._sole_episode(items) == expected
+
+
+# --- ordering -----------------------------------------------------------
+
+def test_category_shows_are_listed_in_estonian_alphabetical_order():
+    cat = fake_category({"Eesti": [
+        [1, "Ülo", "", ""], [2, "Zebra", "", ""], [3, "Õun", "", ""], [4, "Aed", "", ""], [5, "Šokolaad", "", ""],
+    ]})
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("filmid", "Eesti")
+    assert [i[1].label for i in listed_items()] == ["Aed", "Šokolaad", "Zebra", "Õun", "Ülo"]
+
+
+def test_single_block_category_is_sorted_too():
+    cat = fake_category({"Kõik": [[1, "Buss", "", ""], [2, "Aed", "", ""]]})
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("sport")
+    assert [i[1].label for i in listed_items()] == ["Aed", "Buss"]
+
+
+def test_block_folders_keep_the_editorial_order():
+    cat = fake_category({"Uued saated": [[1, "x", "", ""]], "Draama": [[2, "y", "", ""]], "Eesti": [[3, "z", "", ""]]})
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("filmid")
+    assert [dict(parse_qsl(u))["block"] for u in urls()] == ["Uued saated", "Draama", "Eesti"]
+
+
+def test_episodes_keep_api_order_not_alphabetical(pages):
+    pages({"5": series_page([season(1, 100, [episode(11, "Zeta"), episode(12, "Alfa"), episode(13, "Mu")])], "shortSeriesList")})
+    plugin.get_section("5", "false")
+    assert urls() == [
+        "action=section&section=11&sub=false",
+        "action=section&section=12&sub=false",
+        "action=section&section=13&sub=false",
+    ]
+    assert [i[1].label for i in listed_items()] == ["Zeta", "Alfa", "Mu"]
+
+
+def test_search_results_keep_relevance_order():
+    results = {"video": [{"id": 1, "heading": "Zebra"}, {"id": 2, "heading": "Aed"}], "audio": []}
+    with mock.patch.object(plugin, "SearchHistory"), \
+            mock.patch.object(plugin, "Search", return_value=fake_search(results=results)):
+        plugin.do_search("kodu")
+    labels = [i[1].label for i in listed_items()]
+    assert labels.index("Zebra") < labels.index("Aed")
