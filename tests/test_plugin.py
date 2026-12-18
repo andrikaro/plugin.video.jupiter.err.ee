@@ -659,3 +659,33 @@ def test_set_info_and_manifest_type_follow_the_kodi_version(monkeypatch):
     item.setInfo.assert_not_called()
     plugin.set_manifest_type(item, "hls")  # deprecated (auto-detected) from Kodi 21
     item.setProperty.assert_not_called()
+
+
+# --- logging ------------------------------------------------------------
+
+def logged(level_name):
+    level = getattr(xbmc, level_name)
+    return [c[0][0] for c in xbmc.log.call_args_list if c[0][1] == level]
+
+
+def test_routine_tracing_is_debug_level_not_warning(monkeypatch):
+    from resources.lib.errlib import live
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page({"srcs": False}))
+    plugin.router("action=play_live&channel=vikerraadio")
+    assert any("route:" in m for m in logged("LOGDEBUG"))
+    assert any("url=" in m for m in logged("LOGDEBUG"))
+    assert xbmc.LOGWARNING not in [c[0][1] for c in xbmc.log.call_args_list]
+
+
+def test_problems_stay_warnings(monkeypatch):
+    from resources.lib.errlib import live
+
+    plugin.play_live("nope")
+    assert any("unknown channel" in m for m in logged("LOGWARNING"))
+
+    monkeypatch.setattr(live, "get_json", lambda url, **kw: live_page(TV_DRM))
+    with mock.patch.object(plugin, "is_helper") as helper:
+        helper.check_inputstream.return_value = False
+        plugin.play_live("etv")
+    assert any("Widevine is not available" in m for m in logged("LOGWARNING"))

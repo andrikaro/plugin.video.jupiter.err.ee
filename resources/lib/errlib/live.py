@@ -12,7 +12,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from .constants import ERR_API_BASEURL, ERR_API_VERSION
 from .helpers import get_json
-from .log import log
+from .log import debug, log
 
 LIVE_URL = "https://live.err.ee/live/{}.m3u8"
 
@@ -77,5 +77,5 @@ def resolve(channel):
     server = (drm.get("licenseServerUrls") or {}).get("widevine")
     if sources.get("dash") and drm.get("jwt") and server:
         return Stream(with_session_id(sources["dash"]), True, server, drm["jwt"])
-    log("live {}: no DRM sources published, using the plain stream".format(channel.id))
+    debug("live {}: no DRM sources published, using the plain stream".format(channel.id))
     return plain_stream(channel)
