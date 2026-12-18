@@ -21,7 +21,7 @@ class Category:
             self.url = "{}{}/category/getByUrl?url={}&domain={}".format(
                 ERR_API_BASEURL, ERR_API_VERSION, categoryid, self.domain
             )
-        self.content = helpers.download_url(self.url).json()
+        self.content = helpers.get_json(self.url)
 
     def get_categories(self):
         categories = []

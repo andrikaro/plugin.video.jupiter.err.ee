@@ -1,25 +1,20 @@
 # coding: utf-8
 import json
 import os
-import sys
 from unittest import mock
 
 import pytest
 
-from resources.lib.errlib import search_history
+from resources.lib.errlib import search_history, storage
 from resources.lib.errlib.search_history import SearchHistory
 
 
 @pytest.fixture
-def profile(tmp_path):
+def profile(tmp_path, monkeypatch):
     """Point the addon profile dir at a temp directory."""
-    path = str(tmp_path / "profile") + os.sep
-    sys.modules["xbmcaddon"].Addon.return_value.getAddonInfo.return_value = path
-    # search_history imported the stub modules at import time; make sure it sees ours.
-    search_history.xbmcvfs = sys.modules["xbmcvfs"]
-    search_history.xbmcaddon = sys.modules["xbmcaddon"]
-    yield path
-    sys.modules["xbmcaddon"].Addon.return_value.getAddonInfo.return_value = "/nonexistent/addon"
+    path = str(tmp_path / "history-profile") + os.sep
+    monkeypatch.setattr(storage, "profile_dir", lambda: path)
+    return path
 
 
 def queries(h):

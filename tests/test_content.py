@@ -48,7 +48,7 @@ PAYLOAD = {
 
 
 def make(payload, fake_response):
-    with mock.patch.object(content_module, "download_url", return_value=fake_response(payload)) as dl:
+    with mock.patch.object(content_module, "get_json", return_value=payload) as dl:
         c = Content(123)
     return c, dl
 

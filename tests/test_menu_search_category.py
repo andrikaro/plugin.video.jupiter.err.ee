@@ -16,7 +16,7 @@ from resources.lib.errlib.search import Search
 
 def test_menu_url_and_items(fake_response):
     payload = {"data": {"items": [{"name": "Telesaated"}]}}
-    with mock.patch.object(menu_module, "download_url", return_value=fake_response(payload)) as dl:
+    with mock.patch.object(menu_module, "get_json", return_value=payload) as dl:
         menu = Menu()
     assert dl.call_args[0][0] == "https://services.err.ee/api/v2/menu/getMenuById?menuId=555"
     assert menu.get_menu_items() == [{"name": "Telesaated"}]
@@ -31,7 +31,7 @@ SEARCH_PAYLOAD = {
 
 
 def make_search(fake_response, phrase="kodu", payload=SEARCH_PAYLOAD):
-    with mock.patch.object(search_module, "download_url", return_value=fake_response(payload)) as dl:
+    with mock.patch.object(search_module, "get_json", return_value=payload) as dl:
         s = Search(search_phrase=phrase)
     return s, dl
 
@@ -101,7 +101,7 @@ CATEGORY_PAYLOAD = {
 
 @pytest.fixture
 def category(fake_response):
-    with mock.patch.object(helpers, "download_url", return_value=fake_response(CATEGORY_PAYLOAD)) as dl:
+    with mock.patch.object(helpers, "get_json", return_value=CATEGORY_PAYLOAD) as dl:
         cat = Category("saated")
     cat._dl = dl
     return cat
@@ -114,7 +114,7 @@ def test_category_url(category):
 
 
 def test_category_telekava_maps_to_etv(fake_response):
-    with mock.patch.object(helpers, "download_url", return_value=fake_response(CATEGORY_PAYLOAD)) as dl:
+    with mock.patch.object(helpers, "get_json", return_value=CATEGORY_PAYLOAD) as dl:
         Category("telekava")
     assert "getByUrl?url=etv&domain=" in dl.call_args[0][0]
 

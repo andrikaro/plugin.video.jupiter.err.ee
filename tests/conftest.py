@@ -45,6 +45,14 @@ def _reset_kodi_stubs():
         sys.modules[name].reset_mock()
 
 
+@pytest.fixture(autouse=True)
+def _isolated_profile(tmp_path, monkeypatch):
+    """Every test gets its own empty cache dir; nothing touches the real profile."""
+    from resources.lib.errlib import storage
+
+    monkeypatch.setattr(storage, "profile_dir", lambda: str(tmp_path / "profile") + os.sep)
+
+
 @pytest.fixture
 def fake_response():
     """Build an object that looks like requests.Response for .json()."""
