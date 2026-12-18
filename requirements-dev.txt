@@ -1,3 +1,0 @@
-pytest>=8
-requests
-ruff>=0.14

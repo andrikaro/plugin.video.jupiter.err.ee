@@ -15,42 +15,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
-      - run: pip install -r requirements-dev.txt
-      - run: ruff check .
+      - run: uv sync --locked
+      - run: uv run ruff check .
 
   test:
-    # setup-python only has 3.9 builds for Ubuntu 22.04 and 24.04.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # Kodi 19-21 embed Python 3.8-3.11; test the oldest practical and a current one.
+        # Kodi 19-21 embed Python 3.8-3.11; test a practical minimum and a current one.
         python-version: ['3.9', '3.12']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -r requirements-dev.txt
+      - run: uv sync --locked
       - name: Compile addon sources
-        run: python -m compileall -q addon.py resources
-      - run: pytest -v
+        run: uv run python -m compileall -q addon.py resources
+      - run: uv run pytest -v
 
   addon-checker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
-      - run: pip install kodi-addon-checker==0.0.37
       - name: Export the addon exactly as it ships
         # .gitattributes export-ignore keeps tests and CI config out, as in release zips.
         run: |
           mkdir -p build
           git archive --format=tar --prefix=plugin.video.jupiter.err.ee/ HEAD | tar -x -C build
-      - run: kodi-addon-checker --branch matrix build/plugin.video.jupiter.err.ee
+      - run: uvx kodi-addon-checker@0.0.37 --branch matrix build/plugin.video.jupiter.err.ee

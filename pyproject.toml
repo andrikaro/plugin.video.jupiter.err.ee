@@ -1,6 +1,24 @@
+[project]
+# Not a package: this file only configures dev tooling (uv, ruff, pytest) for the addon.
+name = "plugin-video-jupiter-err-ee"
+version = "0.0.0"
+requires-python = ">=3.9"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "requests",  # provided by script.module.requests inside Kodi
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
 [tool.ruff]
-# The addon still runs on Kodi 18 (Python 2.7), so don't modernise syntax: no pyupgrade rules.
-target-version = "py37"
+# Kodi 19 (the oldest supported) embeds Python 3.8. The Python 2 compatibility shims left over from
+# Kodi 18 are not rewritten here (no pyupgrade rules); drop them in a separate change.
+target-version = "py38"
 line-length = 120
 
 [tool.ruff.lint]
@@ -13,7 +31,7 @@ select = [
 ]
 ignore = [
     "E501",  # long lines: formatting is left to the editor/black
-    "B905",  # zip(strict=...) is Python 3.10+, the addon supports 2.7
+    "B905",  # zip(strict=...) is Python 3.10+, older than Kodi 19's Python 3.8
 ]
 
 [tool.ruff.lint.isort]
