@@ -113,6 +113,12 @@ def test_category_url(category):
     )
 
 
+def test_category_telekava_maps_to_etv(fake_response):
+    with mock.patch.object(helpers, "download_url", return_value=fake_response(CATEGORY_PAYLOAD)) as dl:
+        Category("telekava")
+    assert "getByUrl?url=etv&domain=" in dl.call_args[0][0]
+
+
 def test_categories_skip_continue_watching(category):
     assert category.get_categories() == ["Uued saated"]
 
