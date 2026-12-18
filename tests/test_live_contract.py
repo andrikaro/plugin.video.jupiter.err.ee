@@ -1,5 +1,5 @@
 # coding: utf-8
-"""Opt-in checks against the real ERR API: ``RUN_LIVE=1 pytest tests/test_live_contract.py``.
+"""Opt-in checks against the real ERR API: ``RUN_LIVE=1 uv run pytest tests/test_live_contract.py``.
 
 Verifies that the fields the addon relies on still exist. Skipped by default (network, slow:
 the full video series list is ~2 MB and can take 15 s uncached).
