@@ -13,8 +13,6 @@ browse and search shows, series and films, and watch the live TV and radio chann
 - **Saated A-Ü**: an index of every show, grouped by first letter.
 - **Search** with a search history.
 - **Otse (live)**: ETV, ETV2, ETV+, Vikerraadio, Klassikaraadio, Raadio 2, Raadio 4 and Raadio Tallinn.
-- **Plays straight away**: a movie, an episode or a one-episode series starts playing instead of opening a folder with a
-  single item; a single-season series has no season folder.
 - **Episodes** are labelled with their own title or "Osa N" and carry season/episode info for the skin.
 - **Subtitles** from the stream itself; the primary/secondary language settings apply when the stream has none.
 - **DRM content** (Widevine) through `inputstream.adaptive` and `script.module.inputstreamhelper`.
@@ -64,26 +62,43 @@ are noticed. Routine tracing is logged at debug level; turn on Kodi's debug logg
 
 This is a fork of [yllar/plugin.video.jupiter.err.ee](https://github.com/yllar/plugin.video.jupiter.err.ee) by
 **Üllar Pajus**, who wrote the original addon (browsing, DRM playback, colours, images, search); thanks also to the
-other contributors to that repository.
+other contributors to that repository. This fork has been substantially reworked by **Andri Karo** with the help of
+Claude (Anthropic).
 
-This fork keeps the original's behaviour and has been substantially reworked by **Andri Karo** with the help of
-Claude (Anthropic). The changes, roughly in order:
+## Changes compared to the original
 
-- Tests first: characterisation tests for the original code before anything was changed.
-- Search history, hardened (atomic writes, error handling) and tested.
-- A refactor: the plugin code moved out of `addon.py` into a package, duplicated code and string-matching on names
-  replaced by stable API fields, the API client wrapped with retries, timeouts and a disk cache that follows
-  `Cache-Control`.
-- Recorded API fixtures and contract tests (plus a weekly live check), because ERR's API is undocumented.
-- The A-Ü letter index (the API has no pagination, so it is paged on the client).
-- CI with linting, tests and the Kodi addon checker; uv for dependency management.
-- Python 2 and Kodi 18 support dropped.
-- Navigation: category blocks as folders, auto-play of single items, Estonian alphabetical order, descriptive episode
-  labels, a subtitle fix, skin-default colours, Ukrainian translation.
-- Live TV and radio ("Otse"), including Widevine playback of the TV channels.
+### Fixes
+
+- A movie, an episode or a one-episode series now starts playing when opened, instead of opening a folder holding one
+  item that has to be clicked again; a single-season series no longer shows a pointless season folder.
+- Category pages are no longer one endless list: their blocks are folders, with empty and "continue watching" blocks
+  skipped. Shows are in Estonian alphabetical order (the A-Ü index used a plain `lower()` sort that put Õ, Ä, Ö, Ü,
+  Š and Ž after Z).
+- Episodes were all labelled with the series name; they now show their own title or "Osa N".
+- Subtitles: the separately exported `.vtt` file (an "Unknown", often mis-timed track that Kodi preferred over the
+  stream's own) is only attached when the stream has no subtitles of its own, and never twice.
+- Robustness: real retries and timeouts for API requests, a stale-cache fallback when the network fails, safe encoding
+  of search requests, router and search-history error handling, atomic writes of the search history.
+- Kodi addon checker findings: solid icon, the missing `xbmc.python` dependency, and a minimal `addon.py` entry point.
+- Menu type and session rows are derived from stable API fields instead of matching on names.
+- Deprecated Kodi APIs (`setInfo`, the inputstream `manifest_type` property) are no longer used on Kodi versions that
+  warn about them.
+
+### New features
+
+- **Otse (live)**: all ERR TV and radio channels, including Widevine-protected TV.
+- Search history.
+- "Saated A-Ü" letter index.
+- On-disk cache of API responses, following ERR's `Cache-Control`.
+- Episode info (season, episode, show title) for skins; "skin default" text colour; Ukrainian translation.
+- Debug-level logging of routing and playback decisions.
+
+### Project
+
+- Unit tests with recorded API fixtures, opt-in live-API contract tests and a weekly live check.
+- CI: ruff, tests on Python 3.9 and 3.12, kodi-addon-checker; dependencies managed with uv.
+- The plugin code moved out of `addon.py` into a package; Python 2 and Kodi 18 support dropped (Kodi 19+ only).
 
 ## License
 
-The original addon declares **GPL-2.0** (`<license>GPLv2</license>` in `addon.xml`). As a derivative work, this
-fork stays under the same license; see [LICENSE](LICENSE). Copyright of the original code remains with its author, and
-the modifications are by their respective authors.
+GPL-2.0, as declared by the original addon; see [LICENSE](LICENSE).
