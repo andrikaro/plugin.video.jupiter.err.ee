@@ -5,7 +5,7 @@ from unittest import mock
 
 import pytest
 
-import addon
+from resources.lib.errlib import plugin
 
 xbmcplugin = sys.modules["xbmcplugin"]
 xbmcgui = sys.modules["xbmcgui"]
@@ -31,46 +31,46 @@ def listed_items():
     ],
 )
 def test_router_dispatch(paramstring, func, args):
-    with mock.patch.object(addon, func) as target:
-        addon.router(paramstring)
+    with mock.patch.object(plugin, func) as target:
+        plugin.router(paramstring)
     target.assert_called_once_with(*args)
 
 
 def test_router_search_without_query():
-    with mock.patch.object(addon, "do_search") as do_search:
-        addon.router("action=search")
+    with mock.patch.object(plugin, "do_search") as do_search:
+        plugin.router("action=search")
     do_search.assert_called_once_with(None)
 
 
 def test_router_search_with_query():
-    with mock.patch.object(addon, "do_search") as do_search:
-        addon.router("action=search&query=kodu")
+    with mock.patch.object(plugin, "do_search") as do_search:
+        plugin.router("action=search&query=kodu")
     do_search.assert_called_once_with("kodu")
 
 
 def test_router_delete_history():
-    with mock.patch.object(addon, "delete_history_entry") as target:
-        addon.router("action=delete_history&query=kodu")
+    with mock.patch.object(plugin, "delete_history_entry") as target:
+        plugin.router("action=delete_history&query=kodu")
     target.assert_called_once_with("kodu")
 
 
 def test_router_unknown_action_raises():
     with pytest.raises(ValueError):
-        addon.router("action=bogus")
+        plugin.router("action=bogus")
 
 
 @pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
 def test_router_search_query_with_plus_survives():
     # quote_plus("a+b") == "a%2Bb"; parse_qsl already decodes it.
-    with mock.patch.object(addon, "do_search") as do_search:
-        addon.router("action=search&query=a%2Bb")
+    with mock.patch.object(plugin, "do_search") as do_search:
+        plugin.router("action=search&query=a%2Bb")
     do_search.assert_called_once_with("a+b")
 
 
 @pytest.mark.xfail(strict=True, reason="query is URL-decoded twice (to fix)")
 def test_router_delete_history_query_with_plus_survives():
-    with mock.patch.object(addon, "delete_history_entry") as target:
-        addon.router("action=delete_history&query=a%2Bb")
+    with mock.patch.object(plugin, "delete_history_entry") as target:
+        plugin.router("action=delete_history&query=a%2Bb")
     target.assert_called_once_with("a+b")
 
 
@@ -79,8 +79,8 @@ def test_router_delete_history_query_with_plus_survives():
 def test_search_menu_lists_new_search_and_history():
     history = mock.Mock()
     history.get_history.return_value = [{"query": "kodu", "timestamp": 1}, {"query": "a b", "timestamp": 0}]
-    with mock.patch.object(addon, "SearchHistory", return_value=history):
-        addon.search_menu()
+    with mock.patch.object(plugin, "SearchHistory", return_value=history):
+        plugin.search_menu()
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=search")
     assert urls[1].endswith("?action=search&query=kodu")
@@ -92,8 +92,8 @@ def test_search_menu_lists_new_search_and_history():
 def test_search_menu_without_history_has_no_clear_item():
     history = mock.Mock()
     history.get_history.return_value = []
-    with mock.patch.object(addon, "SearchHistory", return_value=history):
-        addon.search_menu()
+    with mock.patch.object(plugin, "SearchHistory", return_value=history):
+        plugin.search_menu()
     urls = [i[0] for i in listed_items()]
     assert len(urls) == 1 and urls[0].endswith("?action=search")
 
@@ -101,8 +101,8 @@ def test_search_menu_without_history_has_no_clear_item():
 def test_clear_history_confirmed():
     xbmcgui.Dialog.return_value.yesno.return_value = True
     history = mock.Mock()
-    with mock.patch.object(addon, "SearchHistory", return_value=history):
-        addon.clear_search_history()
+    with mock.patch.object(plugin, "SearchHistory", return_value=history):
+        plugin.clear_search_history()
     history.clear.assert_called_once()
     xbmc.executebuiltin.assert_called_with("Container.Refresh")
 
@@ -110,16 +110,16 @@ def test_clear_history_confirmed():
 def test_clear_history_declined():
     xbmcgui.Dialog.return_value.yesno.return_value = False
     history = mock.Mock()
-    with mock.patch.object(addon, "SearchHistory", return_value=history):
-        addon.clear_search_history()
+    with mock.patch.object(plugin, "SearchHistory", return_value=history):
+        plugin.clear_search_history()
     history.clear.assert_not_called()
     xbmc.executebuiltin.assert_called_with("Container.Refresh")
 
 
 def test_delete_history_entry():
     history = mock.Mock()
-    with mock.patch.object(addon, "SearchHistory", return_value=history):
-        addon.delete_history_entry("kodu")
+    with mock.patch.object(plugin, "SearchHistory", return_value=history):
+        plugin.delete_history_entry("kodu")
     history.remove_entry.assert_called_once_with("kodu")
     xbmc.executebuiltin.assert_called_with("Container.Refresh")
 
@@ -136,9 +136,9 @@ def fake_search(response=(1, 0), results=None):
 
 def test_do_search_records_history_and_lists_results():
     history = mock.Mock()
-    with mock.patch.object(addon, "SearchHistory", return_value=history), \
-            mock.patch.object(addon, "Search", return_value=fake_search()) as Search:
-        addon.do_search("kodu")
+    with mock.patch.object(plugin, "SearchHistory", return_value=history), \
+            mock.patch.object(plugin, "Search", return_value=fake_search()) as Search:
+        plugin.do_search("kodu")
     Search.assert_called_once_with(search_phrase="kodu")
     history.add_entry.assert_called_once_with("kodu")
     urls = [i[0] for i in listed_items()]
@@ -147,18 +147,18 @@ def test_do_search_records_history_and_lists_results():
 
 
 def test_do_search_prompts_when_no_query():
-    with mock.patch.object(addon, "get_search_string", return_value="") as prompt, \
-            mock.patch.object(addon, "Search") as Search:
-        addon.do_search()
+    with mock.patch.object(plugin, "get_search_string", return_value="") as prompt, \
+            mock.patch.object(plugin, "Search") as Search:
+        plugin.do_search()
     prompt.assert_called_once()
     Search.assert_not_called()
 
 
 @pytest.mark.xfail(strict=True, reason="cancelled search never ends the directory (to fix)")
 def test_do_search_cancel_ends_directory_unsuccessfully():
-    with mock.patch.object(addon, "get_search_string", return_value=None):
-        addon.do_search()
-    xbmcplugin.endOfDirectory.assert_called_once_with(addon._handle, succeeded=False)
+    with mock.patch.object(plugin, "get_search_string", return_value=None):
+        plugin.do_search()
+    xbmcplugin.endOfDirectory.assert_called_once_with(plugin._handle, succeeded=False)
 
 
 @pytest.mark.xfail(strict=True, raises=TypeError, reason="API failure crashes do_search (to fix)")
@@ -166,8 +166,8 @@ def test_do_search_survives_api_failure():
     broken = mock.Mock()
     broken.get_response.return_value = None
     broken.get_results.return_value = None
-    with mock.patch.object(addon, "SearchHistory"), mock.patch.object(addon, "Search", return_value=broken):
-        addon.do_search("kodu")
+    with mock.patch.object(plugin, "SearchHistory"), mock.patch.object(plugin, "Search", return_value=broken):
+        plugin.do_search("kodu")
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
@@ -187,8 +187,8 @@ def test_list_category_builds_menu():
         },
         {"name": "Empty", "link": "/empty", "kids_count": 0, "kids": []},  # skipped
     ]
-    with mock.patch.object(addon, "Menu", return_value=menu):
-        addon.list_category()
+    with mock.patch.object(plugin, "Menu", return_value=menu):
+        plugin.list_category()
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=search_menu")
     assert urls[1].endswith("?action=category&category=telesaated")
@@ -202,8 +202,8 @@ def test_get_category_lists_sections():
     cat = mock.Mock()
     cat.get_categories.return_value = ["Uued"]
     cat.get_gategory_items.return_value = [[7, "Show", "https://img", "Plot"]]
-    with mock.patch.object(addon, "Category", return_value=cat):
-        addon.get_category("saated")
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("saated")
     items = listed_items()
     assert len(items) == 2  # header + one show
     assert items[1][0].endswith("?action=section&section=7&sub=false")
@@ -220,8 +220,8 @@ def test_get_all_shows():
             ]
         }
     }
-    with mock.patch.object(addon.helpers, "download_url", return_value=resp) as dl:
-        addon.get_all_shows("telesaated")
+    with mock.patch.object(plugin.helpers, "download_url", return_value=resp) as dl:
+        plugin.get_all_shows("telesaated")
     assert dl.call_args[0][0].endswith("/series/getSeriesData?type=telesaated")
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=section&section=1&sub=false")
@@ -242,8 +242,8 @@ def test_get_section_series_lists_seasons_and_episodes():
     data.get_item_subheading.return_value = ""
     data.get_item_heading.return_value = "Ep"
     data.get_item_photo.return_value = "img"
-    with mock.patch.object(addon, "Content", return_value=data):
-        addon.get_section("5", "false")
+    with mock.patch.object(plugin, "Content", return_value=data):
+        plugin.get_section("5", "false")
     urls = [i[0] for i in listed_items()]
     assert urls[0].endswith("?action=section&section=100&sub=marine")
     assert urls[1].endswith("?action=section&section=11&sub=false")
@@ -259,8 +259,8 @@ def test_get_section_movie_adds_playable_item():
     data.get_drm.return_value = False
     data.get_subtitles.return_value = None
     data.get_photo.return_value = "img"
-    with mock.patch.object(addon, "Content", return_value=data):
-        addon.get_section("5", "false")
+    with mock.patch.object(plugin, "Content", return_value=data):
+        plugin.get_section("5", "false")
     items = listed_items()
     assert len(items) == 1
     assert items[0][0] == "http://cdn/a.m3u8"
@@ -272,6 +272,6 @@ def test_get_section_unknown_page_type_lists_nothing():
     data = mock.Mock()
     data.get_page_type.return_value = None
     data.get_seasonlist_type.return_value = None
-    with mock.patch.object(addon, "Content", return_value=data):
-        addon.get_section("5", "false")
+    with mock.patch.object(plugin, "Content", return_value=data):
+        plugin.get_section("5", "false")
     xbmcplugin.endOfDirectory.assert_called_once()

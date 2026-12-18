@@ -1,11 +1,7 @@
 # coding: utf-8
-import json
 
+from .constants import ERR_API_BASEURL, ERR_API_VERSION
 from .helpers import download_url
-from .constants import (
-    ERR_API_BASEURL,
-    ERR_API_VERSION
-)
 
 
 class Content:

@@ -1,7 +1,6 @@
 # coding: utf-8
 """Test setup: stub out the Kodi Python modules so the addon imports outside Kodi."""
 import sys
-import types
 from unittest import mock
 
 import pytest

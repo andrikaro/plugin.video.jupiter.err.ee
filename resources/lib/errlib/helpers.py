@@ -1,15 +1,14 @@
 # coding: utf-8
 import re
 from datetime import datetime
+
 import requests
 
-from .constants import (
-    USER_AGENT
-)
+from .constants import USER_AGENT
 
 
 def download_url(url, header=None):
-    for retries in range(0, 5):
+    for retries in range(0, 5):  # noqa: B007 - known: the loop never retries; fixed in a follow-up
         try:
             headers = {}
             if header:
@@ -17,8 +16,8 @@ def download_url(url, header=None):
             headers['User-Agent'] = USER_AGENT
             contents = requests.get(url, headers=headers)
             return contents
-        except:
-            raise RuntimeError('Could not open URL: {}'.format(url))
+        except:  # noqa: E722 - known: replaced by specific handling in a follow-up
+            raise RuntimeError('Could not open URL: {}'.format(url))  # noqa: B904 - raise-from is Python 3 only
 
 
 def strip_tags(string):

@@ -1,10 +1,7 @@
 # coding: utf-8
-import json
 
+from .constants import ERR_API_BASEURL
 from .helpers import download_url
-from .constants import (
-    ERR_API_BASEURL
-)
 
 
 class Search:
@@ -26,7 +23,6 @@ class Search:
             return None
 
     def get_results(self, content_type='video'):
-        results = {}
         try:
             return self.content[content_type]['contents']
         except (KeyError, TypeError):
