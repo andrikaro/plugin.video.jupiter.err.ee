@@ -233,16 +233,29 @@ def delete_history_entry(query):
     xbmc.executebuiltin("Container.Refresh")
 
 
-def get_category(categorykey):
+def get_category(categorykey, block=None):
+    """Two levels: the category's blocks ("Eesti", "Draama", ...) as folders, then one block's shows.
+
+    A page can carry 10+ blocks of up to 70 shows, so listing everything at once makes the later
+    blocks unreachable. A category with a single block skips straight to its shows.
+    """
     categories = Category(categorykey)
-    items = list()
-    for category in categories.get_categories():
-        items.append((PATH, xbmcgui.ListItem(colored(category, "colourCategory"))))
-        for item_id, heading, image_url, plot in categories.get_gategory_items(category):
-            item = xbmcgui.ListItem(heading)
-            set_art(item, image_url)
-            item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
-            items.append((build_url("section", section=item_id, sub="false"), item, True))
+    headers = categories.get_categories()
+    if block is None and len(headers) > 1:
+        items = list()
+        for header in headers:
+            item = xbmcgui.ListItem(
+                "{} ({})".format(colored(header, "colourCategory"), categories.count_items(header))
+            )
+            items.append((build_url("category", category=categorykey, block=header), item, True))
+    else:
+        items = list()
+        for header in [block] if block is not None else headers:
+            for item_id, heading, image_url, plot in categories.get_gategory_items(header):
+                item = xbmcgui.ListItem(heading)
+                set_art(item, image_url)
+                item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
+                items.append((build_url("section", section=item_id, sub="false"), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -405,7 +418,7 @@ def router(paramstring):
 
     action = params.get("action")
     if action == "category":
-        get_category(params["category"])
+        get_category(params["category"], params.get("block"))
     elif action == "section":
         get_section(params["section"], params["sub"])
     elif action == "listing":

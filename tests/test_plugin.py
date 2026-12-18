@@ -22,7 +22,8 @@ def listed_items():
     "paramstring,func,args",
     [
         ("", "list_category", ()),
-        ("action=category&category=saated", "get_category", ("saated",)),
+        ("action=category&category=saated", "get_category", ("saated", None)),
+        ("action=category&category=saated&block=Eesti", "get_category", ("saated", "Eesti")),
         ("action=section&section=12&sub=false", "get_section", ("12", "false")),
         ("action=listing&category=video", "get_all_shows", ("video", None)),
         ("action=listing&category=video&letter=%C3%9C", "get_all_shows", ("video", "Ü")),
@@ -194,16 +195,59 @@ def test_list_category_builds_menu():
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
-def test_get_category_lists_sections():
+def fake_category(blocks):
+    """Category stand-in: blocks maps header -> list of [id, heading, image, plot]."""
     cat = mock.Mock()
-    cat.get_categories.return_value = ["Uued"]
-    cat.get_gategory_items.return_value = [[7, "Show", "https://img", "Plot"]]
+    cat.get_categories.return_value = list(blocks)
+    cat.get_gategory_items.side_effect = lambda header: blocks[header]
+    cat.count_items.side_effect = lambda header: len(blocks[header])
+    return cat
+
+
+def test_get_category_lists_blocks_as_folders_first():
+    cat = fake_category({
+        "Eesti": [[7, "Show", "https://img", "Plot"], [8, "Other", "", ""]],
+        "Draama": [[9, "Drama", "", ""]],
+    })
     with mock.patch.object(plugin, "Category", return_value=cat):
-        plugin.get_category("saated")
+        plugin.get_category("filmid")
     items = listed_items()
-    assert len(items) == 2  # header + one show
-    assert items[1][0].endswith("?action=section&section=7&sub=false")
+    assert [i[0].split("?", 1)[1] for i in items] == [
+        "action=category&block=Eesti&category=filmid",
+        "action=category&block=Draama&category=filmid",
+    ]
+    assert all(i[2] is True for i in items)
+    assert items[0][1].label.endswith("(2)") and items[1][1].label.endswith("(1)")
+    cat.get_gategory_items.assert_not_called()  # nothing is expanded until a block is opened
     xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def test_get_category_block_lists_only_that_blocks_shows():
+    cat = fake_category({
+        "Eesti": [[7, "Show", "https://img", "Plot"]],
+        "Draama": [[9, "Drama", "", ""]],
+    })
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("filmid", "Draama")
+    items = listed_items()
+    assert len(items) == 1
+    assert items[0][0].endswith("?action=section&section=9&sub=false")
+
+
+def test_get_category_with_a_single_block_skips_the_block_level():
+    cat = fake_category({"Kõik": [[7, "Show", "https://img", "Plot"]]})
+    with mock.patch.object(plugin, "Category", return_value=cat):
+        plugin.get_category("sport")
+    items = listed_items()
+    assert len(items) == 1
+    assert items[0][0].endswith("?action=section&section=7&sub=false")
+
+
+def test_block_names_with_special_characters_roundtrip_through_the_router():
+    url = plugin.build_url("category", category="raadioteater", block='Kuuldemängusari "Isapuhkus" & co')
+    with mock.patch.object(plugin, "get_category") as target:
+        plugin.router(url.split("?", 1)[1])
+    target.assert_called_once_with("raadioteater", 'Kuuldemängusari "Isapuhkus" & co')
 
 
 def test_get_all_shows_without_letter_lists_the_index(api):
