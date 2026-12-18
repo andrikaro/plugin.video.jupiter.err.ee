@@ -1,4 +1,3 @@
-# coding: utf-8
 """Tests for the plugin entry point (routing and the listing functions)."""
 import sys
 from unittest import mock

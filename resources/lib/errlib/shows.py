@@ -1,4 +1,3 @@
-# coding: utf-8
 """The "Saated A-Ü" index: every show/series/movie of a section, grouped by first letter.
 
 The API has no pagination (``limit``/``offset``/``page`` are ignored): ``getSeriesData`` always
@@ -6,7 +5,6 @@ returns the whole list - about 3300 items / 2 MB for video, 15 s when ERR's CDN 
 download it once, keep only the three fields we need, cache that small list for an hour and
 paginate client-side by first letter.
 """
-from __future__ import absolute_import, unicode_literals
 
 import unicodedata
 

@@ -1,19 +1,10 @@
-# coding: utf-8
 """The addon proper: routing and the directory listings. addon.py is just the Kodi entry point."""
-from __future__ import absolute_import, division, print_function, unicode_literals
 
 import os
 import sys
+from urllib.parse import parse_qsl, urlencode
 
 import inputstreamhelper
-
-try:
-    from urllib.parse import parse_qsl, urlencode
-except ImportError:
-    from urllib import urlencode
-
-    from urlparse import parse_qsl
-
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -36,7 +27,6 @@ FANART = "https://s.err.ee/photo/crop/2020/03/30/765343had90t16.png"
 
 __settings__ = xbmcaddon.Addon(id="plugin.video.jupiter.err.ee")
 ADDON = xbmcaddon.Addon()
-KODI_VERSION_MAJOR = int(xbmc.getInfoLabel("System.BuildVersion").split(".")[0])
 PROTOCOL = "mpd"
 DRM = "com.widevine.alpha"
 MIME_TYPE = "application/dash+xml"
@@ -46,8 +36,6 @@ is_helper = inputstreamhelper.Helper(PROTOCOL, drm=DRM)
 def build_url(action, **params):
     """Build a plugin:// URL; values are URL-encoded, action always comes first."""
     pairs = [("action", action)] + sorted(params.items())
-    if sys.version_info[0] == 2:
-        pairs = [(k, "{}".format(v).encode("utf-8")) for k, v in pairs]
     return PATH + "?" + urlencode(pairs)
 
 
@@ -335,12 +323,6 @@ def _episode_items(data, season):
     return items
 
 
-def _set_inputstream(item, addon_name):
-    item.setProperty(
-        "inputstream" if KODI_VERSION_MAJOR >= 19 else "inputstreamaddon", addon_name
-    )
-
-
 def _playable_item(data):
     """Build the ListItem (with stream/DRM/subtitle properties) for a movie or episode."""
     languages = [
@@ -364,14 +346,14 @@ def _playable_item(data):
 
     helper = inputstreamhelper.Helper("hls")
     if __settings__.getSetting("isa") == "true" and helper.check_inputstream():
-        _set_inputstream(item, "inputstream.adaptive")
+        item.setProperty("inputstream", "inputstream.adaptive")
         item.setProperty("inputstream.adaptive.manifest_type", "hls")
         item.setProperty("IsPlayable", "True")
         item.setProperty("isFolder", "False")
     if drm and is_helper.check_inputstream():
         item.setContentLookup(False)
         item.setMimeType(MIME_TYPE)
-        _set_inputstream(item, is_helper.inputstream_addon)
+        item.setProperty("inputstream", is_helper.inputstream_addon)
         item.setProperty("inputstream.adaptive.manifest_type", PROTOCOL)
         item.setProperty("inputstream.adaptive.license_type", DRM)
         item.setProperty(

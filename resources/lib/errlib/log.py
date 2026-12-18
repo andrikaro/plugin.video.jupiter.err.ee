@@ -1,4 +1,3 @@
-# coding: utf-8
 """Logging that works both inside Kodi (xbmc.log) and in plain Python (tests)."""
 try:
     import xbmc

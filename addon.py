@@ -1,4 +1,3 @@
-# coding: utf-8
 """Kodi entry point; the plugin itself lives in resources/lib/errlib/plugin.py."""
 import sys
 

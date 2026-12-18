@@ -1,6 +1,4 @@
-# coding: utf-8
 """Test setup: stub out the Kodi Python modules so the addon imports outside Kodi."""
-import io
 import json
 import os
 import sys
@@ -69,7 +67,7 @@ FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 
 
 def load_fixture(name):
-    with io.open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
+    with open(os.path.join(FIXTURES, name), encoding="utf-8") as f:
         return json.load(f)
 
 
