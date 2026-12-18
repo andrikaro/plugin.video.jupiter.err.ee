@@ -21,11 +21,11 @@ import xbmcplugin
 
 import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
-from resources.lib.errlib.constants import ERR_API_BASEURL, ERR_API_VERSION
 from resources.lib.errlib.content import Content
-from resources.lib.errlib.menu import Menu
+from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
 from resources.lib.errlib.search_history import SearchHistory
+from resources.lib.errlib.shows import letters, load_shows, shows_for
 
 # Get the plugin url in plugin:// notation.
 PATH = sys.argv[0]
@@ -100,12 +100,12 @@ def list_category():
                         True,
                     )
                 )
-        # Inject extra item
-        item = xbmcgui.ListItem(" Saated A-Ü")
-        item.setArt({"fanart": FANART})
-        items.append(
-            (build_url("listing", category=menuitem["name"].lower()), item, True)
-        )
+        # Inject extra item: A-Ü index of everything in this section
+        show_type = listing_type(menuitem)
+        if show_type:
+            item = xbmcgui.ListItem(" Saated A-Ü")
+            item.setArt({"fanart": FANART})
+            items.append((build_url("listing", category=show_type), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -396,17 +396,20 @@ def get_section(section, sub=""):
     xbmcplugin.endOfDirectory(_handle)
 
 
-def get_all_shows(type):
-    url = "{}{}/series/getSeriesData?type={}".format(
-        ERR_API_BASEURL, ERR_API_VERSION, type
-    )
+def get_all_shows(type, letter=None):
+    """Letter index of all shows, or the shows under one letter."""
+    shows = load_shows(type)
     items = list()
-    data = helpers.download_url(url).json()
-    for show in data["data"]["items"]:
-        item = xbmcgui.ListItem(show["heading"])
-        photos = show.get("photos") or [{}]
-        set_art(item, photos[0].get("photoUrlOriginal"))
-        items.append((build_url("section", section=show["id"], sub="false"), item, True))
+    if letter is None:
+        for bucket, count in letters(shows):
+            item = xbmcgui.ListItem("{} ({})".format(bucket, count))
+            item.setArt({"fanart": FANART})
+            items.append((build_url("listing", category=type, letter=bucket), item, True))
+    else:
+        for show in shows_for(shows, letter):
+            item = xbmcgui.ListItem(show["heading"])
+            set_art(item, show["image"])
+            items.append((build_url("section", section=show["id"], sub="false"), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -424,7 +427,7 @@ def router(paramstring):
     elif action == "section":
         get_section(params["section"], params["sub"])
     elif action == "listing":
-        get_all_shows(params["category"])
+        get_all_shows(params["category"], params.get("letter"))
     elif action == "search":
         do_search(params.get("query") or None)
     elif action == "search_menu":

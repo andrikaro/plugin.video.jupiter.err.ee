@@ -3,6 +3,7 @@ from __future__ import unicode_literals
 
 from . import helpers
 from .constants import (
+    CATEGORY_URL_OVERRIDES,
     DEFAULT_VERTICAL_PHOTO,
     EMPTYSTRING,
     ERR_API_BASEURL,
@@ -10,28 +11,26 @@ from .constants import (
 )
 
 
+def _is_session_block(block):
+    """"Continue watching" style rows need a logged-in user, which we don't support."""
+    return "userBasedTimeline" in block or "Jätka" in block.get("header", "")
+
+
 class Category:
     def __init__(self, categoryid):
         self.domain = "jupiter.err.ee"
-        if categoryid == "telekava":
-            self.url = "{}{}/category/getByUrl?url={}&domain={}".format(
-                ERR_API_BASEURL, ERR_API_VERSION, "etv", self.domain
-            )
-        else:
-            self.url = "{}{}/category/getByUrl?url={}&domain={}".format(
-                ERR_API_BASEURL, ERR_API_VERSION, categoryid, self.domain
-            )
+        slug = CATEGORY_URL_OVERRIDES.get(categoryid, categoryid)
+        self.url = "{}{}/category/getByUrl?url={}&domain={}".format(
+            ERR_API_BASEURL, ERR_API_VERSION, slug, self.domain
+        )
         self.content = helpers.get_json(self.url)
 
     def get_categories(self):
-        categories = []
-        for category in self.content["data"]["category"]["frontPage"]:
-            if (
-                "Jätka" not in category["header"]
-            ):  # filter it out for now as we don't have session support
-                categories.append(category["header"])
-
-        return categories
+        return [
+            block["header"]
+            for block in self.content["data"]["category"]["frontPage"]
+            if not _is_session_block(block)
+        ]
 
     def get_gategory_items(self, category=""):
         category_items = []

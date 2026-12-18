@@ -134,3 +134,12 @@ def test_category_items_photo_fallbacks_and_lead(category):
 
 def test_category_items_unknown_category_is_empty(category):
     assert category.get_gategory_items("nope") == []
+
+
+def test_session_block_hidden_by_key_even_if_header_is_renamed(fake_response):
+    payload = {"data": {"category": {"frontPage": [
+        {"header": "Continue (renamed)", "userBasedTimeline": True, "data": []},
+        {"header": "Uued saated", "data": []},
+    ]}}}
+    with mock.patch.object(helpers, "get_json", return_value=payload):
+        assert Category("x").get_categories() == ["Uued saated"]

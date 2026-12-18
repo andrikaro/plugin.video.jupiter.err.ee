@@ -25,7 +25,8 @@ def listed_items():
         ("", "list_category", ()),
         ("action=category&category=saated", "get_category", ("saated",)),
         ("action=section&section=12&sub=false", "get_section", ("12", "false")),
-        ("action=listing&category=saated", "get_all_shows", ("saated",)),
+        ("action=listing&category=video", "get_all_shows", ("video", None)),
+        ("action=listing&category=video&letter=%C3%9C", "get_all_shows", ("video", "Ü")),
         ("action=search_menu", "search_menu", ()),
         ("action=clear_history", "clear_search_history", ()),
     ],
@@ -206,22 +207,35 @@ def test_get_category_lists_sections():
     xbmcplugin.endOfDirectory.assert_called_once()
 
 
-def test_get_all_shows():
-    resp = mock.Mock()
-    resp.json.return_value = {
-        "data": {
-            "items": [
-                {"id": 1, "heading": "A", "photos": [{"photoUrlOriginal": "x"}]},
-                {"id": 2, "heading": "B", "photos": [{}]},
-            ]
-        }
-    }
-    with mock.patch.object(plugin.helpers, "download_url", return_value=resp) as dl:
-        plugin.get_all_shows("telesaated")
-    assert dl.call_args[0][0].endswith("/series/getSeriesData?type=telesaated")
-    urls = [i[0] for i in listed_items()]
-    assert urls[0].endswith("?action=section&section=1&sub=false")
-    assert urls[1].endswith("?action=section&section=2&sub=false")
+def test_get_all_shows_without_letter_lists_the_index(api):
+    api({"getSeriesData": "series_list_video.json"})
+    plugin.get_all_shows("video")
+    items = listed_items()
+    labels = [i[1].label for i in items]
+    assert all(i[2] is True for i in items)
+    assert all("action=listing&category=video&letter=" in i[0] for i in items)
+    assert all(label.endswith(")") for label in labels)  # "<letter> (<count>)"
+    xbmcplugin.endOfDirectory.assert_called_once()
+
+
+def test_get_all_shows_with_letter_lists_those_shows(api):
+    api({"getSeriesData": "series_list_video.json"})
+    from resources.lib.errlib.shows import bucket_for, load_shows
+
+    first = load_shows("video")[0]
+    xbmcplugin.reset_mock()
+    plugin.get_all_shows("video", bucket_for(first["heading"]))
+    items = listed_items()
+    assert items[0][1].label == first["heading"]
+    assert items[0][0].endswith("?action=section&section={}&sub=false".format(first["id"]))
+
+
+def test_listing_type_comes_from_menu_link_not_display_name():
+    from resources.lib.errlib.menu import listing_type
+
+    assert listing_type({"name": "Whatever it is called now", "link": "/video"}) == "video"
+    assert listing_type({"name": "Audio", "link": "//eestiraadio.err.ee"}) is None
+    assert listing_type({"name": "x", "link": ""}) is None
 
 
 # --- get_section --------------------------------------------------------
@@ -290,11 +304,3 @@ def test_build_url_roundtrips_through_router():
     with mock.patch.object(plugin, "do_search") as do_search:
         plugin.router(url.split("?", 1)[1])
     do_search.assert_called_once_with("a+b&c=d õ 100%")
-
-
-def test_get_all_shows_tolerates_missing_photos():
-    resp = mock.Mock()
-    resp.json.return_value = {"data": {"items": [{"id": 3, "heading": "C"}]}}
-    with mock.patch.object(plugin.helpers, "download_url", return_value=resp):
-        plugin.get_all_shows("telesaated")
-    assert listed_items()[0][0].endswith("?action=section&section=3&sub=false")
