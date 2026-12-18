@@ -137,8 +137,30 @@ def test_category_items_unknown_category_is_empty(category):
 
 def test_session_block_hidden_by_key_even_if_header_is_renamed(fake_response):
     payload = {"data": {"category": {"frontPage": [
-        {"header": "Continue (renamed)", "userBasedTimeline": True, "data": []},
-        {"header": "Uued saated", "data": []},
+        {"header": "Continue (renamed)", "userBasedTimeline": True, "data": [{"id": 1}]},
+        {"header": "Uued saated", "data": [{"id": 2}]},
     ]}}}
     with mock.patch.object(helpers, "get_json", return_value=payload):
         assert Category("x").get_categories() == ["Uued saated"]
+
+
+def test_categories_skip_empty_and_headerless_blocks_and_dedupe(fake_response):
+    payload = {"data": {"category": {"frontPage": [
+        {"header": "", "data": [{"id": 1}]},  # hero banner
+        {"header": "Eesti", "data": [{"id": 2}, {"id": 3}]},
+        {"header": "Festival", "data": []},  # empty shelf
+        {"header": "Eesti", "data": [{"id": 4}]},  # repeated header
+        {"header": "Draama", "data": [{"id": 5}]},
+    ]}}}
+    with mock.patch.object(helpers, "get_json", return_value=payload):
+        cat = Category("filmid")
+    assert cat.get_categories() == ["Eesti", "Draama"]
+    assert cat.count_items("Eesti") == 3
+    assert cat.count_items("nope") == 0
+
+
+def test_real_category_page_has_browsable_blocks(api):
+    api({"category/getByUrl": "category_v-saated.json"})
+    cat = Category("v-saated")
+    headers = cat.get_categories()
+    assert headers and all(cat.count_items(h) > 0 for h in headers)

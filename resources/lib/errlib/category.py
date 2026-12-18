@@ -24,11 +24,24 @@ class Category:
         self.content = helpers.get_json(self.url)
 
     def get_categories(self):
-        return [
-            block["header"]
+        """Headers of the browsable blocks, in page order.
+
+        Skips session-based rows, blocks without items (e.g. an empty festival shelf) and the
+        header-less block, which is just the one-item hero banner. Repeated headers appear once.
+        """
+        headers = []
+        for block in self.content["data"]["category"]["frontPage"]:
+            header = block.get("header")
+            if header and block.get("data") and not _is_session_block(block) and header not in headers:
+                headers.append(header)
+        return headers
+
+    def count_items(self, category):
+        return sum(
+            len(block["data"])
             for block in self.content["data"]["category"]["frontPage"]
-            if not _is_session_block(block)
-        ]
+            if block.get("header") == category
+        )
 
     def get_gategory_items(self, category=""):
         category_items = []

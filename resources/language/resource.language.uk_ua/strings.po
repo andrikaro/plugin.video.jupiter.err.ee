@@ -1,0 +1,178 @@
+
+# Kodi Media Center language file
+# Addon Name: plugin.video.jupiter.err.ee
+# Addon id: plugin.video.jupiter.err.ee
+# Addon Provider: Üllar
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.jupiter.err.ee\n"
+"Report-Msgid-Bugs-To: N/A\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Claude Sonnet 5.5\n"
+"Language-Team: Ukrainian (Ukraine)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk_UA\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr "Загальні"
+
+msgctxt "#30001"
+msgid "Show subtitles"
+msgstr "Показувати субтитри"
+
+msgctxt "#30002"
+msgid "Primary preference"
+msgstr "Основна мова"
+
+msgctxt "#30003"
+msgid "Secondary preference"
+msgstr "Додаткова мова"
+
+msgctxt "#30004"
+msgid "Estonian"
+msgstr "Естонська"
+
+msgctxt "#30005"
+msgid "Hearing impaired"
+msgstr "Для людей з вадами слуху"
+
+msgctxt "#30006"
+msgid "Russian"
+msgstr "Російська"
+
+msgctxt "#30007"
+msgid "Advanced"
+msgstr "Додатково"
+
+msgctxt "#30008"
+msgid "Enable loading of images"
+msgstr "Завантажувати зображення"
+
+msgctxt "#30009"
+msgid "Category text colour"
+msgstr "Колір тексту категорій"
+
+msgctxt "#30010"
+msgid "Season text colour"
+msgstr "Колір тексту сезонів"
+
+msgctxt "#30011"
+msgid "Unplayable text colour"
+msgstr "Колір тексту недоступних відео"
+
+msgctxt "#30012"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "#30013"
+msgid "Enter search term"
+msgstr "Введіть пошуковий запит"
+
+msgctxt "#30014"
+msgid "matches"
+msgstr "збігів"
+
+msgctxt "#30015"
+msgid "Delete from history"
+msgstr "Видалити з історії"
+
+msgctxt "#30016"
+msgid "Clear Search History"
+msgstr "Очистити історію пошуку"
+
+msgctxt "#30017"
+msgid "Are you sure you want to clear all search history?"
+msgstr "Ви впевнені, що хочете очистити всю історію пошуку?"
+
+msgctxt "#30018"
+msgid "Search history cleared"
+msgstr "Історію пошуку очищено"
+
+msgctxt "#30019"
+msgid "New Search"
+msgstr "Новий пошук"
+
+msgctxt "#30020"
+msgid "Clear History"
+msgstr "Очистити історію"
+
+msgctxt "#30021"
+msgid "Search History"
+msgstr "Історія пошуку"
+
+msgctxt "#30030"
+msgid "[COLOR white]White[/COLOR]"
+msgstr "[COLOR white]Білий[/COLOR]"
+
+msgctxt "#30031"
+msgid "[COLOR ivory]Ivory[/COLOR]"
+msgstr "[COLOR ivory]Слонова кістка[/COLOR]"
+
+msgctxt "#30032"
+msgid "[COLOR silver]Silver[/COLOR]"
+msgstr "[COLOR silver]Сріблястий[/COLOR]"
+
+msgctxt "#30033"
+msgid "[COLOR gray]Gray[/COLOR]"
+msgstr "[COLOR gray]Сірий[/COLOR]"
+
+msgctxt "#30034"
+msgid "[COLOR limegreen]Lime green[/COLOR]"
+msgstr "[COLOR limegreen]Лаймово-зелений[/COLOR]"
+
+msgctxt "#30035"
+msgid "[COLOR green]Green[/COLOR]"
+msgstr "[COLOR green]Зелений[/COLOR]"
+
+msgctxt "#30036"
+msgid "[COLOR lightblue]Light blue[/COLOR]"
+msgstr "[COLOR lightblue]Блакитний[/COLOR]"
+
+msgctxt "#30037"
+msgid "[COLOR blue]Blue[/COLOR]"
+msgstr "[COLOR blue]Синій[/COLOR]"
+
+msgctxt "#30038"
+msgid "[COLOR deeppink]Pink[/COLOR]"
+msgstr "[COLOR deeppink]Рожевий[/COLOR]"
+
+msgctxt "#30039"
+msgid "[COLOR turquoise]Turquoise[/COLOR]"
+msgstr "[COLOR turquoise]Бірюзовий[/COLOR]"
+
+msgctxt "#30040"
+msgid "[COLOR gold]Gold[/COLOR]"
+msgstr "[COLOR gold]Золотий[/COLOR]"
+
+msgctxt "#30041"
+msgid "[COLOR yellow]Yellow[/COLOR]"
+msgstr "[COLOR yellow]Жовтий[/COLOR]"
+
+msgctxt "#30042"
+msgid "[COLOR brown]Brown[/COLOR]"
+msgstr "[COLOR brown]Коричневий[/COLOR]"
+
+msgctxt "#30043"
+msgid "[COLOR orange]Orange[/COLOR]"
+msgstr "[COLOR orange]Помаранчевий[/COLOR]"
+
+msgctxt "#30044"
+msgid "[COLOR red]Red[/COLOR]"
+msgstr "[COLOR red]Червоний[/COLOR]"
+
+msgctxt "#30045"
+msgid "Enable inputstream.adaptive on DRM free content"
+msgstr "Використовувати inputstream.adaptive для вмісту без DRM"
+
+msgctxt "#30046"
+msgid "Episode {}"
+msgstr "Серія {}"
+
+msgctxt "#30047"
+msgid "Skin default"
+msgstr "Типовий колір теми"

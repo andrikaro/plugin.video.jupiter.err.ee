@@ -12,6 +12,7 @@ import xbmcplugin
 
 import resources.lib.errlib.helpers as helpers
 from resources.lib.errlib.category import Category
+from resources.lib.errlib.collation import sort_key
 from resources.lib.errlib.content import Content
 from resources.lib.errlib.menu import Menu, listing_type
 from resources.lib.errlib.search import Search
@@ -48,7 +49,9 @@ def colour(setting):
 
 
 def colored(text, setting):
-    return "[COLOR {}]{}[/COLOR]".format(colour(setting), text)
+    """Wrap text in the colour chosen in settings; "skin default" leaves it plain."""
+    name = colour(setting)
+    return "[COLOR {}]{}[/COLOR]".format(name, text) if name else text
 
 
 def set_art(item, image_url):
@@ -167,15 +170,12 @@ def do_search(query=None):
 
     search = Search(search_phrase=query)
     totals = search.get_response() or (0, 0)
-    colour = helpers.get_colour(__settings__.getSetting("colourCategory"))
     items = list()
     for content_type, total in zip(("video", "audio"), totals):
         item = xbmcgui.ListItem(
-            "[COLOR {}]{} {}: {}[/COLOR]".format(
-                colour,
-                content_type.capitalize(),
-                ADDON.getLocalizedString(30014),
-                total,
+            colored(
+                "{} {}: {}".format(content_type.capitalize(), ADDON.getLocalizedString(30014), total),
+                "colourCategory",
             )
         )
         item.setArt({"fanart": FANART})
@@ -233,25 +233,44 @@ def delete_history_entry(query):
     xbmc.executebuiltin("Container.Refresh")
 
 
-def get_category(categorykey):
+def get_category(categorykey, block=None):
+    """Two levels: the category's blocks ("Eesti", "Draama", ...) as folders, then one block's shows.
+
+    A page can carry 10+ blocks of up to 70 shows, so listing everything at once makes the later
+    blocks unreachable. A category with a single block skips straight to its shows.
+    """
     categories = Category(categorykey)
-    items = list()
-    for category in categories.get_categories():
-        items.append((PATH, xbmcgui.ListItem(colored(category, "colourCategory"))))
-        for item_id, heading, image_url, plot in categories.get_gategory_items(category):
-            item = xbmcgui.ListItem(heading)
-            set_art(item, image_url)
-            item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
-            items.append((build_url("section", section=item_id, sub="false"), item, True))
+    headers = categories.get_categories()
+    if block is None and len(headers) > 1:
+        items = list()
+        for header in headers:
+            item = xbmcgui.ListItem(
+                "{} ({})".format(colored(header, "colourCategory"), categories.count_items(header))
+            )
+            items.append((build_url("category", category=categorykey, block=header), item, True))
+    else:
+        items = list()
+        for header in [block] if block is not None else headers:
+            # Shows are listed alphabetically (Estonian order); episode lists elsewhere keep API order.
+            shows = sorted(categories.get_gategory_items(header), key=lambda show: sort_key(show[1]))
+            for item_id, heading, image_url, plot in shows:
+                item = xbmcgui.ListItem(heading)
+                set_art(item, image_url)
+                item.setInfo(type="Video", infoLabels={"title": heading, "plot": plot})
+                items.append((build_url("section", section=item_id, sub="false"), item, True))
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
 
 def _season_items(data, season_type):
-    """List entries for a series (seasons, with months or episodes beneath)."""
+    """List entries for a series (seasons, with months or episodes beneath).
+
+    The "Hooaeg" folders only exist to switch between seasons, so a single season gets none.
+    """
     items = list()
-    for season in data.get_season() or []:
-        if data.get_item_id(season) is not None:
+    seasons = data.get_season() or []
+    for season in seasons:
+        if len(seasons) > 1 and data.get_item_id(season) is not None:
             item = xbmcgui.ListItem(
                 colored("Hooaeg: {}".format(data.get_item_id(season)), "colourSeason")
             )
@@ -302,25 +321,57 @@ def _month_items(data, season):
     return items
 
 
+def _as_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _episode_items(data, season):
+    """Episode entries. The label is the episode's own title, or "Osa N" when it has none (the API's
+    heading is just the series name, identical for every episode); the skin gets the season and
+    episode numbers and the show title as proper episode info, so it can show them as it sees fit."""
     items = list()
     for episode in data.get_item_contents(season):
         subheading = data.get_item_subheading(episode)
-        heading = data.get_item_heading(episode)
-
-        if subheading is not None and len(subheading) > 2:
-            title = subheading
-        elif heading is not None:
-            title = heading
+        number = _as_int(data.get_item_episode(episode))
+        if subheading is not None and len(subheading.strip()) > 2:
+            title = subheading.strip()
+        elif number is not None:
+            title = ADDON.getLocalizedString(30046).format(number)
         else:
-            title = str(data.get_item_episode(episode))
+            title = data.get_item_heading(episode) or ""
 
         item = xbmcgui.ListItem(title)
+        info = {"title": title, "mediatype": "episode"}
+        if data.get_item_heading(episode):
+            info["tvshowtitle"] = data.get_item_heading(episode)
+        if number is not None:
+            info["episode"] = number
+        season_number = _as_int(data.get_item_season(episode))
+        if season_number is not None:
+            info["season"] = season_number
+        item.setInfo(type="Video", infoLabels=info)
         set_art(item, data.get_item_photo(episode))
         items.append(
             (build_url("section", section=episode["id"], sub="false"), item, True)
         )
     return items
+
+
+def _has_embedded_subtitles(manifest_url):
+    """True if the HLS master playlist already carries subtitle tracks.
+
+    ERR streams normally include the Estonian track in the manifest (correctly timed). Adding the
+    separately exported .vtt file on top gives a second, often mis-timed "Unknown" track that Kodi
+    prefers over the embedded one, so external files are only a fallback.
+    """
+    try:
+        playlist = helpers.download_url(manifest_url, retries=1, timeout=5).text
+    except Exception:  # offline/blocked: keep the external files
+        return False
+    return "TYPE=SUBTITLES" in playlist
 
 
 def _playable_item(data):
@@ -360,20 +411,51 @@ def _playable_item(data):
             "inputstream.adaptive.license_key",
             license_server + "|X-AxDRM-Message=" + token + "|R{SSM}|",
         )
-    subtitles = [data.get_subtitles(language) for language in languages]
-    item.setSubtitles([sub for sub in subtitles if sub is not None])
+    if drm or not _has_embedded_subtitles(video):
+        subtitles = [data.get_subtitles(language) for language in languages]
+        item.setSubtitles(list(dict.fromkeys(sub for sub in subtitles if sub is not None)))  # primary == secondary is common
     return video, item
 
 
-def get_section(section, sub=""):
+def _sole_episode(items):
+    """Section id if the listing is a single episode/show link, else None.
+
+    Season and month folders (sub=marine) are navigation, not content, so they never count.
+    """
+    if len(items) != 1:
+        return None
+    params = dict(parse_qsl(items[0][0].split("?", 1)[-1]))
+    if params.get("action") == "section" and params.get("sub") == "false":
+        return params["section"]
+    return None
+
+
+def _autoplay(video, item):
+    """Start playback right away and leave the folder the user clicked from on screen."""
+    xbmc.Player().play(video, item)
+    xbmcplugin.endOfDirectory(_handle, succeeded=False)
+
+
+def get_section(section, sub="", _descend=True):
+    """Open a show/series/movie page. A page that holds just one thing to play plays it, instead of
+    making the user enter a folder to click the same single item again."""
     data = Content(section)
     items = list()
 
     content_type = data.get_page_type()
     if content_type == "series" or sub == "marine":
         items = _season_items(data, data.get_seasonlist_type())
+        episode = _sole_episode(items)
+        if episode and _descend:  # one episode in the whole series: go and play it
+            return get_section(episode, "false", _descend=False)
     elif content_type in ("movie", "episode"):
-        items.append(_playable_item(data))
+        video, item = _playable_item(data)
+        if video:
+            return _autoplay(video, item)
+        xbmc.log("No playable stream for content {}".format(section), xbmc.LOGWARNING)
+        return xbmcplugin.endOfDirectory(_handle, succeeded=False)
+    if any(entry[0].endswith("sub=false") for entry in items):
+        xbmcplugin.setContent(_handle, "episodes")  # lets skins lay the list out as episodes
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
 
@@ -405,7 +487,7 @@ def router(paramstring):
 
     action = params.get("action")
     if action == "category":
-        get_category(params["category"])
+        get_category(params["category"], params.get("block"))
     elif action == "section":
         get_section(params["section"], params["sub"])
     elif action == "listing":

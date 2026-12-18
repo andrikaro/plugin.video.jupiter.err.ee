@@ -6,9 +6,8 @@ download it once, keep only the three fields we need, cache that small list for 
 paginate client-side by first letter.
 """
 
-import unicodedata
-
 from . import cache
+from .collation import ALPHABET, letter_rank, sort_key
 from .constants import ERR_API_BASEURL, ERR_API_VERSION
 from .helpers import download_url
 
@@ -16,8 +15,6 @@ CACHE_TTL = 3600  # the raw response is only cacheable for 10 min, but a cold fe
 TIMEOUT = 90  # seconds; the uncached full list is slow
 DIGITS = "0-9"
 OTHER = "#"
-# Estonian alphabet order (Õ Ä Ö Ü come after W; Š Z Ž sit between S and T)
-ALPHABET = "ABCDEFGHIJKLMNOPQRSŠZŽTUVWÕÄÖÜXY"
 BUCKET_ORDER = [DIGITS] + list(ALPHABET) + [OTHER]
 
 
@@ -28,16 +25,13 @@ def bucket_for(heading):
             continue
         if char.isdigit():
             return DIGITS
-        char = char.upper()
-        if char in ALPHABET:
-            return char
-        base = unicodedata.normalize("NFD", char)[0]  # É -> E
-        return base if base in ALPHABET else OTHER
+        rank = letter_rank(char)  # É -> E
+        return ALPHABET[rank[0]] if rank else OTHER
     return OTHER
 
 
 def _reduce(raw_items):
-    """Keep id/heading/image, drop duplicates and untitled entries, sort by title."""
+    """Keep id/heading/image, drop duplicates and untitled entries."""
     seen = set()
     shows = []
     for item in raw_items:
@@ -49,12 +43,11 @@ def _reduce(raw_items):
         shows.append(
             {"id": show_id, "heading": heading, "image": photos[0].get("photoUrlOriginal")}
         )
-    shows.sort(key=lambda show: show["heading"].lower())
     return shows
 
 
 def load_shows(show_type):
-    """All shows of a type (e.g. "video"), as a sorted list of dicts."""
+    """All shows of a type (e.g. "video"), as a list of dicts."""
     key = "shows:" + show_type
     cached = cache.get(key)
     if cached is not None:
@@ -81,4 +74,8 @@ def letters(shows):
 
 
 def shows_for(shows, bucket):
-    return [show for show in shows if bucket_for(show["heading"]) == bucket]
+    """The shows under one letter, in Estonian alphabetical order."""
+    return sorted(
+        (show for show in shows if bucket_for(show["heading"]) == bucket),
+        key=lambda show: sort_key(show["heading"]),
+    )
