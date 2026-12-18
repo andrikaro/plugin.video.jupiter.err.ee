@@ -1,4 +1,3 @@
-# coding: utf-8
 """addon.py is what Kodi runs; it must stay a thin shim (kodi-addon-checker limits it to 15 lines)."""
 import os
 import runpy

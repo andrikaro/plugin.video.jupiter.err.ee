@@ -1,4 +1,3 @@
-# coding: utf-8
 """Parse recorded real API responses (tests/fixtures) with the addon's own classes.
 
 If ERR changes its payload shape, refresh the fixtures (see tests/fixtures/README.md) and

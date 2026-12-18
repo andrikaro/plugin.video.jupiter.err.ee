@@ -1,4 +1,3 @@
-# coding: utf-8
 from .constants import ERR_API_BASEURL, ERR_API_VERSION
 from .helpers import get_json
 

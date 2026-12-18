@@ -1,13 +1,10 @@
-# coding: utf-8
 """Small on-disk JSON cache with per-entry expiry.
 
 Entries live in ``<profile>/cache/<sha1(key)>.json``. Expired entries can still be read with
 ``allow_stale=True`` so the addon keeps working when ERR is unreachable.
 """
-from __future__ import absolute_import, unicode_literals
 
 import hashlib
-import io
 import json
 import os
 import time
@@ -29,7 +26,7 @@ def _path(key):
 def get(key, allow_stale=False):
     """Return the cached value, or None if missing/expired (unless allow_stale)."""
     try:
-        with io.open(_path(key), "r", encoding="utf-8") as f:
+        with open(_path(key), "r", encoding="utf-8") as f:
             entry = json.load(f)
         if allow_stale or entry["expires"] > time.time():
             return entry["value"]
@@ -63,7 +60,7 @@ def _prune():
         for name in names:
             path = os.path.join(directory, name)
             try:
-                with io.open(path, "r", encoding="utf-8") as f:
+                with open(path, "r", encoding="utf-8") as f:
                     expires = json.load(f)["expires"]
             except (IOError, OSError, ValueError, KeyError):
                 expires = 0

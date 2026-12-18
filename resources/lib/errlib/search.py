@@ -1,10 +1,5 @@
-# coding: utf-8
 import json
-
-try:
-    from urllib.parse import quote
-except ImportError:
-    from urllib import quote
+from urllib.parse import quote
 
 from .constants import ERR_API_BASEURL
 from .helpers import get_json

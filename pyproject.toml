@@ -16,8 +16,7 @@ dev = [
 package = false
 
 [tool.ruff]
-# Kodi 19 (the oldest supported) embeds Python 3.8. The Python 2 compatibility shims left over from
-# Kodi 18 are not rewritten here (no pyupgrade rules); drop them in a separate change.
+# Kodi 19 (the oldest supported) embeds Python 3.8.
 target-version = "py38"
 line-length = 120
 
@@ -28,10 +27,16 @@ select = [
     "F",  # pyflakes
     "B",  # bugbear
     "I",  # import order
+    # Python 2 leftovers must not creep back (a full pyupgrade "UP" would also rewrite .format calls):
+    "UP004",  # class Foo(object)
+    "UP009",  # "# coding: utf-8" declarations
+    "UP010",  # __future__ imports
+    "UP020",  # io.open
+    "UP025",  # u"" string prefixes
 ]
 ignore = [
     "E501",  # long lines: formatting is left to the editor/black
-    "B905",  # zip(strict=...) is Python 3.10+, older than Kodi 19's Python 3.8
+    "B905",  # zip(strict=...) is Python 3.10+, newer than Kodi 19's Python 3.8
 ]
 
 [tool.ruff.lint.isort]
