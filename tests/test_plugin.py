@@ -508,3 +508,12 @@ def test_external_subtitle_is_attached_when_the_stream_has_none(pages):
 def test_external_subtitle_is_kept_when_the_playlist_cannot_be_read(pages):
     item = play_with_playlist(pages, RuntimeError("offline"))
     item.setSubtitles.assert_called_once_with(["https://s/447778_ET.vtt"])
+
+
+# --- colours ------------------------------------------------------------
+
+def test_colored_wraps_in_the_chosen_colour_or_leaves_text_plain():
+    settings = {"colourCategory": "11", "colourSeason": "15"}
+    with mock.patch.object(plugin.__settings__, "getSetting", side_effect=lambda key: settings[key]):
+        assert plugin.colored("Filmid", "colourCategory") == "[COLOR yellow]Filmid[/COLOR]"
+        assert plugin.colored("Hooaeg: 1", "colourSeason") == "Hooaeg: 1"

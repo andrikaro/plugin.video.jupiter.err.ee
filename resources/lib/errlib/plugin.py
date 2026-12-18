@@ -49,7 +49,9 @@ def colour(setting):
 
 
 def colored(text, setting):
-    return "[COLOR {}]{}[/COLOR]".format(colour(setting), text)
+    """Wrap text in the colour chosen in settings; "skin default" leaves it plain."""
+    name = colour(setting)
+    return "[COLOR {}]{}[/COLOR]".format(name, text) if name else text
 
 
 def set_art(item, image_url):
@@ -168,15 +170,12 @@ def do_search(query=None):
 
     search = Search(search_phrase=query)
     totals = search.get_response() or (0, 0)
-    colour = helpers.get_colour(__settings__.getSetting("colourCategory"))
     items = list()
     for content_type, total in zip(("video", "audio"), totals):
         item = xbmcgui.ListItem(
-            "[COLOR {}]{} {}: {}[/COLOR]".format(
-                colour,
-                content_type.capitalize(),
-                ADDON.getLocalizedString(30014),
-                total,
+            colored(
+                "{} {}: {}".format(content_type.capitalize(), ADDON.getLocalizedString(30014), total),
+                "colourCategory",
             )
         )
         item.setArt({"fanart": FANART})

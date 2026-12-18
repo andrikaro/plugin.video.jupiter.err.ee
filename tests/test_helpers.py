@@ -48,8 +48,9 @@ class TestColour:
     def test_known(self, idx, name):
         assert helpers.get_colour(idx) == name
 
-    def test_unknown_defaults_to_blue(self):
-        assert helpers.get_colour(99) == "blue"
+    def test_skin_default_and_unknown_mean_no_colour(self):
+        assert helpers.get_colour(15) is None
+        assert helpers.get_colour(99) is None
 
 
 @pytest.fixture(autouse=True)

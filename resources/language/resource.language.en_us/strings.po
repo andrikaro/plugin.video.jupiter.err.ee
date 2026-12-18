@@ -171,3 +171,7 @@ msgstr "Enable inputstream.adaptive on DRM free content"
 msgctxt "#30046"
 msgid "Episode {}"
 msgstr "Episode {}"
+
+msgctxt "#30047"
+msgid "Skin default"
+msgstr "Skin default"

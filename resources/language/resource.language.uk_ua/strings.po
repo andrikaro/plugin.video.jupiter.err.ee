@@ -172,3 +172,7 @@ msgstr "Використовувати inputstream.adaptive для вмісту 
 msgctxt "#30046"
 msgid "Episode {}"
 msgstr "Серія {}"
+
+msgctxt "#30047"
+msgid "Skin default"
+msgstr "Типовий колір теми"

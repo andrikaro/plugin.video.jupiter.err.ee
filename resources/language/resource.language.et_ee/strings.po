@@ -176,3 +176,7 @@ msgstr "Luba inputstream.adaptive DRM vabal sisul"
 msgctxt "#30046"
 msgid "Episode {}"
 msgstr "Osa {}"
+
+msgctxt "#30047"
+msgid "Skin default"
+msgstr "Teema vaikevärv"

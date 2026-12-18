@@ -89,6 +89,7 @@ def get_subtitle_language(lang):
 
 
 def get_colour(color):
+    """Kodi colour name for a colour setting value, or None to use the skin's own text colour."""
     colours = {
         0: 'white',
         1: 'ivory',
@@ -104,6 +105,7 @@ def get_colour(color):
         11: 'yellow',
         12: 'brown',
         13: 'orange',
-        14: 'red'
+        14: 'red',
+        15: None,  # skin default: leave the text uncoloured
     }
-    return colours.get(int(color), 'blue')
+    return colours.get(int(color))
