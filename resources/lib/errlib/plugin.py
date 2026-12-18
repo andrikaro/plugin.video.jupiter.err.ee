@@ -361,6 +361,20 @@ def _episode_items(data, season):
     return items
 
 
+def _has_embedded_subtitles(manifest_url):
+    """True if the HLS master playlist already carries subtitle tracks.
+
+    ERR streams normally include the Estonian track in the manifest (correctly timed). Adding the
+    separately exported .vtt file on top gives a second, often mis-timed "Unknown" track that Kodi
+    prefers over the embedded one, so external files are only a fallback.
+    """
+    try:
+        playlist = helpers.download_url(manifest_url, retries=1, timeout=5).text
+    except Exception:  # offline/blocked: keep the external files
+        return False
+    return "TYPE=SUBTITLES" in playlist
+
+
 def _playable_item(data):
     """Build the ListItem (with stream/DRM/subtitle properties) for a movie or episode."""
     languages = [
@@ -398,8 +412,9 @@ def _playable_item(data):
             "inputstream.adaptive.license_key",
             license_server + "|X-AxDRM-Message=" + token + "|R{SSM}|",
         )
-    subtitles = [data.get_subtitles(language) for language in languages]
-    item.setSubtitles([sub for sub in subtitles if sub is not None])
+    if drm or not _has_embedded_subtitles(video):
+        subtitles = [data.get_subtitles(language) for language in languages]
+        item.setSubtitles(list(dict.fromkeys(sub for sub in subtitles if sub is not None)))  # primary == secondary is common
     return video, item
 
 

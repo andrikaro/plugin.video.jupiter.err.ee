@@ -477,3 +477,34 @@ def test_season_folder_listing_is_not_marked_as_episodes(pages):
     pages({"5": series_page([season(1, 100), season(2, 200)])})
     plugin.get_section("5", "false")
     xbmcplugin.setContent.assert_not_called()
+
+
+# --- subtitles ----------------------------------------------------------
+
+def page_with_external_subtitle():
+    page = movie_page()
+    page["data"]["mainContent"]["medias"][0]["subtitles"] = [{"srclang": "ET", "src": "https://s/447778_ET.vtt"}]
+    return page
+
+
+def play_with_playlist(pages, playlist):
+    pages({"7": page_with_external_subtitle()})
+    with mock.patch.object(plugin.helpers, "download_url", side_effect=playlist if isinstance(playlist, Exception) else None,
+                           return_value=mock.Mock(text=playlist if isinstance(playlist, str) else "")):
+        plugin.get_section("7", "false")
+    return played().call_args[0][1]
+
+
+def test_external_subtitle_is_skipped_when_the_stream_has_its_own(pages):
+    item = play_with_playlist(pages, '#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,NAME="Eesti",LANGUAGE="et",DEFAULT=YES\n')
+    item.setSubtitles.assert_not_called()
+
+
+def test_external_subtitle_is_attached_when_the_stream_has_none(pages):
+    item = play_with_playlist(pages, "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nv.m3u8\n")
+    item.setSubtitles.assert_called_once_with(["https://s/447778_ET.vtt"])
+
+
+def test_external_subtitle_is_kept_when_the_playlist_cannot_be_read(pages):
+    item = play_with_playlist(pages, RuntimeError("offline"))
+    item.setSubtitles.assert_called_once_with(["https://s/447778_ET.vtt"])
