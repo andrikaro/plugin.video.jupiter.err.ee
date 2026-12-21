@@ -15,6 +15,12 @@ from resources.lib.errlib.search import Search
 pytestmark = pytest.mark.skipif(not os.environ.get("RUN_LIVE"), reason="set RUN_LIVE=1 to hit the real API")
 
 
+def _status_code(error):
+    """HTTP status behind download_url's RuntimeError, or None."""
+    cause = error.args[1] if len(error.args) > 1 else None
+    return getattr(getattr(cause, "response", None), "status_code", None)
+
+
 def test_menu_and_category_and_content():
     video = Menu().get_menu_items()[0]
     sub = video["kids"][1]
@@ -56,5 +62,12 @@ def test_tv_manifests_are_reachable():
     from resources.lib.errlib.helpers import download_url
 
     for channel in (c for c in live.CHANNELS if c.kind == live.TV):
-        manifest = download_url(live.resolve(channel).url).text
+        try:
+            manifest = download_url(live.resolve(channel).url).text
+        except RuntimeError as error:
+            # live.err.ee answers GitHub's runners with 403, while the same URL works from Estonia.
+            # Only excuse that there: a 403 anywhere else, or any other error, is still a failure.
+            if os.environ.get("GITHUB_ACTIONS") and _status_code(error) == 403:
+                pytest.skip("live.err.ee refuses GitHub Actions runners (403): run this test locally")
+            raise
         assert "<MPD" in manifest
