@@ -406,11 +406,16 @@ def _month_items(data, season):
 
             item = xbmcgui.ListItem("  {}".format(title))
             set_art(item, data.get_item_photo(day))
-            set_info(item, title=title, plot=plot)
-            items.append(
-                (build_url("section", section=data.get_item_id(day), sub="false"), item, True)
-            )
+            set_info(item, title=title, plot=plot, mediatype="episode")
+            items.append(_playable_entry(data.get_item_id(day), item))
     return items
+
+
+def _playable_entry(section, item):
+    """List entry that plays when clicked. Being a real playable item (not a folder that auto-plays),
+    Kodi tracks it in its video database: watched marks, resume points and the overlay all work."""
+    item.setProperty("IsPlayable", "true")
+    return build_url("play", section=section), item, False
 
 
 def _as_int(value):
@@ -446,9 +451,7 @@ def _episode_items(data, season):
             info["season"] = season_number
         set_info(item, **info)
         set_art(item, data.get_item_photo(episode))
-        items.append(
-            (build_url("section", section=episode["id"], sub="false"), item, True)
-        )
+        items.append(_playable_entry(episode["id"], item))
     return items
 
 
@@ -517,7 +520,7 @@ def _sole_episode(items):
     if len(items) != 1:
         return None
     params = dict(parse_qsl(items[0][0].split("?", 1)[-1]))
-    if params.get("action") == "section" and params.get("sub") == "false":
+    if params.get("action") == "play":
         return params["section"]
     return None
 
@@ -546,10 +549,22 @@ def get_section(section, sub="", _descend=True):
             return _autoplay(video, item)
         log("No playable stream for content {}".format(section))
         return xbmcplugin.endOfDirectory(_handle, succeeded=False)
-    if any(entry[0].endswith("sub=false") for entry in items):
+    if any("action=play&" in entry[0] for entry in items):
         xbmcplugin.setContent(_handle, "episodes")  # lets skins lay the list out as episodes
     xbmcplugin.addDirectoryItems(_handle, items)
     xbmcplugin.endOfDirectory(_handle)
+
+
+def play_content(section):
+    """Start one movie/episode from a playable list entry (resolved, so Kodi keeps its watched state)."""
+    data = Content(section)
+    if data.get_page_type() in ("movie", "episode"):
+        video, item = _playable_item(data)
+        if video:
+            debug("play {}: {}".format(section, video))
+            return xbmcplugin.setResolvedUrl(_handle, True, item)
+    log("No playable stream for content {}".format(section))
+    xbmcplugin.setResolvedUrl(_handle, False, xbmcgui.ListItem())
 
 
 def get_all_shows(type, letter=None):
@@ -583,6 +598,8 @@ def router(paramstring):
         get_category(params["category"], params.get("block"))
     elif action == "section":
         get_section(params["section"], params["sub"])
+    elif action == "play":
+        play_content(params["section"])
     elif action == "listing":
         get_all_shows(params["category"], params.get("letter"))
     elif action == "search":
