@@ -6,3 +6,4 @@
 /uv.lock export-ignore
 /.python-version export-ignore
 /tests export-ignore
+/README.md export-ignore
