@@ -344,8 +344,8 @@ def test_multiple_seasons_list_season_folders_and_episodes(pages):
     plugin.get_section("5", "false")
     assert urls() == [
         "action=section&section=100&sub=marine",   # Hooaeg: 1
-        "action=section&section=11&sub=false",
-        "action=section&section=12&sub=false",
+        "action=play&section=11",
+        "action=play&section=12",
         "action=section&section=200&sub=marine",   # Hooaeg: 2
     ]
     played().assert_not_called()
@@ -354,7 +354,7 @@ def test_multiple_seasons_list_season_folders_and_episodes(pages):
 def test_single_season_has_no_season_folder(pages):
     pages({"5": series_page([season(1, 100, [episode(11), episode(12)])], "shortSeriesList")})
     plugin.get_section("5", "false")
-    assert urls() == ["action=section&section=11&sub=false", "action=section&section=12&sub=false"]
+    assert urls() == ["action=play&section=11", "action=play&section=12"]
     played().assert_not_called()
 
 
@@ -374,7 +374,7 @@ def test_descending_into_a_single_episode_happens_once(pages):
     requested = pages({"5": page})
     plugin.get_section("5", "false")
     assert requested == ["5", "5"]
-    assert urls() == ["action=section&section=5&sub=false"]
+    assert urls() == ["action=play&section=5"]
     played().assert_not_called()
 
 
@@ -406,9 +406,10 @@ def test_unknown_page_type_lists_nothing(pages):
 @pytest.mark.parametrize(
     "items,expected",
     [
-        ([("p?action=section&section=11&sub=false", None, True)], "11"),
+        ([("p?action=play&section=11", None, False)], "11"),
         ([("p?action=section&section=11&sub=marine", None, True)], None),  # a season/month folder
-        ([("p?action=section&section=11&sub=false", None, True)] * 2, None),
+        ([("p?action=play&section=11", None, False)] * 2, None),
+        ([("p?action=section&section=11&sub=false", None, True)], None),  # a show folder, not an episode
         ([], None),
     ],
 )
@@ -446,9 +447,9 @@ def test_episodes_keep_api_order_not_alphabetical(pages):
     pages({"5": series_page([season(1, 100, eps)], "shortSeriesList")})
     plugin.get_section("5", "false")
     assert urls() == [
-        "action=section&section=11&sub=false",
-        "action=section&section=12&sub=false",
-        "action=section&section=13&sub=false",
+        "action=play&section=11",
+        "action=play&section=12",
+        "action=play&section=13",
     ]
     assert [i[1].label for i in listed_items()] == ["Zeta", "Alfa", "Muna"]
 
@@ -689,3 +690,27 @@ def test_problems_stay_warnings(monkeypatch):
         helper.check_inputstream.return_value = False
         plugin.play_live("etv")
     assert any("Widevine is not available" in m for m in logged("LOGWARNING"))
+
+
+# --- watched state ------------------------------------------------------
+
+def test_episode_entries_are_playable_items_so_kodi_can_track_watched(pages):
+    pages({"5": series_page([season(1, 100, [episode(11), episode(12)])], "shortSeriesList")})
+    plugin.get_section("5", "false")
+    for _url, item, is_folder in listed_items():
+        assert is_folder is False
+        assert ("IsPlayable", "true") in [c[0] for c in item.setProperty.call_args_list]
+
+
+def test_playing_an_entry_resolves_it_instead_of_starting_a_second_player(pages):
+    pages({"7": movie_page(page_type="episode")})
+    plugin.router("action=play&section=7")
+    ok, item = resolved()
+    assert ok is True and item.path == "http://cdn/a.m3u8"
+    played().assert_not_called()  # xbmc.Player().play() would bypass Kodi's watched tracking
+
+
+def test_playing_an_entry_without_a_stream_fails_cleanly(pages):
+    pages({"7": movie_page(hls=None)})
+    plugin.router("action=play&section=7")
+    assert resolved()[0] is False
